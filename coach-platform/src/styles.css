@@ -1863,26 +1863,117 @@ body {
     border-radius: 24px;
   }
 
+  .role-tabs {
+    flex-wrap: wrap;
+  }
+
+  .role-tabs button {
+    padding: 10px 14px;
+    font-size: 0.92rem;
+  }
+}
+
+/* Sliders: grids on desktop, swipeable carousels on phones */
+.slider {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.slider-track {
+  min-width: 0;
+}
+
+.slider-controls {
+  display: none;
+}
+
+@media (min-width: 721px) and (max-width: 980px) {
+  .feature-grid,
+  .roadmap-grid,
   .trust-grid,
   .safeguard-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .split-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .slider-track {
+    position: relative;
     display: flex;
     gap: 14px;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
     margin-inline: -16px;
-    padding: 4px 16px 10px;
+    padding: 6px 16px 14px;
     scrollbar-width: none;
   }
 
-  .trust-grid::-webkit-scrollbar,
-  .safeguard-row::-webkit-scrollbar {
+  .slider-track::-webkit-scrollbar {
     display: none;
   }
 
-  .trust-card,
-  .safeguard-row div {
-    flex: 0 0 82%;
-    scroll-snap-align: center;
+  .slider-track > * {
+    flex: 0 0 86%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 4px;
+  }
+
+  .slider-controls > button {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    border: 1px solid rgba(22, 139, 250, 0.22);
+    background: linear-gradient(180deg, #ffffff, #e3f0ff);
+    color: var(--graphite);
+  }
+
+  .slider-controls > button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .slider-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .slider-dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(22, 139, 250, 0.3);
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+
+  .slider-dots button.active {
+    width: 24px;
+    background: var(--electric);
+  }
+
+  .slider-count {
+    min-width: 56px;
+    text-align: center;
+    font-weight: 600;
+    color: #3f4f60;
   }
 }
 

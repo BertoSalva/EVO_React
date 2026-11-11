@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowRight,
@@ -8,6 +8,8 @@ import {
   BookOpen,
   CalendarClock,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ClipboardCheck,
   FileCheck,
   Fingerprint,
@@ -165,6 +167,83 @@ const previewDays = [
   { day: 'Sat', on: true },
   { day: 'Sun', on: false },
 ]
+
+function Slider({ className = '', label, children }) {
+  const trackRef = useRef(null)
+  const [index, setIndex] = useState(0)
+  const items = React.Children.toArray(children)
+  const count = items.length
+
+  const getPadding = (track) => parseFloat(window.getComputedStyle(track).paddingLeft) || 0
+
+  const onScroll = () => {
+    const track = trackRef.current
+    if (!track || !track.children.length) return
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) {
+      setIndex(track.children.length - 1)
+      return
+    }
+    const padding = getPadding(track)
+    let best = 0
+    let distance = Infinity
+    Array.from(track.children).forEach((child, i) => {
+      const d = Math.abs(child.offsetLeft - padding - track.scrollLeft)
+      if (d < distance) {
+        distance = d
+        best = i
+      }
+    })
+    setIndex(best)
+  }
+
+  const goTo = (target) => {
+    const track = trackRef.current
+    const next = Math.max(0, Math.min(count - 1, target))
+    const child = track && track.children[next]
+    if (!child) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    track.scrollTo({ left: child.offsetLeft - getPadding(track), behavior: reduce ? 'auto' : 'smooth' })
+  }
+
+  useEffect(() => {
+    setIndex(0)
+    if (trackRef.current) trackRef.current.scrollLeft = 0
+  }, [count])
+
+  return (
+    <div className="slider">
+      <div className={`slider-track ${className}`.trim()} ref={trackRef} onScroll={onScroll}>
+        {items}
+      </div>
+      {count > 1 ? (
+        <div className="slider-controls" role="group" aria-label={label}>
+          <button type="button" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Previous">
+            <ChevronLeft size={18} />
+          </button>
+          {count <= 6 ? (
+            <div className="slider-dots">
+              {items.map((item, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  className={i === index ? 'active' : ''}
+                  onClick={() => goTo(i)}
+                  aria-label={`Go to item ${i + 1}`}
+                  aria-current={i === index}
+                />
+              ))}
+            </div>
+          ) : (
+            <span className="slider-count">{index + 1} / {count}</span>
+          )}
+          <button type="button" onClick={() => goTo(index + 1)} disabled={index === count - 1} aria-label="Next">
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      ) : null}
+    </div>
+  )
+}
 
 function BrandMark({ className = '' }) {
   return (
@@ -472,7 +551,7 @@ function CoachDirectory({ onEnquire, savedIds, onToggleSave }) {
         </p>
 
         {results.length ? (
-          <div className="coach-grid">
+          <Slider className="coach-grid" label="Coaches">
             {results.map((coach) => (
               <article className="coach-card" key={coach.id}>
                 <button
@@ -517,7 +596,7 @@ function CoachDirectory({ onEnquire, savedIds, onToggleSave }) {
                 )}
               </article>
             ))}
-          </div>
+          </Slider>
         ) : (
           <div className="coach-empty">
             <p>No coaches match your search.</p>
@@ -629,7 +708,7 @@ function TrustSection() {
           <p>Every profile shows how far a coach has been verified, and young athletes always have a guardian in the loop.</p>
         </div>
 
-        <div className="trust-grid">
+        <Slider className="trust-grid" label="Verification levels">
           {verificationLevels.map(({ icon: Icon, step, title, copy }) => (
             <article className="trust-card" key={title}>
               <div className="feature-icon"><Icon size={22} /></div>
@@ -638,16 +717,16 @@ function TrustSection() {
               <p>{copy}</p>
             </article>
           ))}
-        </div>
+        </Slider>
 
-        <div className="safeguard-row">
+        <Slider className="safeguard-row" label="Safeguards">
           {safeguards.map((item) => (
             <div key={item.title}>
               <strong><ShieldCheck size={16} aria-hidden="true" /> {item.title}</strong>
               <span>{item.text}</span>
             </div>
           ))}
-        </div>
+        </Slider>
       </div>
     </section>
   )
@@ -796,7 +875,7 @@ function App() {
               </p>
             </div>
 
-            <div className="feature-grid">
+            <Slider className="feature-grid" label="Platform features">
               {features.map(({ title, text, icon: Icon }) => (
                 <article className="feature-card" key={title}>
                   <div className="feature-icon"><Icon size={22} /></div>
@@ -804,7 +883,7 @@ function App() {
                   <p>{text}</p>
                 </article>
               ))}
-            </div>
+            </Slider>
           </div>
         </section>
 
@@ -819,7 +898,8 @@ function App() {
         <TrustSection />
 
         <section className="split-section">
-          <div className="container split-grid">
+          <div className="container">
+            <Slider className="split-grid" label="For institutions and coaches">
             <article className="split-card dark-card">
               <div className="section-kicker">For institutions</div>
               <h3>Find coaches you can trust.</h3>
@@ -855,6 +935,7 @@ function App() {
                 Join as coach <ArrowRight size={16} />
               </button>
             </article>
+            </Slider>
           </div>
         </section>
 
@@ -868,7 +949,7 @@ function App() {
               <p>Three steps from sign-up to your first match.</p>
             </div>
 
-            <div className="roadmap-grid">
+            <Slider className="roadmap-grid" label="Steps">
               {roadmap.map((item) => (
                 <article key={item.step} className="roadmap-card">
                   <span>{item.step}</span>
@@ -876,7 +957,7 @@ function App() {
                   <p>{item.copy}</p>
                 </article>
               ))}
-            </div>
+            </Slider>
           </div>
         </section>
 
