@@ -1993,51 +1993,48 @@ body {
 /* Dark theme */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --graphite: #e8f1fb;
-  --graphite-soft: #c3d3e4;
-  --line: rgba(117, 201, 255, 0.18);
-  --shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
-  --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.35);
-  --surface: linear-gradient(160deg, #16273d 0%, #0f1d30 100%);
-  --surface-flat: #13243a;
-  --surface-border: rgba(117, 201, 255, 0.16);
-  --muted: #9db2c8;
+  --graphite: #eef2f3;
+  --graphite-soft: #c9d1d4;
+  --line: rgba(255, 255, 255, 0.1);
+  --shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
+  --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.4);
+  --surface: linear-gradient(160deg, #1b2124 0%, #151a1c 100%);
+  --surface-flat: #1a2023;
+  --surface-border: rgba(255, 255, 255, 0.09);
+  --muted: #a3adb1;
 }
 
 html[data-theme="dark"] body {
-  background: #08111d;
+  background: #0d1011;
 }
 
 html[data-theme="dark"] .page-shell {
   background:
-    radial-gradient(900px 520px at 8% 0%, rgba(22, 139, 250, 0.22), transparent 70%),
-    radial-gradient(800px 500px at 100% 12%, rgba(22, 139, 250, 0.14), transparent 70%),
-    radial-gradient(900px 600px at 0% 55%, rgba(77, 174, 252, 0.1), transparent 70%),
-    radial-gradient(900px 600px at 100% 85%, rgba(22, 139, 250, 0.12), transparent 70%),
-    linear-gradient(180deg, #0a1522 0%, #0b1a2c 50%, #0a1626 100%);
+    radial-gradient(900px 520px at 8% 0%, rgba(22, 139, 250, 0.07), transparent 70%),
+    linear-gradient(180deg, #101415 0%, #121617 50%, #0f1314 100%);
 }
 
 html[data-theme="dark"] .site-header {
-  background: linear-gradient(90deg, rgba(10, 21, 34, 0.9), rgba(13, 28, 46, 0.9));
+  background: rgba(18, 22, 23, 0.92);
   border-bottom-color: var(--surface-border);
 }
 
 html[data-theme="dark"] .feature-section {
-  background: linear-gradient(180deg, rgba(22, 139, 250, 0) 0%, rgba(22, 139, 250, 0.07) 100%);
+  background: linear-gradient(180deg, rgba(22, 139, 250, 0) 0%, rgba(22, 139, 250, 0.03) 100%);
 }
 
 html[data-theme="dark"] .coach-section {
-  background: linear-gradient(135deg, rgba(22, 139, 250, 0.1), rgba(15, 39, 68, 0.5));
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), rgba(22, 139, 250, 0.05));
   border-top-color: var(--surface-border);
   border-bottom-color: var(--surface-border);
 }
 
 html[data-theme="dark"] .roadmap-section {
-  background: linear-gradient(180deg, rgba(22, 139, 250, 0) 0%, rgba(22, 139, 250, 0.08) 100%);
+  background: linear-gradient(180deg, rgba(22, 139, 250, 0) 0%, rgba(22, 139, 250, 0.04) 100%);
 }
 
 html[data-theme="dark"] .site-footer {
-  background: linear-gradient(180deg, rgba(22, 139, 250, 0) 0%, rgba(22, 139, 250, 0.08) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.25) 100%);
 }
 
 html[data-theme="dark"] .footer-grid {
@@ -2060,35 +2057,45 @@ html[data-theme="dark"] .nav-links {
 }
 
 html[data-theme="dark"] .light-card {
-  background: linear-gradient(160deg, #18304d 0%, #112641 100%);
+  background: linear-gradient(160deg, #1f2629 0%, #171c1e 100%);
   border-color: var(--surface-border);
+}
+
+html[data-theme="dark"] .dark-card,
+html[data-theme="dark"] .profile-preview {
+  background: linear-gradient(135deg, #0d1011, #1d2427);
+  border: 1px solid var(--surface-border);
+}
+
+html[data-theme="dark"] .cta-card {
+  background: linear-gradient(135deg, #1a2023 0%, #1458a0 100%);
 }
 
 html[data-theme="dark"] .hero-stats div,
 html[data-theme="dark"] .assistant-note,
 html[data-theme="dark"] .ghost-button {
-  background: rgba(22, 39, 61, 0.7);
+  background: rgba(26, 32, 35, 0.75);
   border-color: var(--surface-border);
 }
 
 html[data-theme="dark"] .hero-mascot-card {
-  background: linear-gradient(180deg, rgba(20, 38, 60, 0.85) 0%, rgba(13, 26, 43, 0.8) 100%);
+  background: linear-gradient(180deg, rgba(26, 32, 35, 0.85) 0%, rgba(18, 22, 23, 0.8) 100%);
 }
 
 html[data-theme="dark"] .mascot-caption {
-  background: linear-gradient(180deg, rgba(22, 39, 61, 0.95), rgba(15, 29, 48, 0.9));
+  background: linear-gradient(180deg, rgba(26, 32, 35, 0.95), rgba(20, 25, 27, 0.9));
   border-color: var(--surface-border);
   box-shadow: none;
 }
 
 html[data-theme="dark"] .glass-tag {
-  background: rgba(117, 201, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
   border-color: var(--surface-border);
-  color: #bddcff;
+  color: #d5dcdf;
 }
 
 html[data-theme="dark"] .safeguard-row div {
-  background: linear-gradient(135deg, rgba(22, 139, 250, 0.14), rgba(15, 39, 68, 0.6));
+  background: linear-gradient(135deg, rgba(22, 139, 250, 0.1), rgba(26, 32, 35, 0.7));
   border-color: var(--surface-border);
 }
 
@@ -2113,8 +2120,8 @@ html[data-theme="dark"] .coach-save.saved {
 html[data-theme="dark"] .secondary-button,
 html[data-theme="dark"] .role-tabs button,
 html[data-theme="dark"] .slider-controls > button {
-  background: linear-gradient(180deg, #1a3150, #132741);
-  border-color: rgba(117, 201, 255, 0.24);
+  background: linear-gradient(180deg, #222a2e, #1a2124);
+  border-color: rgba(255, 255, 255, 0.14);
   color: var(--graphite);
 }
 
@@ -2129,7 +2136,7 @@ html[data-theme="dark"] .coach-search,
 html[data-theme="dark"] .waitlist-form input,
 html[data-theme="dark"] .waitlist-form select {
   background: var(--surface-flat);
-  border-color: rgba(117, 201, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.14);
   color: var(--graphite);
 }
 
@@ -2138,7 +2145,7 @@ html[data-theme="dark"] .coach-search input {
 }
 
 html[data-theme="dark"] input::placeholder {
-  color: #6f869d;
+  color: #7b868b;
 }
 
 html[data-theme="dark"] .role-toggle button {
@@ -2159,11 +2166,11 @@ html[data-theme="dark"] .back-to-top {
 }
 
 html[data-theme="dark"] .modal-overlay {
-  background: rgba(2, 6, 12, 0.72);
+  background: rgba(0, 0, 0, 0.72);
 }
 
 html[data-theme="dark"] .slider-dots button {
-  background: rgba(117, 201, 255, 0.28);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 html[data-theme="dark"] .slider-dots button.active {
@@ -2229,7 +2236,7 @@ html[data-theme="dark"] .cta-card .section-kicker {
 }
 
 html[data-theme="dark"] .coach-sport {
-  background: rgba(117, 201, 255, 0.14);
+  background: rgba(22, 139, 250, 0.18);
   color: var(--sky);
 }
 
@@ -2240,7 +2247,7 @@ html[data-theme="dark"] .profile-preview .coach-sport {
 
 html[data-theme="dark"] .feature-icon,
 html[data-theme="dark"] .success-icon {
-  background: linear-gradient(135deg, rgba(22, 139, 250, 0.22), rgba(117, 201, 255, 0.16));
+  background: linear-gradient(135deg, rgba(22, 139, 250, 0.2), rgba(22, 139, 250, 0.1));
   color: var(--sky);
 }
 
