@@ -107,7 +107,7 @@ img {
 .brand-mark {
   width: 150px;
   min-width: 150px;
-  background: #000;
+  background: #121617;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: var(--shadow-soft);
@@ -336,7 +336,7 @@ img {
 }
 
 .hero-logo-card {
-  background: #020202;
+  background: #121617;
   border-radius: 30px;
   padding: 18px;
   overflow: hidden;
@@ -1988,4 +1988,274 @@ body {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Dark theme */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --graphite: #e8f1fb;
+  --graphite-soft: #c3d3e4;
+  --line: rgba(117, 201, 255, 0.18);
+  --shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.35);
+  --surface: linear-gradient(160deg, #16273d 0%, #0f1d30 100%);
+  --surface-flat: #13243a;
+  --surface-border: rgba(117, 201, 255, 0.16);
+  --muted: #9db2c8;
+}
+
+html[data-theme="dark"] body {
+  background: #08111d;
+}
+
+html[data-theme="dark"] .page-shell {
+  background:
+    radial-gradient(900px 520px at 8% 0%, rgba(22, 139, 250, 0.22), transparent 70%),
+    radial-gradient(800px 500px at 100% 12%, rgba(22, 139, 250, 0.14), transparent 70%),
+    radial-gradient(900px 600px at 0% 55%, rgba(77, 174, 252, 0.1), transparent 70%),
+    radial-gradient(900px 600px at 100% 85%, rgba(22, 139, 250, 0.12), transparent 70%),
+    linear-gradient(180deg, #0a1522 0%, #0b1a2c 50%, #0a1626 100%);
+}
+
+html[data-theme="dark"] .site-header {
+  background: linear-gradient(90deg, rgba(10, 21, 34, 0.9), rgba(13, 28, 46, 0.9));
+  border-bottom-color: var(--surface-border);
+}
+
+html[data-theme="dark"] .feature-section {
+  background: linear-gradient(180deg, rgba(22, 139, 250, 0) 0%, rgba(22, 139, 250, 0.07) 100%);
+}
+
+html[data-theme="dark"] .coach-section {
+  background: linear-gradient(135deg, rgba(22, 139, 250, 0.1), rgba(15, 39, 68, 0.5));
+  border-top-color: var(--surface-border);
+  border-bottom-color: var(--surface-border);
+}
+
+html[data-theme="dark"] .roadmap-section {
+  background: linear-gradient(180deg, rgba(22, 139, 250, 0) 0%, rgba(22, 139, 250, 0.08) 100%);
+}
+
+html[data-theme="dark"] .site-footer {
+  background: linear-gradient(180deg, rgba(22, 139, 250, 0) 0%, rgba(22, 139, 250, 0.08) 100%);
+}
+
+html[data-theme="dark"] .footer-grid {
+  border-top-color: var(--surface-border);
+}
+
+/* Surfaces */
+html[data-theme="dark"] .feature-card,
+html[data-theme="dark"] .roadmap-card,
+html[data-theme="dark"] .coach-card,
+html[data-theme="dark"] .faq-item,
+html[data-theme="dark"] .trust-card,
+html[data-theme="dark"] .role-panel,
+html[data-theme="dark"] .coach-empty,
+html[data-theme="dark"] .modal-card,
+html[data-theme="dark"] .nav-links {
+  background: var(--surface);
+  border-color: var(--surface-border);
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="dark"] .light-card {
+  background: linear-gradient(160deg, #18304d 0%, #112641 100%);
+  border-color: var(--surface-border);
+}
+
+html[data-theme="dark"] .hero-stats div,
+html[data-theme="dark"] .assistant-note,
+html[data-theme="dark"] .ghost-button {
+  background: rgba(22, 39, 61, 0.7);
+  border-color: var(--surface-border);
+}
+
+html[data-theme="dark"] .hero-mascot-card {
+  background: linear-gradient(180deg, rgba(20, 38, 60, 0.85) 0%, rgba(13, 26, 43, 0.8) 100%);
+}
+
+html[data-theme="dark"] .mascot-caption {
+  background: linear-gradient(180deg, rgba(22, 39, 61, 0.95), rgba(15, 29, 48, 0.9));
+  border-color: var(--surface-border);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .glass-tag {
+  background: rgba(117, 201, 255, 0.1);
+  border-color: var(--surface-border);
+  color: #bddcff;
+}
+
+html[data-theme="dark"] .safeguard-row div {
+  background: linear-gradient(135deg, rgba(22, 139, 250, 0.14), rgba(15, 39, 68, 0.6));
+  border-color: var(--surface-border);
+}
+
+/* Controls */
+html[data-theme="dark"] .icon-button,
+html[data-theme="dark"] .coach-save,
+html[data-theme="dark"] .shortlist-list li {
+  background: var(--surface-flat);
+  border-color: var(--surface-border);
+  color: var(--graphite);
+}
+
+html[data-theme="dark"] .coach-save {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .coach-save:hover,
+html[data-theme="dark"] .coach-save.saved {
+  color: #ff5c8a;
+}
+
+html[data-theme="dark"] .secondary-button,
+html[data-theme="dark"] .role-tabs button,
+html[data-theme="dark"] .slider-controls > button {
+  background: linear-gradient(180deg, #1a3150, #132741);
+  border-color: rgba(117, 201, 255, 0.24);
+  color: var(--graphite);
+}
+
+html[data-theme="dark"] .role-tabs button.active {
+  background: linear-gradient(135deg, var(--electric), #4daefc);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .coach-filters select,
+html[data-theme="dark"] .coach-search,
+html[data-theme="dark"] .waitlist-form input,
+html[data-theme="dark"] .waitlist-form select {
+  background: var(--surface-flat);
+  border-color: rgba(117, 201, 255, 0.22);
+  color: var(--graphite);
+}
+
+html[data-theme="dark"] .coach-search input {
+  color: var(--graphite);
+}
+
+html[data-theme="dark"] input::placeholder {
+  color: #6f869d;
+}
+
+html[data-theme="dark"] .role-toggle button {
+  background: var(--surface-flat);
+  border-color: var(--surface-border);
+  color: var(--graphite);
+}
+
+html[data-theme="dark"] .role-toggle .active {
+  background: var(--electric);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .back-to-top {
+  background: var(--electric);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .modal-overlay {
+  background: rgba(2, 6, 12, 0.72);
+}
+
+html[data-theme="dark"] .slider-dots button {
+  background: rgba(117, 201, 255, 0.28);
+}
+
+html[data-theme="dark"] .slider-dots button.active {
+  background: var(--sky);
+}
+
+/* Text */
+html[data-theme="dark"] .hero-description,
+html[data-theme="dark"] .palette-copy p,
+html[data-theme="dark"] .section-heading p,
+html[data-theme="dark"] .feature-card p,
+html[data-theme="dark"] .split-card p,
+html[data-theme="dark"] .roadmap-card p,
+html[data-theme="dark"] .faq-intro,
+html[data-theme="dark"] .faq-item p,
+html[data-theme="dark"] .site-footer p,
+html[data-theme="dark"] .modal-card p,
+html[data-theme="dark"] .trust-card p,
+html[data-theme="dark"] .hero-stats span,
+html[data-theme="dark"] .mascot-caption span,
+html[data-theme="dark"] .split-card li,
+html[data-theme="dark"] .coach-meta,
+html[data-theme="dark"] .coach-quals li,
+html[data-theme="dark"] .coach-bio,
+html[data-theme="dark"] .coach-count,
+html[data-theme="dark"] .coach-search,
+html[data-theme="dark"] .shortlist-info span,
+html[data-theme="dark"] .shortlist-empty,
+html[data-theme="dark"] .role-panel li,
+html[data-theme="dark"] .safeguard-row span,
+html[data-theme="dark"] .slider-count,
+html[data-theme="dark"] .waitlist-form label span,
+html[data-theme="dark"] .footer-links a {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .dark-card p,
+html[data-theme="dark"] .dark-card li {
+  color: #d7e9ff;
+}
+
+html[data-theme="dark"] .profile-preview .coach-meta,
+html[data-theme="dark"] .profile-preview .coach-bio {
+  color: #cfe4fb;
+}
+
+html[data-theme="dark"] .nav-links a:hover,
+html[data-theme="dark"] .footer-links a:hover {
+  color: var(--sky);
+}
+
+html[data-theme="dark"] .section-kicker,
+html[data-theme="dark"] .hero-copy h1 span,
+html[data-theme="dark"] .trust-step,
+html[data-theme="dark"] .roadmap-card span,
+html[data-theme="dark"] .link-button {
+  color: var(--sky);
+}
+
+html[data-theme="dark"] .dark-card .section-kicker,
+html[data-theme="dark"] .cta-card .section-kicker {
+  color: #d7e9ff;
+}
+
+html[data-theme="dark"] .coach-sport {
+  background: rgba(117, 201, 255, 0.14);
+  color: var(--sky);
+}
+
+html[data-theme="dark"] .profile-preview .coach-sport {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .feature-icon,
+html[data-theme="dark"] .success-icon {
+  background: linear-gradient(135deg, rgba(22, 139, 250, 0.22), rgba(117, 201, 255, 0.16));
+  color: var(--sky);
+}
+
+html[data-theme="dark"] .form-error {
+  color: #ff7b7b;
+}
+
+html[data-theme="dark"] .brand-mark {
+  box-shadow: 0 0 0 1px var(--surface-border), var(--shadow-soft);
+}
+
+.theme-toggle svg {
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(18deg);
 }

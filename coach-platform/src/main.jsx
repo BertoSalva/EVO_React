@@ -18,10 +18,12 @@ import {
   MapPin,
   Menu,
   MessageSquareText,
+  Moon,
   School,
   Search,
   ShieldCheck,
   Sparkles,
+  Sun,
   Users,
   X,
 } from 'lucide-react'
@@ -396,6 +398,33 @@ function useShortlist() {
   return { ids, toggle }
 }
 
+const THEME_KEY = 'evo-theme'
+
+function useTheme() {
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+  )
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1522' : '#17202B')
+  }, [theme])
+
+  const toggle = () =>
+    setTheme((current) => {
+      const next = current === 'dark' ? 'light' : 'dark'
+      try {
+        window.localStorage.setItem(THEME_KEY, next)
+      } catch {
+        // Storage unavailable; the choice still applies for this visit.
+      }
+      return next
+    })
+
+  return { theme, toggle }
+}
+
 function ScrollUI() {
   const [progress, setProgress] = useState(0)
 
@@ -738,6 +767,7 @@ function App() {
   const [activeFaq, setActiveFaq] = useState(0)
   const [shortlistOpen, setShortlistOpen] = useState(false)
   const shortlist = useShortlist()
+  const { theme, toggle: toggleTheme } = useTheme()
   const savedCoaches = useMemo(() => coaches.filter((coach) => shortlist.ids.includes(coach.id)), [shortlist.ids])
 
   useEffect(() => {
@@ -791,6 +821,14 @@ function App() {
           </nav>
 
           <div className="header-actions">
+            <button
+              className="icon-button theme-toggle"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+            >
+              {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
             <button
               className="icon-button shortlist-button"
               onClick={() => setShortlistOpen(true)}
