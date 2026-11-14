@@ -14,7 +14,7 @@
 //   photo          optional image URL or imported asset; initials are shown when omitted
 //   email          optional; when set, "Enquire" opens an email instead of the waitlist form
 
-export const coaches = [
+export const sampleCoaches = [
   {
     id: 'sample-1',
     name: 'Sample Coach One',
@@ -61,5 +61,3 @@ export const coaches = [
     experience: '12 years',
   },
 ]
-
-export const sportOptions = ['Rugby', 'Football', 'Netball', 'Cricket', 'Athletics', 'Multi-sport']

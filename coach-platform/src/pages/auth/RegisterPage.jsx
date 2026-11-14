@@ -1,0 +1,134 @@
+import React, { useState } from 'react'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
+import { AuthCard } from '@/components/auth/AuthCard'
+import { Field } from '@/components/common/Field'
+import { Notice } from '@/components/common/Notice'
+import { homeFor } from '@/config/routes'
+import { useAuth } from '@/context/AuthContext'
+import { EMAIL_PATTERN, PASSWORD_HINT, passwordProblem } from '@/utils/validation'
+
+const REGISTER_TYPES = [
+  { id: 'coach', label: 'Coach' },
+  { id: 'institution', label: 'Institution' },
+  { id: 'individual', label: 'Parent / athlete' },
+]
+
+export function RegisterPage() {
+  const { user, registerCoach, registerClient } = useAuth()
+  const navigate = useNavigate()
+  const [params, setParams] = useSearchParams()
+  const requested = params.get('type')
+  const type = REGISTER_TYPES.some((item) => item.id === requested) ? requested : 'coach'
+
+  const [fullName, setFullName] = useState('')
+  const [organisation, setOrganisation] = useState('')
+  const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
+  const [city, setCity] = useState('')
+  const [password, setPassword] = useState('')
+  const [accepted, setAccepted] = useState(false)
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  if (user) return <Navigate to={homeFor(user.role)} replace />
+
+  const submit = async (event) => {
+    event.preventDefault()
+    setError('')
+    if (!fullName.trim()) return setError('Please enter your full name.')
+    if (type === 'institution' && !organisation.trim()) return setError('Please enter your institution name.')
+    if (!EMAIL_PATTERN.test(email)) return setError('Please enter a valid email address.')
+    const problem = passwordProblem(password)
+    if (problem) return setError(problem)
+    if (!accepted) return setError('Please confirm you agree to be contacted about your account.')
+
+    setBusy(true)
+    try {
+      const base = { email: email.trim(), password, fullName: fullName.trim(), phone: phone.trim() || null }
+      const me =
+        type === 'coach'
+          ? await registerCoach(base)
+          : await registerClient({
+              ...base,
+              clientType: type === 'institution' ? 'Institution' : 'Individual',
+              organisationName: type === 'institution' ? organisation.trim() : null,
+              city: city.trim() || null,
+            })
+      navigate(homeFor(me.role), { replace: true })
+    } catch (err) {
+      setError(err.message)
+      setBusy(false)
+    }
+  }
+
+  const intro =
+    type === 'coach'
+      ? 'Create your account, build your profile and submit it for screening. Once approved, you are listed for schools, clubs and parents to find.'
+      : type === 'institution'
+        ? 'Create an account for your school, club or university to find and shortlist screened coaches.'
+        : 'Create an account to find screened coaches for yourself or your child.'
+
+  return (
+    <AuthCard
+      kicker="Join EVO"
+      title={type === 'coach' ? 'Join as a coach' : type === 'institution' ? 'Register your institution' : 'Create your account'}
+      intro={intro}
+      footer={
+        <>
+          <span>Already have an account?</span> <Link to="/login">Sign in</Link>
+        </>
+      }
+    >
+      <div className="type-tabs" role="tablist" aria-label="Account type">
+        {REGISTER_TYPES.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={type === item.id}
+            className={type === item.id ? 'active' : ''}
+            onClick={() => setParams({ type: item.id }, { replace: true })}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <form className="waitlist-form" onSubmit={submit} noValidate>
+        {type === 'institution' ? (
+          <Field label="Institution name">
+            <input value={organisation} onChange={(e) => setOrganisation(e.target.value)} placeholder="School, club or university" />
+          </Field>
+        ) : null}
+        <Field label={type === 'institution' ? 'Your full name' : 'Full name'}>
+          <input autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Your full name" />
+        </Field>
+        <Field label="Email address">
+          <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+        </Field>
+        <div className="form-row">
+          <Field label="Phone (optional)">
+            <input type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+          </Field>
+          {type !== 'coach' ? (
+            <Field label="City (optional)">
+              <input autoComplete="address-level2" value={city} onChange={(e) => setCity(e.target.value)} placeholder="Johannesburg" />
+            </Field>
+          ) : null}
+        </div>
+        <Field label="Password" hint={PASSWORD_HINT}>
+          <input type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        </Field>
+        <label className="check-row">
+          <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
+          <span>I agree that EVO may contact me about my account and, for coaches, about screening and references.</span>
+        </label>
+        <Notice>{error}</Notice>
+        <button className="primary-button full-width" type="submit" disabled={busy}>
+          {busy ? 'Creating account…' : <>Create account <ArrowRight size={16} /></>}
+        </button>
+      </form>
+    </AuthCard>
+  )
+}

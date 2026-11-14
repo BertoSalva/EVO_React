@@ -1,0 +1,103 @@
+import React, { useCallback, useEffect, useState } from 'react'
+import { Send } from 'lucide-react'
+import { Notice } from '@/components/common/Notice'
+import { PageShell } from '@/components/layout/PageShell'
+import { useAuth } from '@/context/AuthContext'
+import { BankPanel } from '@/features/coach/BankPanel'
+import { DocumentsPanel } from '@/features/coach/DocumentsPanel'
+import { Panel } from '@/features/coach/Panel'
+import { PayoutsPanel } from '@/features/coach/PayoutsPanel'
+import { ProfileForm } from '@/features/coach/ProfileForm'
+import { ReferencesPanel } from '@/features/coach/ReferencesPanel'
+import { StatusCard } from '@/features/coach/StatusCard'
+import { coachService } from '@/services/coachService'
+
+export function CoachDashboardPage() {
+  const { user } = useAuth()
+  const [coach, setCoach] = useState(null)
+  const [error, setError] = useState('')
+  const [submitError, setSubmitError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+
+  const reload = useCallback(async () => {
+    try {
+      setCoach(await coachService.getProfile())
+      setError('')
+    } catch (err) {
+      setError(err.message)
+    }
+  }, [])
+
+  useEffect(() => {
+    reload()
+  }, [reload])
+
+  const submit = async () => {
+    setSubmitError('')
+    setSubmitting(true)
+    try {
+      setCoach(await coachService.submit())
+    } catch (err) {
+      setSubmitError(err.message)
+      reload()
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  const canSubmit = coach && (coach.status === 'Draft' || coach.status === 'Rejected')
+  const ready = canSubmit && !(coach.missingForSubmission || []).length
+
+  return (
+    <PageShell>
+      <section className="dash-section">
+        <div className="container dash-container">
+          <div className="dash-heading">
+            <p className="section-kicker">Coach dashboard</p>
+            <h1>Welcome{user?.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}.</h1>
+          </div>
+
+          {error ? <Notice>{error}</Notice> : null}
+          {!coach && !error ? <p className="empty-note">Loading your profile…</p> : null}
+
+          {coach ? (
+            <>
+              <StatusCard coach={coach} />
+
+              {canSubmit ? (
+                <div className="submit-bar">
+                  <div>
+                    <strong>{ready ? 'Ready to submit' : 'Not ready yet'}</strong>
+                    <span>{ready ? 'Send your profile to our team for screening.' : 'Finish the items above before you submit.'}</span>
+                  </div>
+                  <button className="primary-button" type="button" onClick={submit} disabled={!ready || submitting}>
+                    {submitting ? 'Submitting…' : <>Submit for screening <Send size={16} /></>}
+                  </button>
+                </div>
+              ) : null}
+              <Notice>{submitError}</Notice>
+
+              <div className="panel-stack">
+                <Panel step="1" title="Your profile" intro="This is what schools, clubs and parents see once you are listed.">
+                  <ProfileForm coach={coach} onSaved={setCoach} />
+                </Panel>
+                <Panel step="2" title="Documents" intro="Upload your ID, coaching qualification, first aid certificate and police clearance. Documents are only visible to EVO's screening team.">
+                  <DocumentsPanel coach={coach} reload={reload} />
+                </Panel>
+                <Panel step="3" title="References" intro="Add people who can speak to your coaching. We email each of them a short form.">
+                  <ReferencesPanel coach={coach} reload={reload} />
+                </Panel>
+                <Panel step="4" title="Payout details" intro="Where we pay you after sessions are completed. Not shown to anyone else.">
+                  <BankPanel />
+                </Panel>
+                <Panel title="Payouts" intro="EVO deducts a commission from each paid session.">
+                  <PayoutsPanel />
+                </Panel>
+              </div>
+            </>
+          ) : null}
+        </div>
+      </section>
+    </PageShell>
+  )
+}

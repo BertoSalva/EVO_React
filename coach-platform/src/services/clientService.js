@@ -1,0 +1,6 @@
+import { http } from './httpClient'
+
+export const clientService = {
+  getProfile: () => http.get('/client/me'),
+  updateProfile: (body) => http.put('/client/me', body),
+}

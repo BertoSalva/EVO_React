@@ -1,0 +1,24 @@
+export const ROUTES = Object.freeze({
+  home: '/',
+  login: '/login',
+  register: '/register',
+  forgotPassword: '/forgot-password',
+  resetPassword: '/reset-password',
+  reference: '/reference',
+  coachProfile: (id) => `/coaches/${id}`,
+  coachDashboard: '/coach',
+  clientAccount: '/account',
+  admin: '/admin',
+  coachesSection: '/#coaches',
+})
+
+export function registerRoute(type) {
+  return `${ROUTES.register}?type=${type}`
+}
+
+export function homeFor(role) {
+  if (role === 'Admin') return ROUTES.admin
+  if (role === 'Coach') return ROUTES.coachDashboard
+  if (role === 'Client') return ROUTES.clientAccount
+  return ROUTES.home
+}

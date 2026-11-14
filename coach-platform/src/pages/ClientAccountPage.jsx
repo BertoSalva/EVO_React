@@ -1,0 +1,113 @@
+import React, { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, BadgeCheck } from 'lucide-react'
+import { Field } from '@/components/common/Field'
+import { Notice } from '@/components/common/Notice'
+import { PageShell } from '@/components/layout/PageShell'
+import { useAuth } from '@/context/AuthContext'
+import { clientService } from '@/services/clientService'
+
+export function ClientAccountPage() {
+  const { user } = useAuth()
+  const [profile, setProfile] = useState(null)
+  const [form, setForm] = useState({ fullName: '', organisationName: '', phone: '', city: '' })
+  const [error, setError] = useState('')
+  const [saved, setSaved] = useState(false)
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    clientService.getProfile()
+      .then((data) => {
+        setProfile(data)
+        setForm({
+          fullName: data.displayName || '',
+          organisationName: data.organisationName || '',
+          phone: data.phone || '',
+          city: data.city || '',
+        })
+      })
+      .catch((err) => setError(err.message))
+  }, [])
+
+  const set = (key) => (event) => {
+    setSaved(false)
+    setForm((current) => ({ ...current, [key]: event.target.value }))
+  }
+
+  const save = async (event) => {
+    event.preventDefault()
+    setError('')
+    setSaved(false)
+    if (!form.fullName.trim()) return setError('Please enter your name.')
+    setBusy(true)
+    try {
+      const data = await clientService.updateProfile({
+        fullName: form.fullName.trim(),
+        organisationName: form.organisationName.trim() || null,
+        phone: form.phone.trim() || null,
+        city: form.city.trim() || null,
+      })
+      setProfile(data)
+      setSaved(true)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const institution = profile?.clientType === 'Institution'
+
+  return (
+    <PageShell>
+      <section className="dash-section">
+        <div className="container dash-container narrow">
+          <div className="dash-heading">
+            <p className="section-kicker">{institution ? 'Institution account' : 'Your account'}</p>
+            <h1>Welcome{user?.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}.</h1>
+          </div>
+
+          <div className="submit-bar">
+            <div>
+              <strong>Find a screened coach</strong>
+              <span>Every coach listed on EVO has been through document and reference checks.</span>
+            </div>
+            <Link className="primary-button" to="/#coaches">Browse coaches <ArrowRight size={16} /></Link>
+          </div>
+
+          <section className="panel">
+            <header className="panel-head">
+              <div>
+                <h2>Your details</h2>
+                <p>{user?.email}</p>
+              </div>
+            </header>
+            <form className="waitlist-form" onSubmit={save} noValidate>
+              {institution ? (
+                <Field label="Institution name">
+                  <input value={form.organisationName} onChange={set('organisationName')} />
+                </Field>
+              ) : null}
+              <Field label="Full name">
+                <input value={form.fullName} onChange={set('fullName')} />
+              </Field>
+              <div className="form-row">
+                <Field label="Phone">
+                  <input type="tel" value={form.phone} onChange={set('phone')} />
+                </Field>
+                <Field label="City">
+                  <input value={form.city} onChange={set('city')} />
+                </Field>
+              </div>
+              <Notice>{error}</Notice>
+              {saved ? <Notice kind="ok"><BadgeCheck size={14} /> Details saved.</Notice> : null}
+              <button className="primary-button" type="submit" disabled={busy || !profile}>
+                {busy ? 'Saving…' : 'Save details'}
+              </button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </PageShell>
+  )
+}

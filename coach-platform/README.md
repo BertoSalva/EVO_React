@@ -1,81 +1,81 @@
-# EVO — Sports Coaching Marketplace Landing Page
+# EVO coaching marketplace (front-end)
 
-A polished **React + Vite** landing-page concept for a future sports coaching marketplace.
+React 18 + Vite single-page app for the EVO coaching marketplace. It talks to the EVO .NET API (`/api/v1`).
 
-This version has been updated to use your:
-- **EVO logo**
-- **robot coach character / mascot**
-- **clean white, blue and graphite technology-inspired theme**
+Features: public coach directory and profiles, coach self-registration and self-listing (profile, documents, references, bank details, payouts), client/institution accounts, referee form, admin screening (documents, references, approve/reject/suspend), reviews moderation and payouts, light and dark theme.
 
-## Quick start
+## Run locally
 
-Requires **Node.js 18+** and npm.
-
-1. Extract the ZIP.
-2. Open a terminal inside the `coach-platform` folder.
-3. Run:
+1. Start the API (Visual Studio, `https://localhost:7080`). The API's CORS policy allows `http://localhost:5173`.
+2. In this folder:
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+npm run preview  # serve the production build locally
 ```
 
-4. Open the local URL shown in the terminal, usually:
+Windows shortcut: `start-windows.bat`.
 
-```bash
-http://localhost:5173
+## Environment
+
+All configuration is read in one place: [src/config/env.js](src/config/env.js).
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `VITE_API_URL` | Base URL of the EVO API, no trailing slash | `https://localhost:7080` |
+
+Vite loads, in order of precedence: shell/CI variables, `.env.[mode].local`, `.env.local`, `.env.[mode]`, `.env`.
+
+- `.env.development` is committed (local defaults, no secrets).
+- `.env.local` is for personal overrides and is git-ignored. See `.env.example`.
+- Only `VITE_*` values reach the browser, so never put secrets in these files.
+
+### Netlify
+
+Set `VITE_API_URL` under Site settings > Environment variables to the API's public HTTPS URL, then redeploy. The API's CORS policy must allow the Netlify site origin. A production build without `VITE_API_URL` logs an error and falls back to localhost.
+
+## Structure
+
+```
+src/
+  main.jsx            bootstrap only
+  App.jsx             providers and routes
+  config/             env.js (environment), routes.js (paths, homeFor)
+  services/           all API access
+    httpClient.js       fetch wrapper, ApiError, protected file download
+    tokenStorage.js     JWT storage
+    authService.js      login, register, me, password reset
+    coachService.js     public directory + the signed-in coach's own profile
+    adminService.js    screening, reviews, payouts
+    clientService.js    client account
+    referenceService.js referee form
+  context/            AuthContext (user, login, logout)
+  routes/             RequireRole route guard
+  hooks/              useTheme, useShortlist, useCoachList
+  constants/          sports, levels, provinces, document labels
+  utils/              format.js, validation.js
+  data/               static home-page content and sample coaches
+  components/
+    layout/             SiteHeader, SiteFooter, PageShell, BrandMark
+    common/             Field, Notice, StatusBadge, Slider, ScrollUI
+    auth/               AuthCard
+  features/           feature-specific UI: home/, coach/, admin/
+  pages/              one component per route (auth/, coach/, admin/ plus top-level pages)
+  styles/             styles.css, app.css
+  assets/             images
 ```
 
-## Windows one-click start
+Rules of thumb:
 
-Double-click `start-windows.bat`.
+- Pages and features never call `fetch`; they use a service from `src/services`.
+- Imports use the `@/` alias for `src/` (configured in `vite.config.js` and `jsconfig.json`).
+- Paths come from `ROUTES` in `src/config/routes.js`.
 
-If dependencies are not installed yet, it will install them first and then start the Vite dev server.
+## API notes
 
-## Production build
-
-```bash
-npm run build
-npm run preview
-```
-
-## What is included
-
-- Responsive premium landing page
-- EVO branding integrated into the UI
-- Robot mascot used in selected sections as the coach guide / brand character
-- Futuristic design system based on your supplied palette
-- Mobile navigation
-- Waitlist modal for coaches and institutions
-- FAQ section
-- Clean component structure that can be extended into a full web app
-
-## Important note
-
-This is still **frontend only**.
-
-The waitlist flow is a demo and **does not save data yet**. When you are ready, you can connect it to:
-- your own backend API
-- Firebase
-- Supabase
-- Formspree / Netlify Forms
-- or any other service
-
-## Suggested next backend phase
-
-1. Authentication
-2. Coach profiles
-3. Institution profiles
-4. Admin dashboard
-5. Verification workflow
-6. Booking requests
-7. Messaging
-8. Payments
-9. Analytics
-
-## Main files
-
-- `src/main.jsx` — page structure and content
-- `src/styles.css` — design system and styling
-- `src/assets/` — logo and mascot assets
-
+- Base path `/api/v1`, camelCase JSON, JWT bearer token (stored under `evo-token` in `localStorage`).
+- Roles: `Coach`, `Client`, `Admin`. Route guards redirect to the right dashboard.
+- Password rule: 8+ characters with an uppercase letter, a lowercase letter and a digit.
+- Documents: PDF, JPG or PNG up to 10 MB.
