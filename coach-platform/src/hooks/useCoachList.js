@@ -10,7 +10,7 @@ function toCard(coach) {
     sport: sports[0]?.sportName || 'Multi-sport',
     sports: sports.map((s) => s.sportName),
     city: coach.city || '',
-    bio: coach.headline || 'EVO-screened coach.',
+    bio: coach.headline || 'Coach profile.',
     qualifications: sports.map((s) => (s.level ? `${s.sportName} · ${s.level}` : s.sportName)),
     experience: `${coach.yearsExperience} years`,
     rating: coach.ratingCount ? coach.ratingAverage : null,

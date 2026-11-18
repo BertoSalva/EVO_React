@@ -139,7 +139,7 @@ export function CoachDirectory({ coaches, sample, savedIds, onToggleSave }) {
           </Slider>
         ) : loading ? null : coaches.length === 0 ? (
           <div className="coach-empty">
-            <p>No coaches are listed yet. Coaches appear here once EVO has screened and approved them.</p>
+            <p>No coaches are listed yet. Coaches appear here once they have been approved.</p>
             <Link to="/register?type=coach" className="secondary-button">Join as a coach</Link>
           </div>
         ) : (

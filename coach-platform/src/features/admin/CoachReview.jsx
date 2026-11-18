@@ -182,7 +182,12 @@ export function CoachReview({ id, onBack }) {
           {p.status === 'Suspended' ? (
             <button type="button" className="primary-button" disabled={busy} onClick={() => decide('reinstate')}>Reinstate</button>
           ) : null}
-          {p.status === 'Draft' || p.status === 'Rejected' ? <span className="empty-note">Waiting for the coach to submit.</span> : null}
+          {p.status === 'Draft' || p.status === 'Rejected' ? (
+            <>
+              <button type="button" className="primary-button" disabled={busy} onClick={() => decide('publish')}>Publish now</button>
+              <span className="empty-note">The coach has not submitted. Publishing skips the screening checks.</span>
+            </>
+          ) : null}
         </div>
       </div>
     </>

@@ -8,6 +8,8 @@ export const adminService = {
   reviewDocument: (id, { approve, note }) => http.post(`/admin/documents/${id}/review`, { approve, note: note || null }),
   openDocument: (id) => openProtectedFile(`/admin/documents/${id}/download`),
 
+  listInstitutions: () => http.get('/admin/institutions'),
+
   listReviews: () => http.get('/admin/reviews'),
   setReviewVisibility: (id, action) => http.post(`/admin/reviews/${id}/${action}`),
 

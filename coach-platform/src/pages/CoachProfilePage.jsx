@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Award, BadgeCheck, MapPin, Star } from 'lucide-react'
+import { ArrowLeft, Award, MapPin, Star } from 'lucide-react'
 import { Notice } from '@/components/common/Notice'
 import { PageShell } from '@/components/layout/PageShell'
 import { useAuth } from '@/context/AuthContext'
 import { coachDirectoryService } from '@/services/coachService'
-import { formatDate, formatMoney, getInitials } from '@/utils/format'
+import { formatDate, getInitials } from '@/utils/format'
 
 export function CoachProfilePage() {
   const { id } = useParams()
@@ -44,10 +44,8 @@ export function CoachProfilePage() {
                 </div>
 
                 <ul className="coach-quals profile-facts">
-                  <li><BadgeCheck size={14} aria-hidden="true" /> Screened by EVO{coach.verifiedAt ? ` on ${formatDate(coach.verifiedAt)}` : ''}</li>
                   <li><Award size={14} aria-hidden="true" /> {coach.yearsExperience} years of experience</li>
                   <li><Star size={14} aria-hidden="true" /> {coach.ratingCount ? `${coach.ratingAverage.toFixed(1)} from ${coach.ratingCount} reviews` : 'No reviews yet'}</li>
-                  <li>{formatMoney(coach.hourlyRate)} per hour</li>
                 </ul>
 
                 {coach.sports?.length ? (

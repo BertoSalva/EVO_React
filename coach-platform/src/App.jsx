@@ -16,7 +16,7 @@ import { ReferencePage } from '@/pages/ReferencePage'
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <AuthProvider>
         <Routes>
           <Route path={ROUTES.home} element={<HomePage />} />
