@@ -962,6 +962,19 @@ img {
   letter-spacing: 0.02em;
 }
 
+.coach-avatar-silhouette {
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(22, 139, 250, 0.18), rgba(22, 139, 250, 0.08));
+  color: var(--electric);
+}
+
+.coach-avatar-silhouette svg {
+  width: 85%;
+  height: 85%;
+}
+
 .coach-sport {
   display: inline-block;
   padding: 4px 10px;

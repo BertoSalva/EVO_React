@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Award, Heart, MapPin, Search, ShieldCheck, Star } from 'lucide-react'
 import { Slider } from '@/components/common/Slider'
 import { SPORT_OPTIONS } from '@/constants'
-import { getInitials } from '@/utils/format'
+import { CoachAvatar } from '@/components/common/CoachAvatar'
 
 export function CoachDirectory({ coaches, sample, savedIds, onToggleSave }) {
   const [query, setQuery] = useState('')
@@ -101,11 +101,7 @@ export function CoachDirectory({ coaches, sample, savedIds, onToggleSave }) {
                   <Heart size={18} fill={savedIds.includes(coach.id) ? 'currentColor' : 'none'} />
                 </button>
                 <div className="coach-card-head">
-                  {coach.photo ? (
-                    <img className="coach-avatar" src={coach.photo} alt={coach.name} />
-                  ) : (
-                    <div className="coach-avatar coach-avatar-initials" aria-hidden="true">{getInitials(coach.name)}</div>
-                  )}
+                  <CoachAvatar photo={coach.photo} name={coach.name} />
                   <div>
                     <h3>{coach.name}</h3>
                     <span className="coach-sport">{coach.sport}</span>

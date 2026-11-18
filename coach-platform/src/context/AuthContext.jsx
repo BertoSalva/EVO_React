@@ -40,6 +40,7 @@ export function AuthProvider({ children }) {
       login: (email, password) => withProfile(() => authService.login(email, password)),
       registerCoach: (data) => withProfile(() => authService.registerCoach(data)),
       registerClient: (data) => withProfile(() => authService.registerClient(data)),
+      registerMedical: (data) => withProfile(() => authService.registerMedical(data)),
       logout: () => {
         authService.signOut()
         setUser(null)

@@ -9,11 +9,12 @@ import { BrandMark } from './BrandMark'
 const SECTION_LINKS = [
   { hash: '#platform', label: 'Platform' },
   { hash: '#coaches', label: 'Coaches' },
+  { to: 'medical', label: 'Medical' },
   { hash: '#trust', label: 'Safety' },
   { hash: '#faq', label: 'FAQ' },
 ]
 
-const DASHBOARD_LABELS = { Admin: 'Admin', Coach: 'My profile', Client: 'My account' }
+const DASHBOARD_LABELS = { Admin: 'Admin', Coach: 'My profile', Client: 'My account', Medical: 'Medical team' }
 
 export function SiteHeader({ shortlistCount = 0, onShortlist }) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -38,8 +39,10 @@ export function SiteHeader({ shortlistCount = 0, onShortlist }) {
         <BrandMark />
 
         <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">
-          {SECTION_LINKS.map(({ hash, label }) => (
-            <a key={hash} href={`${prefix}${hash}`} onClick={close}>{label}</a>
+          {SECTION_LINKS.map(({ hash, label, to }) => (
+            to
+              ? <Link key={to} to={ROUTES.medicalDirectory} onClick={close}>{label}</Link>
+              : <a key={hash} href={`${prefix}${hash}`} onClick={close}>{label}</a>
           ))}
           {user ? (
             <>

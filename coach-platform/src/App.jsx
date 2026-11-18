@@ -12,6 +12,8 @@ import { ClientAccountPage } from '@/pages/ClientAccountPage'
 import { CoachDashboardPage } from '@/pages/coach/CoachDashboardPage'
 import { CoachProfilePage } from '@/pages/CoachProfilePage'
 import { HomePage } from '@/pages/HomePage'
+import { MedicalDashboardPage } from '@/pages/medical/MedicalDashboardPage'
+import { MedicalDirectoryPage } from '@/pages/MedicalDirectoryPage'
 import { ReferencePage } from '@/pages/ReferencePage'
 
 export function App() {
@@ -25,10 +27,12 @@ export function App() {
           <Route path={ROUTES.forgotPassword} element={<ForgotPasswordPage />} />
           <Route path={ROUTES.resetPassword} element={<ResetPasswordPage />} />
           <Route path={ROUTES.reference} element={<ReferencePage />} />
+          <Route path={ROUTES.medicalDirectory} element={<MedicalDirectoryPage />} />
           <Route path="/coaches/:id" element={<CoachProfilePage />} />
           <Route path={ROUTES.coachDashboard} element={<RequireRole role="Coach"><CoachDashboardPage /></RequireRole>} />
           <Route path={ROUTES.clientAccount} element={<RequireRole role="Client"><ClientAccountPage /></RequireRole>} />
           <Route path={ROUTES.admin} element={<RequireRole role="Admin"><AdminDashboardPage /></RequireRole>} />
+          <Route path={ROUTES.medical} element={<RequireRole role="Medical"><MedicalDashboardPage /></RequireRole>} />
           <Route path="*" element={<Navigate to={ROUTES.home} replace />} />
         </Routes>
       </AuthProvider>

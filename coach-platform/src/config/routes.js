@@ -8,6 +8,8 @@ export const ROUTES = Object.freeze({
   coachProfile: (id) => `/coaches/${id}`,
   coachDashboard: '/coach',
   clientAccount: '/account',
+  medical: '/medical',
+  medicalDirectory: '/medicals',
   admin: '/admin',
   coachesSection: '/#coaches',
 })
@@ -20,5 +22,6 @@ export function homeFor(role) {
   if (role === 'Admin') return ROUTES.admin
   if (role === 'Coach') return ROUTES.coachDashboard
   if (role === 'Client') return ROUTES.clientAccount
+  if (role === 'Medical') return ROUTES.medical
   return ROUTES.home
 }

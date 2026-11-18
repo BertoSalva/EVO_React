@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, X } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
-import { getInitials } from '@/utils/format'
+import { CoachAvatar } from '@/components/common/CoachAvatar'
 
 export function ShortlistPanel({ saved, onRemove, onClose }) {
   const { user } = useAuth()
@@ -29,7 +29,7 @@ export function ShortlistPanel({ saved, onRemove, onClose }) {
             <ul className="shortlist-list">
               {saved.map((coach) => (
                 <li key={coach.id}>
-                  <div className="coach-avatar coach-avatar-initials" aria-hidden="true">{getInitials(coach.name)}</div>
+                  <CoachAvatar photo={coach.photo} name={coach.name} />
                   <div className="shortlist-info">
                     <strong>{coach.name}</strong>
                     <span>{coach.sport} · {coach.city}</span>

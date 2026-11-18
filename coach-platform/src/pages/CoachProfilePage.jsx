@@ -5,7 +5,8 @@ import { Notice } from '@/components/common/Notice'
 import { PageShell } from '@/components/layout/PageShell'
 import { useAuth } from '@/context/AuthContext'
 import { coachDirectoryService } from '@/services/coachService'
-import { formatDate, getInitials } from '@/utils/format'
+import { formatDate } from '@/utils/format'
+import { CoachAvatar } from '@/components/common/CoachAvatar'
 
 export function CoachProfilePage() {
   const { id } = useParams()
@@ -33,7 +34,7 @@ export function CoachProfilePage() {
             <>
               <section className="panel">
                 <div className="profile-head">
-                  <div className="coach-avatar coach-avatar-initials" aria-hidden="true">{getInitials(coach.displayName)}</div>
+                  <CoachAvatar photo={coach.photoUrl} name={coach.displayName} />
                   <div>
                     <h1>{coach.displayName}</h1>
                     {coach.headline ? <p className="empty-note">{coach.headline}</p> : null}

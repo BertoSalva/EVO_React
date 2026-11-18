@@ -11,6 +11,7 @@ export const authService = {
   login: (email, password) => authenticate('/auth/login', { email, password }),
   registerCoach: (data) => authenticate('/auth/register/coach', data),
   registerClient: (data) => authenticate('/auth/register/client', data),
+  registerMedical: (data) => authenticate('/auth/register/medical', data),
   me: () => http.get('/auth/me'),
   forgotPassword: (email) => http.post('/auth/forgot-password', { email }),
   resetPassword: ({ email, token, newPassword }) => http.post('/auth/reset-password', { email, token, newPassword }),

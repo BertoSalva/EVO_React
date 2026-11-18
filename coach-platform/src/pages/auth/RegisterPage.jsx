@@ -11,11 +11,12 @@ import { EMAIL_PATTERN, PASSWORD_HINT, passwordProblem } from '@/utils/validatio
 const REGISTER_TYPES = [
   { id: 'coach', label: 'Coach' },
   { id: 'institution', label: 'Institution' },
+  { id: 'medical', label: 'Medical' },
   { id: 'individual', label: 'Parent / athlete' },
 ]
 
 export function RegisterPage() {
-  const { user, registerCoach, registerClient } = useAuth()
+  const { user, registerCoach, registerClient, registerMedical } = useAuth()
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const requested = params.get('type')
@@ -23,6 +24,7 @@ export function RegisterPage() {
 
   const [fullName, setFullName] = useState('')
   const [organisation, setOrganisation] = useState('')
+  const [practiceNumber, setPracticeNumber] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [city, setCity] = useState('')
@@ -49,7 +51,14 @@ export function RegisterPage() {
       const me =
         type === 'coach'
           ? await registerCoach(base)
-          : await registerClient({
+          : type === 'medical'
+            ? await registerMedical({
+                ...base,
+                institutionRepresented: organisation.trim() || null,
+                practiceNumber: practiceNumber.trim() || null,
+                city: city.trim() || null,
+              })
+            : await registerClient({
               ...base,
               clientType: type === 'institution' ? 'Institution' : 'Individual',
               organisationName: type === 'institution' ? organisation.trim() : null,
@@ -65,14 +74,16 @@ export function RegisterPage() {
   const intro =
     type === 'coach'
       ? 'Create your account, build your profile and submit it for screening. Once approved, you are listed for schools, clubs and parents to find.'
-      : type === 'institution'
+      : type === 'medical'
+        ? 'Create an account for your medical team. You can then link your physios, biokineticists, doctors and chiropractors, with their proof of qualification.'
+        : type === 'institution'
         ? 'Create an account for your school, club or university to find and shortlist screened coaches.'
         : 'Create an account to find screened coaches for yourself or your child.'
 
   return (
     <AuthCard
       kicker="Join EVO"
-      title={type === 'coach' ? 'Join as a coach' : type === 'institution' ? 'Register your institution' : 'Create your account'}
+      title={type === 'coach' ? 'Join as a coach' : type === 'medical' ? 'Register your medical team' : type === 'institution' ? 'Register your institution' : 'Create your account'}
       intro={intro}
       footer={
         <>
@@ -100,6 +111,16 @@ export function RegisterPage() {
           <Field label="Institution name">
             <input value={organisation} onChange={(e) => setOrganisation(e.target.value)} placeholder="School, club or university" />
           </Field>
+        ) : null}
+        {type === 'medical' ? (
+          <>
+            <Field label="Institution you represent (optional)">
+              <input value={organisation} onChange={(e) => setOrganisation(e.target.value)} placeholder="School, club, union or practice" />
+            </Field>
+            <Field label="Practice number (optional)">
+              <input value={practiceNumber} onChange={(e) => setPracticeNumber(e.target.value)} />
+            </Field>
+          </>
         ) : null}
         <Field label={type === 'institution' ? 'Your full name' : 'Full name'}>
           <input autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Your full name" />
