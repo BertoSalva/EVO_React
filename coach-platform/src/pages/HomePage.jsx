@@ -12,7 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import mascot from '@/assets/Coaches.png'
-import logoImage from '@/assets/evo-logo.png'
+import logoImage from '@/assets/EvoLogo.jpeg'
 import { ScrollUI } from '@/components/common/ScrollUI'
 import { Slider } from '@/components/common/Slider'
 import { SiteFooter } from '@/components/layout/SiteFooter'
