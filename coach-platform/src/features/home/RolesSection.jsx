@@ -1,7 +1,7 @@
-import React, { useState } from 'react'
+﻿import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BadgeCheck, FileCheck, Fingerprint, MapPin, Users } from 'lucide-react'
-import { previewDays, roles } from '@/data/homeContent'
+import { ArrowRight, BadgeCheck } from 'lucide-react'
+import { roles } from '@/data/homeContent'
 
 export function RolesSection() {
   const [activeRole, setActiveRole] = useState(roles[0].id)
@@ -55,36 +55,6 @@ export function RolesSection() {
               )}
             </div>
           </div>
-
-          <aside className="profile-preview" aria-label="Sample coach profile layout">
-            <span className="preview-tag">Sample profile layout</span>
-            <div className="preview-head">
-              <div className="coach-avatar coach-avatar-initials" aria-hidden="true">YN</div>
-              <div>
-                <h3>Your Name</h3>
-                <span className="coach-sport">Your sport</span>
-              </div>
-            </div>
-            <p className="coach-meta"><MapPin size={14} aria-hidden="true" /> Your city</p>
-            <p className="coach-bio">
-              A short introduction: who you coach, your approach and what athletes can expect from working with you.
-            </p>
-            <div className="preview-chips">
-              <span>Skills coaching</span>
-              <span>Fitness</span>
-              <span>Youth development</span>
-            </div>
-            <ul className="preview-checks">
-              <li><Fingerprint size={14} aria-hidden="true" /> Identity checked</li>
-              <li><FileCheck size={14} aria-hidden="true" /> Credentials reviewed</li>
-              <li><Users size={14} aria-hidden="true" /> References checked</li>
-            </ul>
-            <div className="preview-week" aria-label="Weekly availability">
-              {previewDays.map(({ day, on }) => (
-                <span key={day} className={on ? 'on' : ''}>{day}</span>
-              ))}
-            </div>
-          </aside>
         </div>
       </div>
     </section>
