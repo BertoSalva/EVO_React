@@ -1,8 +1,8 @@
-:root {
+﻿:root {
   --white: #ffffff;
   --ice: #eaf3fa;
-  --electric: #168bfa;
-  --sky: #75c9ff;
+  --electric: #3352a1;
+  --sky: #3352a1;
   --graphite: #17202b;
   --graphite-soft: #243140;
   --line: rgba(23, 32, 43, 0.1);
@@ -75,7 +75,7 @@ img {
   align-items: center;
   gap: 8px;
   background: rgba(22, 139, 250, 0.18);
-  border: 1px solid rgba(117, 201, 255, 0.28);
+  border: 1px solid rgba(51, 82, 161, 0.28);
   border-radius: 999px;
   padding: 8px 12px;
   font-size: 0.84rem;
@@ -172,9 +172,9 @@ img {
 
 .primary-button {
   padding: 14px 18px;
-  background: linear-gradient(135deg, var(--electric), #4daefc);
+  background: linear-gradient(135deg, var(--electric), #3352a1);
   color: var(--white);
-  box-shadow: 0 12px 26px rgba(22, 139, 250, 0.28);
+  box-shadow: 0 12px 26px rgba(51, 82, 161, 0.28);
   font-weight: 600;
 }
 
@@ -1332,7 +1332,7 @@ body {
 
 .site-header {
   background: linear-gradient(90deg, rgba(234, 244, 255, 0.88), rgba(205, 230, 253, 0.88));
-  border-bottom: 1px solid rgba(22, 139, 250, 0.16);
+  border-bottom: 1px solid rgba(51, 82, 161, 0.16);
 }
 
 .feature-section {
@@ -1341,8 +1341,8 @@ body {
 
 .coach-section {
   background: linear-gradient(135deg, rgba(22, 139, 250, 0.14), rgba(117, 201, 255, 0.3));
-  border-top: 1px solid rgba(22, 139, 250, 0.12);
-  border-bottom: 1px solid rgba(22, 139, 250, 0.12);
+  border-top: 1px solid rgba(51, 82, 161, 0.12);
+  border-bottom: 1px solid rgba(51, 82, 161, 0.12);
   padding: 56px 0 48px;
 }
 
@@ -1355,7 +1355,7 @@ body {
 .coach-card,
 .faq-item {
   background: linear-gradient(160deg, #ffffff 0%, #e6f2ff 100%);
-  border: 1px solid rgba(22, 139, 250, 0.14);
+  border: 1px solid rgba(51, 82, 161, 0.14);
   box-shadow: 0 14px 34px rgba(22, 83, 150, 0.1);
 }
 
@@ -1365,7 +1365,7 @@ body {
 
 .light-card {
   background: linear-gradient(160deg, #f4faff 0%, #bfdcfb 100%);
-  border: 1px solid rgba(22, 139, 250, 0.16);
+  border: 1px solid rgba(51, 82, 161, 0.16);
 }
 
 .dark-card {
@@ -1379,7 +1379,7 @@ body {
 .coach-filters select,
 .coach-search {
   background: linear-gradient(180deg, #ffffff, #f0f7ff);
-  border-color: rgba(22, 139, 250, 0.2);
+  border-color: rgba(51, 82, 161, 0.2);
 }
 
 .coach-empty {
@@ -1392,12 +1392,12 @@ body {
 }
 
 .footer-grid {
-  border-top-color: rgba(22, 139, 250, 0.2);
+  border-top-color: rgba(51, 82, 161, 0.2);
 }
 
 .secondary-button {
   background: linear-gradient(180deg, #ffffff, #e3f0ff);
-  border: 1px solid rgba(22, 139, 250, 0.22);
+  border: 1px solid rgba(51, 82, 161, 0.22);
 }
 
 /* Mobile and tablet refinements */
@@ -1633,7 +1633,7 @@ body {
   gap: 8px;
   padding: 12px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(22, 139, 250, 0.22);
+  border: 1px solid rgba(51, 82, 161, 0.22);
   background: linear-gradient(180deg, #ffffff, #e3f0ff);
   color: var(--graphite);
   font-weight: 600;
@@ -1641,10 +1641,10 @@ body {
 }
 
 .role-tabs button.active {
-  background: linear-gradient(135deg, var(--electric), #4daefc);
+  background: linear-gradient(135deg, var(--electric), #3352a1);
   border-color: transparent;
   color: var(--white);
-  box-shadow: 0 10px 22px rgba(22, 139, 250, 0.28);
+  box-shadow: 0 10px 22px rgba(51, 82, 161, 0.28);
 }
 
 .role-panel {
@@ -1655,7 +1655,7 @@ body {
   gap: 18px;
   padding: 28px;
   border-radius: 28px;
-  border: 1px solid rgba(22, 139, 250, 0.14);
+  border: 1px solid rgba(51, 82, 161, 0.14);
   background: linear-gradient(160deg, #ffffff 0%, #e6f2ff 100%);
   box-shadow: 0 14px 34px rgba(22, 83, 150, 0.1);
 }
@@ -1791,7 +1791,7 @@ body {
 }
 
 .preview-week span.on {
-  background: linear-gradient(135deg, var(--electric), #4daefc);
+  background: linear-gradient(135deg, var(--electric), #3352a1);
   color: var(--white);
 }
 
@@ -1804,7 +1804,7 @@ body {
 .trust-card {
   padding: 24px;
   border-radius: 28px;
-  border: 1px solid rgba(22, 139, 250, 0.14);
+  border: 1px solid rgba(51, 82, 161, 0.14);
   background: linear-gradient(160deg, #ffffff 0%, #e6f2ff 100%);
   box-shadow: 0 14px 34px rgba(22, 83, 150, 0.1);
 }
@@ -1842,7 +1842,7 @@ body {
   padding: 18px 20px;
   border-radius: 20px;
   background: linear-gradient(135deg, rgba(22, 139, 250, 0.12), rgba(117, 201, 255, 0.24));
-  border: 1px solid rgba(22, 139, 250, 0.16);
+  border: 1px solid rgba(51, 82, 161, 0.16);
 }
 
 .safeguard-row strong {
@@ -1961,7 +1961,7 @@ body {
     display: grid;
     place-items: center;
     border-radius: 12px;
-    border: 1px solid rgba(22, 139, 250, 0.22);
+    border: 1px solid rgba(51, 82, 161, 0.22);
     background: linear-gradient(180deg, #ffffff, #e3f0ff);
     color: var(--graphite);
   }
@@ -2149,7 +2149,7 @@ html[data-theme="dark"] .slider-controls > button {
 }
 
 html[data-theme="dark"] .role-tabs button.active {
-  background: linear-gradient(135deg, var(--electric), #4daefc);
+  background: linear-gradient(135deg, var(--electric), #3352a1);
   border-color: transparent;
   color: #ffffff;
 }
