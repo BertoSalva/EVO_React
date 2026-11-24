@@ -93,6 +93,12 @@ export const http = {
 }
 
 // Protected downloads need the bearer token, so the file is fetched and opened as a blob.
+export async function getProtectedBlobUrl(path) {
+  const response = await fetch(buildUrl(path), { headers: authHeaders() })
+  if (!response.ok) throw new ApiError('Could not load that file.', response.status)
+  return URL.createObjectURL(await response.blob())
+}
+
 export async function openProtectedFile(path) {
   const response = await fetch(buildUrl(path), { headers: authHeaders() })
   if (!response.ok) throw new ApiError('Could not open that file.', response.status)

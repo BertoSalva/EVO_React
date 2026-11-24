@@ -7,6 +7,7 @@ import { BankPanel } from '@/features/coach/BankPanel'
 import { DocumentsPanel } from '@/features/coach/DocumentsPanel'
 import { Panel } from '@/features/coach/Panel'
 import { PayoutsPanel } from '@/features/coach/PayoutsPanel'
+import { PhotoPanel } from '@/features/coach/PhotoPanel'
 import { ProfileForm } from '@/features/coach/ProfileForm'
 import { ReferencesPanel } from '@/features/coach/ReferencesPanel'
 import { StatusCard } from '@/features/coach/StatusCard'
@@ -79,6 +80,7 @@ export function CoachDashboardPage() {
 
               <div className="panel-stack">
                 <Panel step="1" title="Your profile" intro="This is what schools, clubs and parents see once you are listed.">
+                  <PhotoPanel coach={coach} onChange={setCoach} />
                   <ProfileForm coach={coach} onSaved={setCoach} />
                 </Panel>
                 <Panel step="2" title="Documents" intro="Upload your ID, coaching qualification, first aid certificate and police clearance. Documents are only visible to EVO's screening team.">

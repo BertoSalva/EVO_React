@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { coachDirectoryService } from '@/services/coachService'
+import { coachDirectoryService, coachPhotoUrl } from '@/services/coachService'
 import { sampleCoaches } from '@/data/sampleCoaches'
 
 function toCard(coach) {
@@ -7,6 +7,7 @@ function toCard(coach) {
   return {
     id: coach.id,
     name: coach.displayName,
+    photo: coachPhotoUrl(coach.id, coach.photoKey),
     sport: sports[0]?.sportName || 'Multi-sport',
     sports: sports.map((s) => s.sportName),
     city: coach.city || '',

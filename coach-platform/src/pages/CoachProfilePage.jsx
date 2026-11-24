@@ -4,7 +4,7 @@ import { ArrowLeft, Award, MapPin, Star } from 'lucide-react'
 import { Notice } from '@/components/common/Notice'
 import { PageShell } from '@/components/layout/PageShell'
 import { useAuth } from '@/context/AuthContext'
-import { coachDirectoryService } from '@/services/coachService'
+import { coachDirectoryService, coachPhotoUrl } from '@/services/coachService'
 import { formatDate } from '@/utils/format'
 import { CoachAvatar } from '@/components/common/CoachAvatar'
 
@@ -34,7 +34,7 @@ export function CoachProfilePage() {
             <>
               <section className="panel">
                 <div className="profile-head">
-                  <CoachAvatar photo={coach.photoUrl} name={coach.displayName} />
+                  <CoachAvatar photo={coachPhotoUrl(coach.id, coach.photoKey)} name={coach.displayName} />
                   <div>
                     <h1>{coach.displayName}</h1>
                     {coach.headline ? <p className="empty-note">{coach.headline}</p> : null}

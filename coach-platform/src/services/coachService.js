@@ -1,4 +1,8 @@
+import { env } from '@/config/env'
 import { http } from './httpClient'
+
+// Public photo URL for a listed coach. The key changes on every upload so browsers refetch.
+export const coachPhotoUrl = (id, key) => (key ? `${env.apiBase}/coaches/${id}/photo?v=${encodeURIComponent(key)}` : undefined)
 
 // Public directory (verified coaches only)
 export const coachDirectoryService = {
@@ -11,6 +15,13 @@ export const coachService = {
   getProfile: () => http.get('/coach/me'),
   updateProfile: (body) => http.put('/coach/me', body),
   submit: () => http.post('/coach/me/submit'),
+
+  uploadPhoto: (file) => {
+    const form = new FormData()
+    form.append('file', file)
+    return http.upload('/coach/me/photo', form)
+  },
+  deletePhoto: () => http.delete('/coach/me/photo'),
 
   uploadDocument: ({ type, file }) => {
     const form = new FormData()
