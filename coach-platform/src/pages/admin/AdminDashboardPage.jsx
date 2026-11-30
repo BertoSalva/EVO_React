@@ -5,10 +5,12 @@ import { CoachReview } from '@/features/admin/CoachReview'
 import { PayoutsTab } from '@/features/admin/PayoutsTab'
 import { ReviewsTab } from '@/features/admin/ReviewsTab'
 import { InstitutionsTab } from '@/features/admin/InstitutionsTab'
+import { MedicalTab } from '@/features/admin/MedicalTab'
 
 const TABS = [
   { id: 'coaches', label: 'Coach screening' },
   { id: 'institutions', label: 'Institutions' },
+  { id: 'medical', label: 'Medical' },
   { id: 'reviews', label: 'Reviews' },
   { id: 'payouts', label: 'Payouts' },
 ]
@@ -47,6 +49,7 @@ export function AdminDashboardPage() {
               selected ? <CoachReview id={selected} onBack={() => setSelected(null)} /> : <CoachQueue onOpen={setSelected} />
             ) : null}
             {tab === 'institutions' ? <InstitutionsTab /> : null}
+            {tab === 'medical' ? <MedicalTab /> : null}
             {tab === 'reviews' ? <ReviewsTab /> : null}
             {tab === 'payouts' ? <PayoutsTab /> : null}
           </section>

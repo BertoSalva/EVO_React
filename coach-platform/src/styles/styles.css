@@ -2438,3 +2438,53 @@ html[data-theme="dark"] .brand-mark {
   color: var(--electric);
   font-weight: 600;
 }
+
+.practitioner-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.practitioner-toggle .chevron {
+  flex: none;
+  color: var(--electric);
+  transition: transform 0.2s;
+}
+
+.practitioner-toggle .chevron.open {
+  transform: rotate(180deg);
+}
+
+.practitioner-info {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(51, 82, 161, 0.06);
+  font-size: 0.9rem;
+}
+
+.practitioner-info div {
+  display: flex;
+  gap: 10px;
+}
+
+.practitioner-info dt {
+  min-width: 96px;
+  color: var(--electric);
+  font-weight: 700;
+}
+
+.practitioner-info dd {
+  margin: 0;
+}

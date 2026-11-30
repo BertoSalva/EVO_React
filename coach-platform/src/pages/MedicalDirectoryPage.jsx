@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { MapPin } from 'lucide-react'
+import { ChevronDown, MapPin } from 'lucide-react'
 import { Notice } from '@/components/common/Notice'
 import { PageShell } from '@/components/layout/PageShell'
 import { MEDICAL_DISCIPLINES, disciplineLabel, medicalDirectoryService } from '@/services/medicalService'
@@ -8,6 +8,7 @@ export function MedicalDirectoryPage() {
   const [discipline, setDiscipline] = useState('')
   const [items, setItems] = useState(null)
   const [error, setError] = useState('')
+  const [openId, setOpenId] = useState(null)
 
   useEffect(() => {
     setItems(null)
@@ -53,11 +54,27 @@ export function MedicalDirectoryPage() {
               <ul className="item-list">
                 {items.map((p) => (
                   <li key={p.id}>
-                    <div className="item-main">
-                      <strong>{p.fullName}</strong>
-                      <span>{[disciplineLabel(p.discipline), p.institution].filter(Boolean).join(' · ')}</span>
-                      {p.city ? <span><MapPin size={12} aria-hidden="true" /> {p.city}</span> : null}
-                    </div>
+                    <button
+                      type="button"
+                      className="practitioner-toggle"
+                      aria-expanded={openId === p.id}
+                      onClick={() => setOpenId(openId === p.id ? null : p.id)}
+                    >
+                      <div className="item-main">
+                        <strong>{p.fullName}</strong>
+                        <span>{[disciplineLabel(p.discipline), p.institution].filter(Boolean).join(' · ')}</span>
+                        {p.city ? <span><MapPin size={12} aria-hidden="true" /> {p.city}</span> : null}
+                      </div>
+                      <ChevronDown size={16} aria-hidden="true" className={openId === p.id ? 'chevron open' : 'chevron'} />
+                    </button>
+                    {openId === p.id ? (
+                      <dl className="practitioner-info">
+                        <div><dt>Discipline</dt><dd>{disciplineLabel(p.discipline)}</dd></div>
+                        {p.institution ? <div><dt>Institution</dt><dd>{p.institution}</dd></div> : null}
+                        {p.city ? <div><dt>City</dt><dd>{p.city}</dd></div> : null}
+                        <div><dt>Verification</dt><dd>Proof of qualification on file with EVO</dd></div>
+                      </dl>
+                    ) : null}
                   </li>
                 ))}
               </ul>

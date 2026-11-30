@@ -9,6 +9,7 @@ export const adminService = {
   openDocument: (id) => openProtectedFile(`/admin/documents/${id}/download`),
 
   listInstitutions: () => http.get('/admin/institutions'),
+  listMedical: (verified) => http.get('/admin/medical', { query: { verified } }),
 
   listReviews: () => http.get('/admin/reviews'),
   setReviewVisibility: (id, action) => http.post(`/admin/reviews/${id}/${action}`),
