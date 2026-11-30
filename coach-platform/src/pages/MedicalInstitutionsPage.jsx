@@ -1,0 +1,126 @@
+import React, { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Building2, MapPin, Stethoscope } from 'lucide-react'
+import { Notice } from '@/components/common/Notice'
+import { PageShell } from '@/components/layout/PageShell'
+import { ROUTES } from '@/config/routes'
+import { disciplineLabel, medicalDirectoryService } from '@/services/medicalService'
+
+// Groups the public practitioner list by the institution they represent.
+function groupByInstitution(practitioners) {
+  const groups = new Map()
+  practitioners.forEach((p) => {
+    const name = p.institution?.trim()
+    if (!name) return
+    const key = name.toLowerCase()
+    if (!groups.has(key)) groups.set(key, { name, cities: new Set(), disciplines: new Map(), people: [], count: 0 })
+    const group = groups.get(key)
+    if (p.city) group.cities.add(p.city)
+    group.disciplines.set(p.discipline, (group.disciplines.get(p.discipline) || 0) + 1)
+    group.people.push(p)
+    group.count += 1
+  })
+  return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name))
+}
+
+export function MedicalInstitutionsPage() {
+  const [items, setItems] = useState(null)
+  const [error, setError] = useState('')
+  const [query, setQuery] = useState('')
+  const [open, setOpen] = useState(null)
+
+  useEffect(() => {
+    medicalDirectoryService
+      .list('')
+      .then((list) => setItems(Array.isArray(list) ? list : []))
+      .catch((err) => {
+        setError(err.message)
+        setItems([])
+      })
+  }, [])
+
+  const institutions = useMemo(() => groupByInstitution(items || []), [items])
+  const visible = useMemo(() => {
+    const term = query.trim().toLowerCase()
+    if (!term) return institutions
+    return institutions.filter((i) => `${i.name} ${[...i.cities].join(' ')}`.toLowerCase().includes(term))
+  }, [institutions, query])
+
+  return (
+    <PageShell>
+      <section className="dash-section">
+        <div className="container dash-container">
+          <div className="dash-heading">
+            <p className="section-kicker">Medical</p>
+            <h1>Medical institutions</h1>
+            <p className="empty-note">Practices and clinics whose verified practitioners are listed on EVO.</p>
+          </div>
+
+          <input
+            className="institution-search"
+            type="search"
+            placeholder="Search by name or city"
+            aria-label="Search medical institutions"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+
+          <Notice>{error}</Notice>
+          {items === null ? (
+            <p className="empty-note">Loading…</p>
+          ) : visible.length ? (
+            <div className="medical-institution-grid">
+              {visible.map((i) => (
+                <article className="medical-institution-card" key={i.name}>
+                  <Building2 size={20} aria-hidden="true" />
+                  <h3>{i.name}</h3>
+                  {i.cities.size ? (
+                    <p><MapPin size={13} aria-hidden="true" /> {[...i.cities].join(', ')}</p>
+                  ) : null}
+                  <p><Stethoscope size={13} aria-hidden="true" /> {i.count} {i.count === 1 ? 'practitioner' : 'practitioners'}</p>
+                  <div className="institution-chips">
+                    {[...i.disciplines.entries()].map(([discipline, n]) => {
+                      const id = `${i.name}|${discipline}`
+                      return (
+                        <button
+                          type="button"
+                          key={discipline}
+                          className={`discipline-pill${open === id ? ' active' : ''}`}
+                          aria-expanded={open === id}
+                          onClick={() => setOpen(open === id ? null : id)}
+                        >
+                          {disciplineLabel(discipline)} · {n}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  {[...i.disciplines.keys()].map((discipline) =>
+                    open === `${i.name}|${discipline}` ? (
+                      <ul className="practitioner-details" key={discipline}>
+                        {i.people.filter((p) => p.discipline === discipline).map((p) => (
+                          <li key={p.id}>
+                            <strong>{p.fullName}</strong>
+                            <span>{disciplineLabel(p.discipline)}</span>
+                            <span>{i.name}</span>
+                            {p.city ? <span><MapPin size={12} aria-hidden="true" /> {p.city}</span> : null}
+                            <span className="qualification-note">Qualification verified by EVO</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null,
+                  )}
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="empty-note">No medical institutions listed yet.</p>
+          )}
+
+          <p className="empty-note">
+            Looking for an individual? <Link to={ROUTES.medicalDirectory}>Browse all practitioners</Link>.
+          </p>
+        </div>
+      </section>
+    </PageShell>
+  )
+}

@@ -1,4 +1,4 @@
-import { BookOpen, FileCheck, Fingerprint, LayoutDashboard, School, Search, ShieldCheck, Users } from 'lucide-react'
+import { BookOpen, FileCheck, Fingerprint, LayoutDashboard, School, Search, ShieldCheck, Stethoscope, Users } from 'lucide-react'
 
 export const features = [
   {
@@ -10,6 +10,11 @@ export const features = [
     title: 'Verified profiles',
     text: 'Credentials and experience are clearly presented so institutions can choose with confidence.',
     icon: ShieldCheck,
+  },
+  {
+    title: 'Medical support',
+    text: 'Find physiotherapists, biokineticists, doctors and chiropractors, with their qualifications on file, at medical institutions near you.',
+    icon: Stethoscope,
   },
   {
     title: 'Everything in one place',
@@ -27,19 +32,19 @@ export const roadmap = [
   {
     step: '02',
     title: 'Register',
-    copy: 'Coaches and institutions create a free account.',
+    copy: 'Coaches, medical practitioners and institutions create a free account.',
   },
   {
     step: '03',
     title: 'Connect',
-    copy: 'Match with the right coach or opportunity and get started.',
+    copy: 'Match with the right coach, medical professional or opportunity and get started.',
   },
 ]
 
 export const faqs = [
   {
     q: 'Who is EVO for?',
-    a: 'Schools, universities, clubs and sports organisations looking for quality coaches, as well as coaches who want visibility and structured opportunities.',
+    a: 'Schools, universities, clubs and sports organisations looking for quality coaches and medical support, as well as coaches and medical practitioners who want visibility and structured opportunities.',
   },
   {
     q: 'How do I get started?',
@@ -85,6 +90,19 @@ export const roles = [
     ],
     cta: 'Join as a coach',
     role: 'coach',
+  },
+  {
+    id: 'medical',
+    label: 'Medical',
+    icon: Stethoscope,
+    title: 'Put your practice in front of sport.',
+    points: [
+      'Register your medical institution and link your practitioners',
+      'Upload proof of qualification so you appear in the public directory',
+      'Be found by schools, clubs, coaches and athletes',
+    ],
+    cta: 'Register your medical team',
+    role: 'medical',
   },
   {
     id: 'family',

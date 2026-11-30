@@ -1,19 +1,12 @@
-﻿import React, { useEffect, useState } from 'react'
+﻿import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, BadgeCheck, Building2 } from 'lucide-react'
+import { ROUTES } from '@/config/routes'
 import { roles } from '@/data/homeContent'
-import { clientService } from '@/services/clientService'
 
 export function RolesSection() {
   const [activeRole, setActiveRole] = useState(roles[0].id)
-  const [institutions, setInstitutions] = useState([])
   const current = roles.find((item) => item.id === activeRole) || roles[0]
-
-  useEffect(() => {
-    let active = true
-    clientService.listInstitutions().then((list) => active && setInstitutions(Array.isArray(list) ? list : [])).catch(() => {})
-    return () => { active = false }
-  }, [])
 
   return (
     <section className="roles-section" id="roles">
@@ -52,18 +45,10 @@ export function RolesSection() {
                   <li key={point}><BadgeCheck size={16} aria-hidden="true" /> {point}</li>
                 ))}
               </ul>
-              {current.id === 'institution' && institutions.length ? (
-                <>
-                  <p className="institution-heading">Our institutions</p>
-                  <div className="institution-chips" aria-label="Institutions on EVO">
-                    {institutions.map((i) => (
-                      <span key={i.name}>
-                        <Building2 size={14} aria-hidden="true" />
-                        {i.city ? `${i.name} · ${i.city}` : i.name}
-                      </span>
-                    ))}
-                  </div>
-                </>
+              {(current.id === 'institution' || current.id === 'medical') ? (
+                <Link className="secondary-button" to={ROUTES.medicalInstitutions}>
+                  <Building2 size={16} aria-hidden="true" /> Explore medical institutions
+                </Link>
               ) : null}
               {current.href ? (
                 <a className="primary-button" href={current.href}>

@@ -14,6 +14,7 @@ import { CoachProfilePage } from '@/pages/CoachProfilePage'
 import { HomePage } from '@/pages/HomePage'
 import { MedicalDashboardPage } from '@/pages/medical/MedicalDashboardPage'
 import { MedicalDirectoryPage } from '@/pages/MedicalDirectoryPage'
+import { MedicalInstitutionsPage } from '@/pages/MedicalInstitutionsPage'
 import { ReferencePage } from '@/pages/ReferencePage'
 
 export function App() {
@@ -28,6 +29,7 @@ export function App() {
           <Route path={ROUTES.resetPassword} element={<ResetPasswordPage />} />
           <Route path={ROUTES.reference} element={<ReferencePage />} />
           <Route path={ROUTES.medicalDirectory} element={<MedicalDirectoryPage />} />
+          <Route path={ROUTES.medicalInstitutions} element={<MedicalInstitutionsPage />} />
           <Route path="/coaches/:id" element={<CoachProfilePage />} />
           <Route path={ROUTES.coachDashboard} element={<RequireRole role="Coach"><CoachDashboardPage /></RequireRole>} />
           <Route path={ROUTES.clientAccount} element={<RequireRole role="Client"><ClientAccountPage /></RequireRole>} />

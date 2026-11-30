@@ -79,19 +79,22 @@ export function HomePage() {
         <section className="hero-section">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="section-kicker">EVO coaching marketplace</p>
+              <p className="section-kicker">EVO sports &amp; medical platform</p>
               <h1>
-                Elevate the way institutions <span>find and launch</span> coaching talent.
+                Elevate the way institutions <span>find and launch</span> coaching and medical talent.
               </h1>
               <p className="hero-description">
-                Connect schools, clubs and universities with qualified sports coaches — and give coaches a clear way to be
-                found, vetted and booked.
+                Connect schools, clubs and universities with qualified sports coaches and medical practitioners, and give
+                them a clear way to be found, vetted and booked.
               </p>
 
               <div className="hero-actions">
                 <a className="primary-button" href="#coaches">
                   Find coaches <ArrowRight size={16} />
                 </a>
+                <Link className="ghost-button" to="/medical-institutions">
+                  Explore medical institutions <ArrowRight size={16} />
+                </Link>
                 <Link className="ghost-button" to="/register?type=coach">
                   I&apos;m a coach <ArrowRight size={16} />
                 </Link>
