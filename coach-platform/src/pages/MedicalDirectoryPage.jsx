@@ -67,12 +67,10 @@ export function MedicalDirectoryPage() {
                       </div>
                       <ChevronDown size={16} aria-hidden="true" className={openId === p.id ? 'chevron open' : 'chevron'} />
                     </button>
-                    {openId === p.id ? (
+                    {openId === p.id && (p.registrationNumber || p.practiceNumber) ? (
                       <dl className="practitioner-info">
-                        <div><dt>Discipline</dt><dd>{disciplineLabel(p.discipline)}</dd></div>
-                        {p.institution ? <div><dt>Institution</dt><dd>{p.institution}</dd></div> : null}
-                        {p.city ? <div><dt>City</dt><dd>{p.city}</dd></div> : null}
-                        <div><dt>Verification</dt><dd>Proof of qualification on file with EVO</dd></div>
+                        {p.registrationNumber ? <div><dt>Registration no.</dt><dd>{p.registrationNumber}</dd></div> : null}
+                        {p.practiceNumber ? <div><dt>Practice no.</dt><dd>{p.practiceNumber}</dd></div> : null}
                       </dl>
                     ) : null}
                   </li>

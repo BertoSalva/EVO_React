@@ -100,10 +100,8 @@ export function MedicalInstitutionsPage() {
                         {i.people.filter((p) => p.discipline === discipline).map((p) => (
                           <li key={p.id}>
                             <strong>{p.fullName}</strong>
-                            <span>{disciplineLabel(p.discipline)}</span>
-                            <span>{i.name}</span>
-                            {p.city ? <span><MapPin size={12} aria-hidden="true" /> {p.city}</span> : null}
-                            <span className="qualification-note">Qualification verified by EVO</span>
+                            {p.registrationNumber ? <span>Registration no. {p.registrationNumber}</span> : null}
+                            {p.practiceNumber ? <span>Practice no. {p.practiceNumber}</span> : null}
                           </li>
                         ))}
                       </ul>
