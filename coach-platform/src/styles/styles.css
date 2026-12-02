@@ -696,7 +696,7 @@ img {
 }
 
 .cta-card {
-  background: linear-gradient(135deg, #101923, #1d2d40);
+  background: var(--electric);
   color: var(--white);
   border-radius: 34px;
   padding: 34px;
@@ -1422,7 +1422,7 @@ body {
 }
 
 .cta-card {
-  background: linear-gradient(135deg, #0f2744 0%, #1769c4 60%, #3fa4f5 100%);
+  background: var(--electric);
 }
 
 .coach-filters select,
@@ -2170,7 +2170,7 @@ html[data-theme="dark"] .profile-preview {
 }
 
 html[data-theme="dark"] .cta-card {
-  background: linear-gradient(135deg, #1a2023 0%, #1458a0 100%);
+  background: var(--electric);
 }
 
 html[data-theme="dark"] .hero-stats div,
