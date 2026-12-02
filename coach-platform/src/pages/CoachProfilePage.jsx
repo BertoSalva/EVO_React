@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Award, MapPin, Star } from 'lucide-react'
+import { ArrowLeft, Award, MapPin, Star, X } from 'lucide-react'
 import { Notice } from '@/components/common/Notice'
 import { PageShell } from '@/components/layout/PageShell'
 import { useAuth } from '@/context/AuthContext'
@@ -13,14 +13,31 @@ export function CoachProfilePage() {
   const { user } = useAuth()
   const [coach, setCoach] = useState(null)
   const [error, setError] = useState('')
+  const [photoExpanded, setPhotoExpanded] = useState(false)
 
   useEffect(() => {
     setCoach(null)
     setError('')
+    setPhotoExpanded(false)
     coachDirectoryService.get(id)
       .then(setCoach)
       .catch((err) => setError(err.status === 404 ? 'This coach is not listed.' : err.message))
   }, [id])
+
+  useEffect(() => {
+    if (!photoExpanded) return undefined
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setPhotoExpanded(false)
+    }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [photoExpanded])
 
   return (
     <PageShell>
@@ -32,9 +49,41 @@ export function CoachProfilePage() {
 
           {coach ? (
             <>
+              {photoExpanded && coach.photoKey ? (
+                <div
+                  className="photo-modal-overlay"
+                  onMouseDown={(event) => event.target === event.currentTarget && setPhotoExpanded(false)}
+                >
+                  <div className="photo-modal" role="dialog" aria-modal="true" aria-label={`Photo of ${coach.displayName}`}>
+                    <button
+                      type="button"
+                      className="icon-button close-button"
+                      onClick={() => setPhotoExpanded(false)}
+                      aria-label="Close expanded photo"
+                    >
+                      <X size={20} />
+                    </button>
+                    <img
+                      src={coachPhotoUrl(coach.id, coach.photoKey)}
+                      alt={coach.displayName}
+                    />
+                  </div>
+                </div>
+              ) : null}
               <section className="panel">
                 <div className="profile-head">
-                  <CoachAvatar photo={coachPhotoUrl(coach.id, coach.photoKey)} name={coach.displayName} />
+                  {coach.photoKey ? (
+                    <button
+                      type="button"
+                      className="profile-photo-button"
+                      onClick={() => setPhotoExpanded(true)}
+                      aria-label={`Expand photo of ${coach.displayName}`}
+                    >
+                      <CoachAvatar photo={coachPhotoUrl(coach.id, coach.photoKey)} name={coach.displayName} />
+                    </button>
+                  ) : (
+                    <CoachAvatar name={coach.displayName} />
+                  )}
                   <div>
                     <h1>{coach.displayName}</h1>
                     {coach.headline ? <p className="empty-note">{coach.headline}</p> : null}

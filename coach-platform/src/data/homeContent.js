@@ -52,7 +52,7 @@ export const faqs = [
   },
   {
     q: 'Which sports does EVO cover?',
-    a: 'Rugby, football, netball, cricket, athletics and more, with additional sports added over time.',
+    a: 'Rugby, football, netball, cricket, hockey, athletics and more, with additional sports added over time.',
   },
   {
     q: 'How does verification work?',

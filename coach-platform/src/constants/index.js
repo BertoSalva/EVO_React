@@ -1,4 +1,4 @@
-export const SPORT_OPTIONS = ['Rugby', 'Football', 'Netball', 'Cricket', 'Athletics', 'Multi-sport']
+export const SPORT_OPTIONS = ['Rugby', 'Football', 'Netball', 'Cricket', 'Hockey', 'Athletics', 'Multi-sport']
 
 export const COACH_LEVELS = ['Beginner', 'Intermediate', 'Advanced', 'Elite']
 

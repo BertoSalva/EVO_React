@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Award, Heart, MapPin, Search, ShieldCheck, Star } from 'lucide-react'
 import { Slider } from '@/components/common/Slider'
@@ -13,6 +13,14 @@ export function CoachDirectory({ coaches, sample, savedIds, onToggleSave }) {
   const [sport, setSport] = useState('')
   const [city, setCity] = useState('')
   const [sort, setSort] = useState('featured')
+  const [expanded, setExpanded] = useState(null)
+
+  useEffect(() => {
+    if (!expanded) return undefined
+    const onKey = (e) => { if (e.key === 'Escape') setExpanded(null) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [expanded])
 
   const loading = coaches === null
   const list = coaches || []
@@ -130,7 +138,18 @@ export function CoachDirectory({ coaches, sample, savedIds, onToggleSave }) {
                       <Heart size={18} fill={savedIds.includes(coach.id) ? 'currentColor' : 'none'} />
                     </button>
                     <div className="coach-card-head">
-                      <CoachAvatar photo={coach.photo} name={coach.name} />
+                      {coach.photo ? (
+                        <button
+                          type="button"
+                          className="coach-avatar-button"
+                          onClick={() => setExpanded({ src: coach.photo, name: coach.name })}
+                          aria-label={`Expand photo of ${coach.name}`}
+                        >
+                          <CoachAvatar photo={coach.photo} name={coach.name} />
+                        </button>
+                      ) : (
+                        <CoachAvatar photo={coach.photo} name={coach.name} />
+                      )}
                       <div>
                         <h3>{coach.name}</h3>
                         <span className="coach-sport">{coach.sport}</span>
@@ -176,6 +195,12 @@ export function CoachDirectory({ coaches, sample, savedIds, onToggleSave }) {
           </>
         ) : null}
       </div>
+      {expanded ? (
+        <div className="photo-lightbox" role="dialog" aria-modal="true" aria-label={expanded.name} onClick={() => setExpanded(null)}>
+          <img src={expanded.src} alt={expanded.name} onClick={(e) => e.stopPropagation()} />
+          <button type="button" className="photo-lightbox-close" onClick={() => setExpanded(null)} aria-label="Close photo">×</button>
+        </div>
+      ) : null}
     </section>
   )
 }
