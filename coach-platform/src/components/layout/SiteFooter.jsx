@@ -7,7 +7,7 @@ export function SiteFooter() {
       <div className="container footer-grid">
         <div>
           <BrandMark className="footer-brand" />
-          <p>EVO connects institutions with trusted sports coaches. Elevate. Velocity. Optimize.</p>
+          <p>EVO connects institutions with trusted sports coaches. Elevate. Vitality. Optimize.</p>
         </div>
         <div className="footer-links">
           <a href="/#platform">Platform</a>

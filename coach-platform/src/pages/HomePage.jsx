@@ -124,7 +124,7 @@ export function HomePage() {
                 </div>
                 <img src={mascot} alt="EVO coach" className="mascot-image" />
                 <div className="mascot-caption">
-                  <strong>Elevate. Velocity. Optimize.</strong>
+                  <strong>Elevate. Vitality. Optimize.</strong>
                   <span>Connecting institutions with trusted sports coaches.</span>
                 </div>
               </div>
