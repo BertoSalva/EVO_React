@@ -4,7 +4,7 @@ import { Building2, MapPin, Stethoscope } from 'lucide-react'
 import { Notice } from '@/components/common/Notice'
 import { PageShell } from '@/components/layout/PageShell'
 import { ROUTES } from '@/config/routes'
-import { disciplineLabel, medicalDirectoryService } from '@/services/medicalService'
+import { disciplineLabel, medicalDirectoryService, medicalLogoUrl } from '@/services/medicalService'
 
 // Groups the public practitioner list by the institution they represent.
 function groupByInstitution(practitioners) {
@@ -13,8 +13,9 @@ function groupByInstitution(practitioners) {
     const name = p.institution?.trim()
     if (!name) return
     const key = name.toLowerCase()
-    if (!groups.has(key)) groups.set(key, { name, cities: new Set(), disciplines: new Map(), people: [], count: 0 })
+    if (!groups.has(key)) groups.set(key, { name, cities: new Set(), disciplines: new Map(), people: [], count: 0, logo: undefined })
     const group = groups.get(key)
+    if (!group.logo && p.logoKey) group.logo = medicalLogoUrl(p.profileId, p.logoKey)
     if (p.city) group.cities.add(p.city)
     group.disciplines.set(p.discipline, (group.disciplines.get(p.discipline) || 0) + 1)
     group.people.push(p)
@@ -72,7 +73,11 @@ export function MedicalInstitutionsPage() {
             <div className="medical-institution-grid">
               {visible.map((i) => (
                 <article className="medical-institution-card" key={i.name}>
-                  <Building2 size={20} aria-hidden="true" />
+                  {i.logo ? (
+                    <img className="institution-logo" src={i.logo} alt={`${i.name} logo`} loading="lazy" />
+                  ) : (
+                    <Building2 size={20} aria-hidden="true" />
+                  )}
                   <h3>{i.name}</h3>
                   {i.cities.size ? (
                     <p><MapPin size={13} aria-hidden="true" /> {[...i.cities].join(', ')}</p>

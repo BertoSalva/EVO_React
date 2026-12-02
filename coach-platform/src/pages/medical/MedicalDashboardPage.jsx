@@ -4,7 +4,8 @@ import { Field } from '@/components/common/Field'
 import { Notice } from '@/components/common/Notice'
 import { PageShell } from '@/components/layout/PageShell'
 import { useAuth } from '@/context/AuthContext'
-import { MEDICAL_DISCIPLINES, disciplineLabel, medicalService } from '@/services/medicalService'
+import { MEDICAL_DISCIPLINES, disciplineLabel, medicalLogoUrl, medicalService } from '@/services/medicalService'
+import { LogoPanel } from '@/components/common/LogoPanel'
 import { MAX_DOCUMENT_BYTES } from '@/constants'
 
 const TABS = [
@@ -26,19 +27,23 @@ const orNull = (value) => value.trim() || null
 
 function DetailsTab() {
   const [form, setForm] = useState(null)
+  const [logo, setLogo] = useState({ id: null, logoKey: null })
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     medicalService.getProfile()
-      .then((p) => setForm({
-        displayName: p.displayName || '',
-        institutionRepresented: p.institutionRepresented || '',
-        practiceNumber: p.practiceNumber || '',
-        phone: p.phone || '',
-        city: p.city || '',
-      }))
+      .then((p) => {
+        setLogo({ id: p.id, logoKey: p.logoKey })
+        setForm({
+          displayName: p.displayName || '',
+          institutionRepresented: p.institutionRepresented || '',
+          practiceNumber: p.practiceNumber || '',
+          phone: p.phone || '',
+          city: p.city || '',
+        })
+      })
       .catch((err) => setError(err.message))
   }, [])
 
@@ -72,9 +77,16 @@ function DetailsTab() {
   if (!form) return error ? <Notice>{error}</Notice> : <p className="empty-note">Loading…</p>
 
   return (
+    <>
+    <LogoPanel
+      src={medicalLogoUrl(logo.id, logo.logoKey)}
+      hasLogo={Boolean(logo.logoKey)}
+      onUpload={medicalService.uploadLogo}
+      onRemove={medicalService.deleteLogo}
+      onChange={(p) => setLogo({ id: p.id, logoKey: p.logoKey })}
+    />
     <form className="waitlist-form" onSubmit={save} noValidate>
-      <Field label="Name">
-        <input value={form.displayName} onChange={set('displayName')} />
+      <Field label="Name">        <input value={form.displayName} onChange={set('displayName')} />
       </Field>
       <Field label="Institution you represent">
         <input value={form.institutionRepresented} onChange={set('institutionRepresented')} placeholder="School, club, union or practice" />
@@ -94,6 +106,7 @@ function DetailsTab() {
       {saved ? <Notice kind="ok"><BadgeCheck size={14} /> Details saved.</Notice> : null}
       <button className="primary-button" type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save details'}</button>
     </form>
+    </>
   )
 }
 

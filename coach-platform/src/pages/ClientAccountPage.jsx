@@ -5,7 +5,8 @@ import { Field } from '@/components/common/Field'
 import { Notice } from '@/components/common/Notice'
 import { PageShell } from '@/components/layout/PageShell'
 import { useAuth } from '@/context/AuthContext'
-import { clientService } from '@/services/clientService'
+import { clientService, institutionLogoUrl } from '@/services/clientService'
+import { LogoPanel } from '@/components/common/LogoPanel'
 
 export function ClientAccountPage() {
   const { user } = useAuth()
@@ -82,6 +83,15 @@ export function ClientAccountPage() {
                 <p>{user?.email}</p>
               </div>
             </header>
+            {institution ? (
+              <LogoPanel
+                src={institutionLogoUrl(profile.id, profile.logoKey)}
+                hasLogo={Boolean(profile.logoKey)}
+                onUpload={clientService.uploadLogo}
+                onRemove={clientService.deleteLogo}
+                onChange={setProfile}
+              />
+            ) : null}
             <form className="waitlist-form" onSubmit={save} noValidate>
               {institution ? (
                 <Field label="Institution name">

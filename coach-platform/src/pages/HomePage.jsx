@@ -19,6 +19,7 @@ import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { faqs, features, roadmap } from '@/data/homeContent'
 import { CoachDirectory } from '@/features/home/CoachDirectory'
+import { InstitutionsCarousel } from '@/features/home/InstitutionsCarousel'
 import { RolesSection } from '@/features/home/RolesSection'
 import { ShortlistPanel } from '@/features/home/ShortlistPanel'
 import { TrustSection } from '@/features/home/TrustSection'
@@ -230,6 +231,8 @@ export function HomePage() {
             </Slider>
           </div>
         </section>
+
+        <InstitutionsCarousel />
 
         <section className="faq-section" id="faq">
           <div className="container faq-grid">

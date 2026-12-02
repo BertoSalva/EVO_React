@@ -1,4 +1,5 @@
 import { http, openProtectedFile } from './httpClient'
+import { env } from '@/config/env'
 
 export const MEDICAL_DISCIPLINES = [
   { value: 'Physiotherapist', label: 'Physiotherapist' },
@@ -17,7 +18,15 @@ export const medicalDirectoryService = {
 }
 
 // The signed-in medical team's profile and the practitioners it links
+export const medicalLogoUrl = (profileId, key) => (key ? `${env.apiBase}/medical/${profileId}/logo?v=${encodeURIComponent(key)}` : undefined)
+
 export const medicalService = {
+  uploadLogo: (file) => {
+    const form = new FormData()
+    form.append('file', file)
+    return http.upload('/medical/me/logo', form)
+  },
+  deleteLogo: () => http.delete('/medical/me/logo'),
   getProfile: () => http.get('/medical/me'),
   updateProfile: (body) => http.put('/medical/me', body),
 
