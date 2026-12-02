@@ -80,7 +80,7 @@ export function HomePage() {
         <section className="hero-section">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="section-kicker">EVO sports &amp; medical platform</p>
+              <p className="section-kicker">Connecting potential</p>
               <h1>
                 Elevate the way institutions <span>find and launch</span> coaching and medical talent.
               </h1>

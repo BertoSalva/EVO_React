@@ -12,6 +12,7 @@ import { ClientAccountPage } from '@/pages/ClientAccountPage'
 import { CoachDashboardPage } from '@/pages/coach/CoachDashboardPage'
 import { CoachProfilePage } from '@/pages/CoachProfilePage'
 import { HomePage } from '@/pages/HomePage'
+import { InstitutionsDirectoryPage } from '@/pages/InstitutionsDirectoryPage'
 import { MedicalDashboardPage } from '@/pages/medical/MedicalDashboardPage'
 import { MedicalDirectoryPage } from '@/pages/MedicalDirectoryPage'
 import { MedicalInstitutionsPage } from '@/pages/MedicalInstitutionsPage'
@@ -30,6 +31,7 @@ export function App() {
           <Route path={ROUTES.reference} element={<ReferencePage />} />
           <Route path={ROUTES.medicalDirectory} element={<MedicalDirectoryPage />} />
           <Route path={ROUTES.medicalInstitutions} element={<MedicalInstitutionsPage />} />
+          <Route path={ROUTES.institutions} element={<InstitutionsDirectoryPage />} />
           <Route path="/coaches/:id" element={<CoachProfilePage />} />
           <Route path={ROUTES.coachDashboard} element={<RequireRole role="Coach"><CoachDashboardPage /></RequireRole>} />
           <Route path={ROUTES.clientAccount} element={<RequireRole role="Client"><ClientAccountPage /></RequireRole>} />

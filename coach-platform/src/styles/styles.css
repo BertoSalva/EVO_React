@@ -847,7 +847,7 @@ img {
 
 .coach-filters {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(140px, 0.8fr) minmax(220px, 2fr) repeat(3, minmax(0, 1fr)) auto;
   gap: 14px;
 }
 
@@ -858,6 +858,21 @@ img {
 
   .coach-search {
     grid-column: 1 / -1;
+  }
+}
+
+.coach-search-submit {
+  min-height: 52px;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .coach-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coach-search {
+    grid-column: auto;
   }
 }
 

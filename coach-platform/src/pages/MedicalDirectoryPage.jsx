@@ -1,14 +1,18 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { ChevronDown, MapPin } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Notice } from '@/components/common/Notice'
 import { PageShell } from '@/components/layout/PageShell'
+import { ROUTES } from '@/config/routes'
 import { MEDICAL_DISCIPLINES, disciplineLabel, medicalDirectoryService } from '@/services/medicalService'
 
 export function MedicalDirectoryPage() {
+  const [params, setParams] = useSearchParams()
   const [discipline, setDiscipline] = useState('')
   const [items, setItems] = useState(null)
   const [error, setError] = useState('')
   const [openId, setOpenId] = useState(null)
+  const query = params.get('search') || ''
 
   useEffect(() => {
     setItems(null)
@@ -21,6 +25,19 @@ export function MedicalDirectoryPage() {
         setItems([])
       })
   }, [discipline])
+
+  const visible = useMemo(() => {
+    const term = query.trim().toLowerCase()
+    if (!term) return items || []
+    return (items || []).filter((practitioner) =>
+      [
+        practitioner.fullName,
+        practitioner.institution,
+        practitioner.city,
+        disciplineLabel(practitioner.discipline),
+      ].some((value) => (value || '').toLowerCase().includes(term)),
+    )
+  }, [items, query])
 
   return (
     <PageShell>
@@ -46,13 +63,22 @@ export function MedicalDirectoryPage() {
             ))}
           </div>
 
+          <input
+            className="institution-search"
+            type="search"
+            placeholder="Search practitioners, institutions or city"
+            aria-label="Search medical practitioners and institutions"
+            value={query}
+            onChange={(event) => setParams(event.target.value ? { search: event.target.value } : {})}
+          />
+
           <section className="panel">
             <Notice>{error}</Notice>
             {items === null ? (
               <p className="empty-note">Loading…</p>
-            ) : items.length ? (
+            ) : visible.length ? (
               <ul className="item-list">
-                {items.map((p) => (
+                {visible.map((p) => (
                   <li key={p.id}>
                     <button
                       type="button"
@@ -77,9 +103,14 @@ export function MedicalDirectoryPage() {
                 ))}
               </ul>
             ) : (
-              <p className="empty-note">No practitioners listed yet.</p>
+              <p className="empty-note">
+                {query ? 'No medical results match your search.' : 'No practitioners listed yet.'}
+              </p>
             )}
           </section>
+          <p className="empty-note">
+            Looking for clinics and practices? <Link to={ROUTES.medicalInstitutions}>Browse medical institutions</Link>.
+          </p>
         </div>
       </section>
     </PageShell>
