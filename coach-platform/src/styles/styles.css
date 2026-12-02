@@ -2506,3 +2506,5 @@ html[data-theme="dark"] .brand-mark {
 .trust-section, .faq-section { background: rgba(77, 174, 252, 0.12); }
 html[data-theme="dark"] .trust-section, html[data-theme="dark"] .faq-section { background: rgba(22, 139, 250, 0.08); }
 .institutions-strip { background: transparent; }
+
+.institutions-strip .container { text-align: center; }
