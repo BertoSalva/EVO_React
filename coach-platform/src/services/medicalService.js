@@ -5,7 +5,7 @@ export const MEDICAL_DISCIPLINES = [
   { value: 'Physiotherapist', label: 'Physiotherapist' },
   { value: 'Biokineticist', label: 'Biokineticist' },
   { value: 'SportsDoctor', label: 'Sports doctor' },
-  { value: 'MedicalDoctor', label: 'Medical doctor' },
+  { value: 'MedicalDoctor', label: 'Healthcare doctor' },
   { value: 'Chiropractor', label: 'Chiropractor' },
   { value: 'Other', label: 'Other' },
 ]

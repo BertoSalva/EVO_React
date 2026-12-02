@@ -9,12 +9,12 @@ import { BrandMark } from './BrandMark'
 const SECTION_LINKS = [
   { hash: '#platform', label: 'Platform' },
   { hash: '#coaches', label: 'Coaches' },
-  { to: 'medical', label: 'Medical' },
+  { to: 'medical', label: 'Healthcare' },
   { hash: '#trust', label: 'Safety' },
   { hash: '#faq', label: 'FAQ' },
 ]
 
-const DASHBOARD_LABELS = { Admin: 'Admin', Coach: 'My profile', Client: 'My account', Medical: 'Medical team' }
+const DASHBOARD_LABELS = { Admin: 'Admin', Coach: 'My profile', Client: 'My account', Medical: 'Healthcare team' }
 
 export function SiteHeader({ shortlistCount = 0, onShortlist }) {
   const [menuOpen, setMenuOpen] = useState(false)

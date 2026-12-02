@@ -293,10 +293,10 @@ export function MedicalDashboardPage() {
       <section className="dash-section">
         <div className="container dash-container">
           <div className="dash-heading">
-            <p className="section-kicker">Medical</p>
+            <p className="section-kicker">Healthcare</p>
             <h1>Welcome{user?.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}.</h1>
           </div>
-          <div className="type-tabs wide" role="tablist" aria-label="Medical sections">
+          <div className="type-tabs wide" role="tablist" aria-label="Healthcare sections">
             {TABS.map((item) => (
               <button
                 key={item.id}

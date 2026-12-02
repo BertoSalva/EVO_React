@@ -35,13 +35,17 @@ export function InstitutionsCarousel() {
   return (
     <section className="institutions-strip" aria-label="Institutions on EVO">
       <div className="container">
-        <p className="section-kicker">Trusted by</p>
+        <p className="section-kicker">EVO Network</p>
         <h2>Institutions on EVO</h2>
       </div>
       <div className="logo-marquee">
         <ul className="logo-track">
           {[...row, ...row].map((l, i) => (
-            <li key={`${l.name}-${i}`} aria-hidden={i >= row.length}>
+            <li
+              key={`${l.name}-${i}`}
+              aria-hidden={i >= row.length}
+              className={/parktown/i.test(l.name) ? 'parktown-badge-logo' : undefined}
+            >
               <img src={l.src} alt={i < row.length ? l.name : ''} title={l.name} loading="lazy" />
             </li>
           ))}

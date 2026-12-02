@@ -61,7 +61,7 @@ export function CoachDirectory({ coaches, sample, savedIds, onToggleSave }) {
         <div className="section-heading">
           <div>
             <p className="section-kicker">Search EVO</p>
-            <h2>Find coaches, medical practitioners and institutions.</h2>
+            <h2>Find coaches, healthcare practitioners and institutions.</h2>
           </div>
           <p>Search by name or city, or narrow coach results by sport.</p>
         </div>
@@ -69,7 +69,7 @@ export function CoachDirectory({ coaches, sample, savedIds, onToggleSave }) {
         <form className="coach-filters" role="search" onSubmit={submitSearch}>
           <select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Search category">
             <option value="coaches">Coaches</option>
-            <option value="medical">Medical</option>
+            <option value="medical">Healthcare</option>
             <option value="institutions">Institutions</option>
           </select>
           <label className="coach-search">
@@ -82,7 +82,7 @@ export function CoachDirectory({ coaches, sample, savedIds, onToggleSave }) {
                 category === 'coaches'
                   ? 'Search coaches by name'
                   : category === 'medical'
-                    ? 'Search medical practitioners or institutions'
+                    ? 'Search healthcare practitioners or providers'
                     : 'Search institutions by name or city'
               }
               aria-label={`Search ${category}`}

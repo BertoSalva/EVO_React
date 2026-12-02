@@ -45,11 +45,36 @@ export function RolesSection() {
                   <li key={point}><BadgeCheck size={16} aria-hidden="true" /> {point}</li>
                 ))}
               </ul>
-              {(current.id === 'institution' || current.id === 'medical') ? (
-                <Link className="secondary-button" to={ROUTES.medicalInstitutions}>
-                  <Building2 size={16} aria-hidden="true" /> Explore medical institutions
-                </Link>
-              ) : null}
+              <div className="role-actions">
+                {current.id === 'institution' ? (
+                  <Link className="secondary-button" to={ROUTES.institutions}>
+                    <Building2 size={16} aria-hidden="true" /> Explore institutions
+                  </Link>
+                ) : null}
+                {current.id === 'coach' ? (
+                  <a className="secondary-button" href="#coaches">
+                    <Building2 size={16} aria-hidden="true" /> Explore coaches
+                  </a>
+                ) : null}
+                {current.id === 'medical' ? (
+                  <Link className="secondary-button" to={ROUTES.medicalInstitutions}>
+                    <Building2 size={16} aria-hidden="true" /> Explore healthcare providers
+                  </Link>
+                ) : null}
+                {current.id === 'family' ? (
+                  <>
+                    <a className="secondary-button" href="#coaches">
+                      <Building2 size={16} aria-hidden="true" /> Explore coaches
+                    </a>
+                    <Link className="secondary-button" to={ROUTES.institutions}>
+                      <Building2 size={16} aria-hidden="true" /> Explore institutions
+                    </Link>
+                    <Link className="secondary-button" to={ROUTES.medicalInstitutions}>
+                      <Building2 size={16} aria-hidden="true" /> Explore healthcare providers
+                    </Link>
+                  </>
+                ) : null}
+              </div>
               {current.href ? (
                 <a className="primary-button" href={current.href}>
                   {current.cta} <ArrowRight size={16} />

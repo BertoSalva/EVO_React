@@ -44,8 +44,8 @@ export function MedicalDirectoryPage() {
       <section className="dash-section">
         <div className="container dash-container narrow">
           <div className="dash-heading">
-            <p className="section-kicker">Medical</p>
-            <h1>Medical practitioners</h1>
+            <p className="section-kicker">Healthcare</p>
+            <h1>Healthcare practitioners</h1>
           </div>
 
           <div className="type-tabs wide" role="tablist" aria-label="Discipline">
@@ -67,7 +67,7 @@ export function MedicalDirectoryPage() {
             className="institution-search"
             type="search"
             placeholder="Search practitioners, institutions or city"
-            aria-label="Search medical practitioners and institutions"
+            aria-label="Search healthcare practitioners and providers"
             value={query}
             onChange={(event) => setParams(event.target.value ? { search: event.target.value } : {})}
           />
@@ -104,12 +104,12 @@ export function MedicalDirectoryPage() {
               </ul>
             ) : (
               <p className="empty-note">
-                {query ? 'No medical results match your search.' : 'No practitioners listed yet.'}
+                {query ? 'No healthcare results match your search.' : 'No practitioners listed yet.'}
               </p>
             )}
           </section>
           <p className="empty-note">
-            Looking for clinics and practices? <Link to={ROUTES.medicalInstitutions}>Browse medical institutions</Link>.
+            Looking for clinics and practices? <Link to={ROUTES.medicalInstitutions}>Browse healthcare providers</Link>.
           </p>
         </div>
       </section>

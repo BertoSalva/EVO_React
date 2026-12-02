@@ -82,10 +82,10 @@ export function HomePage() {
             <div className="hero-copy">
               <p className="section-kicker">Connecting potential</p>
               <h1>
-                Elevate the way institutions <span>find and launch</span> coaching and medical talent.
+                Elevate the way institutions <span>find and launch</span> coaching and healthcare talent.
               </h1>
               <p className="hero-description">
-                Connect schools, clubs and universities with qualified sports coaches and medical practitioners, and give
+                Connect schools, clubs and universities with qualified sports coaches and healthcare practitioners, and give
                 them a clear way to be found, vetted and booked.
               </p>
 
@@ -94,7 +94,7 @@ export function HomePage() {
                   Find coaches <ArrowRight size={16} />
                 </a>
                 <Link className="ghost-button" to="/medical-institutions">
-                  Explore medical institutions <ArrowRight size={16} />
+                  Explore healthcare providers <ArrowRight size={16} />
                 </Link>
                 <Link className="ghost-button" to="/register?type=coach">
                   I&apos;m a coach <ArrowRight size={16} />
@@ -131,6 +131,8 @@ export function HomePage() {
             </div>
           </div>
         </section>
+
+        <InstitutionsCarousel />
 
         <section className="feature-section" id="platform">
           <div className="container">
@@ -231,8 +233,6 @@ export function HomePage() {
             </Slider>
           </div>
         </section>
-
-        <InstitutionsCarousel />
 
         <section className="faq-section" id="faq">
           <div className="container faq-grid">
