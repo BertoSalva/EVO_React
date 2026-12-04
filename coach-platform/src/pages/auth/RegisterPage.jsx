@@ -29,6 +29,7 @@ export function RegisterPage() {
   const [phone, setPhone] = useState('')
   const [city, setCity] = useState('')
   const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [accepted, setAccepted] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -43,6 +44,7 @@ export function RegisterPage() {
     if (!EMAIL_PATTERN.test(email)) return setError('Please enter a valid email address.')
     const problem = passwordProblem(password)
     if (problem) return setError(problem)
+    if (password !== confirmPassword) return setError('The two passwords do not match.')
     if (!accepted) return setError('Please confirm you agree to be contacted about your account.')
 
     setBusy(true)
@@ -140,6 +142,9 @@ export function RegisterPage() {
         </div>
         <Field label="Password" hint={PASSWORD_HINT}>
           <input type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        </Field>
+        <Field label="Confirm password">
+          <input type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
         </Field>
         <label className="check-row">
           <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
