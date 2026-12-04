@@ -12,6 +12,7 @@ export function ResetPasswordPage() {
   const token = params.get('token') || ''
   const email = params.get('email') || ''
   const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -21,6 +22,7 @@ export function ResetPasswordPage() {
     setError('')
     const problem = passwordProblem(password)
     if (problem) return setError(problem)
+    if (password !== confirmPassword) return setError('The two passwords do not match.')
     setBusy(true)
     try {
       await authService.resetPassword({ email, token, newPassword: password })
@@ -48,6 +50,9 @@ export function ResetPasswordPage() {
         <form className="waitlist-form" onSubmit={submit} noValidate>
           <Field label="New password" hint={PASSWORD_HINT}>
             <input type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          </Field>
+          <Field label="Confirm new password">
+            <input type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
           </Field>
           <Notice>{error}</Notice>
           <button className="primary-button full-width" type="submit" disabled={busy}>
