@@ -2936,7 +2936,7 @@ html[data-theme="dark"] .performance-brands-set img {
 .fitpro-partners-marquee {
   position: relative;
   z-index: 2;
-  margin-top: 12px;
+  margin-top: auto;
 }
 .fitpro-partners-set { gap: 12px; padding: 8px 12px; }
 .fitpro-partners-set li {
