@@ -1,35 +1,18 @@
-import React, { useEffect, useState } from 'react'
-import { clientService, institutionLogoUrl } from '@/services/clientService'
-import { medicalDirectoryService, medicalLogoUrl } from '@/services/medicalService'
+import React from 'react'
+import snugfitNetworkLogo from '@/assets/snugfit-network-logo.png'
+import performanceBrandsLogo from '@/assets/performance-brands-logo.png'
+import performanceBrandsLogoDark from '@/assets/performance-brands-logo-dark.png'
+import fitproNetworkLogo from '@/assets/fitpro-network-logo.png'
+import fitproNetworkLogoDark from '@/assets/fitpro-network-logo-dark.png'
 
-// Institutions (client and medical) that have uploaded a logo, de-duplicated by name.
-async function loadLogos() {
-  const [clients, medical] = await Promise.all([
-    clientService.listInstitutions().catch(() => []),
-    medicalDirectoryService.list('').catch(() => []),
-  ])
-  const byName = new Map()
-  const add = (name, src) => {
-    const key = name?.trim().toLowerCase()
-    if (key && src && !byName.has(key)) byName.set(key, { name: name.trim(), src })
-  }
-  ;(Array.isArray(clients) ? clients : []).forEach((c) => add(c.name, institutionLogoUrl(c.id, c.logoKey)))
-  ;(Array.isArray(medical) ? medical : []).forEach((p) =>
-    add(p.institution, medicalLogoUrl(p.profileId, p.logoKey)),
-  )
-  return [...byName.values()]
-}
+const logos = [
+  { name: 'Snugfit Mouth Guards', src: snugfitNetworkLogo },
+  { name: 'Performance Brands', src: performanceBrandsLogo, darkSrc: performanceBrandsLogoDark },
+  { name: 'FitPro Fitness Education', src: fitproNetworkLogo, darkSrc: fitproNetworkLogoDark },
+]
 
 export function InstitutionsCarousel() {
-  const [logos, setLogos] = useState([])
-
-  useEffect(() => {
-    loadLogos().then(setLogos).catch(() => setLogos([]))
-  }, [])
-
-  if (!logos.length) return null
-
-  // Repeat the logos so one half of the track always spans the full width, even for a single institution.
+  // Repeat the logos so one half of the track always spans the full width.
   const row = Array.from({ length: Math.max(1, Math.ceil(20 / logos.length)) * logos.length }, (_, i) => logos[i % logos.length])
 
   return (
@@ -44,9 +27,24 @@ export function InstitutionsCarousel() {
             <li
               key={`${l.name}-${i}`}
               aria-hidden={i >= row.length}
-              className={/parktown/i.test(l.name) ? 'parktown-badge-logo' : undefined}
+              className={
+                /snugfit/i.test(l.name)
+                  ? 'snugfit-brand-logo'
+                  : /performance brands/i.test(l.name)
+                    ? 'performance-brands-logo'
+                    : /fitpro/i.test(l.name)
+                      ? 'fitpro-brand-logo'
+                      : undefined
+              }
             >
-              <img src={l.src} alt={i < row.length ? l.name : ''} title={l.name} loading="lazy" />
+              {l.darkSrc ? (
+                <>
+                  <img className="parktown-logo-light" src={l.src} alt={i < row.length ? l.name : ''} title={l.name} loading="lazy" />
+                  <img className="parktown-logo-dark" src={l.darkSrc} alt={i < row.length ? l.name : ''} title={l.name} loading="lazy" />
+                </>
+              ) : (
+                <img src={l.src} alt={i < row.length ? l.name : ''} title={l.name} loading="lazy" />
+              )}
             </li>
           ))}
         </ul>

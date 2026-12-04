@@ -4,6 +4,7 @@
 const trimSlash = (value) => value.replace(/\/+$/, '')
 
 const apiUrl = trimSlash(import.meta.env.VITE_API_URL || 'https://localhost:7080')
+const apiBase = apiUrl.startsWith('/') ? apiUrl : `${apiUrl}/api/v1`
 
 if (import.meta.env.PROD && !import.meta.env.VITE_API_URL) {
   console.error('VITE_API_URL is not set. The site will try to reach the API on localhost.')
@@ -11,7 +12,7 @@ if (import.meta.env.PROD && !import.meta.env.VITE_API_URL) {
 
 export const env = Object.freeze({
   apiUrl,
-  apiBase: `${apiUrl}/api/v1`,
+  apiBase,
   mode: import.meta.env.MODE,
   isProduction: import.meta.env.PROD,
 })

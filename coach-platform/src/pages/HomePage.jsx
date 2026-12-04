@@ -9,7 +9,6 @@ import {
   MessageSquareText,
   School,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react'
 import mascot from '@/assets/Coaches.png'
 import logoImage from '@/assets/EvoLogo.jpeg'
@@ -18,9 +17,11 @@ import { Slider } from '@/components/common/Slider'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { faqs, features, roadmap } from '@/data/homeContent'
+import { AthleteProtectionSection } from '@/features/home/AthleteProtectionSection'
 import { CoachDirectory } from '@/features/home/CoachDirectory'
 import { InstitutionsCarousel } from '@/features/home/InstitutionsCarousel'
 import { RolesSection } from '@/features/home/RolesSection'
+import { SchoolsCarousel } from '@/features/home/SchoolsCarousel'
 import { ShortlistPanel } from '@/features/home/ShortlistPanel'
 import { TrustSection } from '@/features/home/TrustSection'
 import { useCoachList } from '@/hooks/useCoachList'
@@ -115,12 +116,21 @@ export function HomePage() {
 
             <div className="hero-visual">
               <div className="hero-logo-card">
-                <img src={logoImage} alt="EVO logo on black background" />
+                <div className="hero-logo-mark">
+                  <img src={logoImage} alt="EVO" />
+                </div>
+                <p className="hero-logo-tagline">
+                  <span>Elevate</span>
+                  <span className="hero-logo-separator" aria-hidden="true" />
+                  <span>Vitality</span>
+                  <span className="hero-logo-separator" aria-hidden="true" />
+                  <span>Optimize</span>
+                </p>
               </div>
 
               <div className="hero-mascot-card">
                 <div className="glass-tag">
-                  <Sparkles size={14} /> Meet EVO
+                  Meet EVO
                 </div>
                 <img src={mascot} alt="EVO coach" className="mascot-image" />
                 <div className="mascot-caption">
@@ -133,6 +143,8 @@ export function HomePage() {
         </section>
 
         <InstitutionsCarousel />
+
+        <AthleteProtectionSection />
 
         <section className="feature-section" id="platform">
           <div className="container">
@@ -160,6 +172,8 @@ export function HomePage() {
         </section>
 
         <RolesSection />
+
+        <SchoolsCarousel />
 
         <CoachDirectory
           coaches={coaches}
