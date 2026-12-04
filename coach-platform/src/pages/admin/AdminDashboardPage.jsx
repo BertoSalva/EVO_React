@@ -10,7 +10,7 @@ import { MedicalTab } from '@/features/admin/MedicalTab'
 const TABS = [
   { id: 'coaches', label: 'Coach screening' },
   { id: 'institutions', label: 'Institutions' },
-  { id: 'medical', label: 'Medical' },
+  { id: 'medical', label: 'Healthcare' },
   { id: 'reviews', label: 'Reviews' },
   { id: 'payouts', label: 'Payouts' },
 ]

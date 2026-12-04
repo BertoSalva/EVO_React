@@ -11,7 +11,7 @@ import { EMAIL_PATTERN, PASSWORD_HINT, passwordProblem } from '@/utils/validatio
 const REGISTER_TYPES = [
   { id: 'coach', label: 'Coach' },
   { id: 'institution', label: 'Institution' },
-  { id: 'medical', label: 'Medical' },
+  { id: 'medical', label: 'Healthcare' },
   { id: 'individual', label: 'Parent / athlete' },
 ]
 
@@ -77,7 +77,7 @@ export function RegisterPage() {
     type === 'coach'
       ? 'Create your account, build your profile and submit it for screening. Once approved, you are listed for schools, clubs and parents to find.'
       : type === 'medical'
-        ? 'Create an account for your medical team. You can then link your physios, biokineticists, doctors and chiropractors, with their proof of qualification.'
+        ? 'Create an account for your healthcare team. You can then link your physios, biokineticists, doctors and chiropractors, with their proof of qualification.'
         : type === 'institution'
         ? 'Create an account for your school, club or university to find and shortlist screened coaches.'
         : 'Create an account to find screened coaches for yourself or your child.'
@@ -85,7 +85,7 @@ export function RegisterPage() {
   return (
     <AuthCard
       kicker="Join EVO"
-      title={type === 'coach' ? 'Join as a coach' : type === 'medical' ? 'Register your medical team' : type === 'institution' ? 'Register your institution' : 'Create your account'}
+      title={type === 'coach' ? 'Join as a coach' : type === 'medical' ? 'Register your healthcare team' : type === 'institution' ? 'Register your institution' : 'Create your account'}
       intro={intro}
       footer={
         <>

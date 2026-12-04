@@ -336,15 +336,20 @@ img {
 }
 
 .hero-logo-card {
-  background: #121617;
+  background: transparent;
   border-radius: 30px;
-  padding: 18px;
+  padding: 0;
+  border: none;
+  box-shadow: none;
   overflow: hidden;
 }
 
 .hero-logo-card img {
+  display: block;
   width: 100%;
-  border-radius: 24px;
+  height: auto;
+  border-radius: 0;
+  background: #000000;
 }
 
 .hero-mascot-card {
@@ -696,7 +701,7 @@ img {
 }
 
 .cta-card {
-  background: linear-gradient(135deg, #101923, #1d2d40);
+  background: var(--electric);
   color: var(--white);
   border-radius: 34px;
   padding: 34px;
@@ -847,7 +852,7 @@ img {
 
 .coach-filters {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(140px, 0.8fr) minmax(220px, 2fr) repeat(3, minmax(0, 1fr)) auto;
   gap: 14px;
 }
 
@@ -858,6 +863,21 @@ img {
 
   .coach-search {
     grid-column: 1 / -1;
+  }
+}
+
+.coach-search-submit {
+  min-height: 52px;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .coach-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coach-search {
+    grid-column: auto;
   }
 }
 
@@ -1407,7 +1427,7 @@ body {
 }
 
 .cta-card {
-  background: linear-gradient(135deg, #0f2744 0%, #1769c4 60%, #3fa4f5 100%);
+  background: var(--electric);
 }
 
 .coach-filters select,
@@ -2092,36 +2112,34 @@ html[data-theme="dark"] {
 }
 
 html[data-theme="dark"] body {
-  background: #0d1011;
+  background: #000000;
 }
 
 html[data-theme="dark"] .page-shell {
-  background:
-    radial-gradient(900px 520px at 8% 0%, rgba(22, 139, 250, 0.07), transparent 70%),
-    linear-gradient(180deg, #101415 0%, #121617 50%, #0f1314 100%);
+  background: #000000;
 }
 
 html[data-theme="dark"] .site-header {
-  background: rgba(18, 22, 23, 0.92);
+  background: #000000;
   border-bottom-color: var(--surface-border);
 }
 
 html[data-theme="dark"] .feature-section {
-  background: linear-gradient(180deg, rgba(22, 139, 250, 0) 0%, rgba(22, 139, 250, 0.03) 100%);
+  background: #000000;
 }
 
 html[data-theme="dark"] .coach-section {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), rgba(22, 139, 250, 0.05));
+  background: #000000;
   border-top-color: var(--surface-border);
   border-bottom-color: var(--surface-border);
 }
 
 html[data-theme="dark"] .roadmap-section {
-  background: linear-gradient(180deg, rgba(22, 139, 250, 0) 0%, rgba(22, 139, 250, 0.04) 100%);
+  background: #000000;
 }
 
 html[data-theme="dark"] .site-footer {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.25) 100%);
+  background: #000000;
 }
 
 html[data-theme="dark"] .footer-grid {
@@ -2155,7 +2173,7 @@ html[data-theme="dark"] .profile-preview {
 }
 
 html[data-theme="dark"] .cta-card {
-  background: linear-gradient(135deg, #1a2023 0%, #1458a0 100%);
+  background: var(--electric);
 }
 
 html[data-theme="dark"] .hero-stats div,
@@ -2166,12 +2184,21 @@ html[data-theme="dark"] .ghost-button {
 }
 
 html[data-theme="dark"] .hero-mascot-card {
-  background: linear-gradient(180deg, rgba(26, 32, 35, 0.85) 0%, rgba(18, 22, 23, 0.8) 100%);
+  background: #000000;
+  border: none;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .hero-logo-card {
+  background: #000000;
+  border: none;
+  box-shadow: none;
+  padding: 0;
 }
 
 html[data-theme="dark"] .mascot-caption {
-  background: linear-gradient(180deg, rgba(26, 32, 35, 0.95), rgba(20, 25, 27, 0.9));
-  border-color: var(--surface-border);
+  background: #000000;
+  border: none;
   box-shadow: none;
 }
 
@@ -2354,7 +2381,12 @@ html[data-theme="dark"] .brand-mark {
   transform: rotate(18deg);
 }
 
-.role-panel .secondary-button { margin: 4px 12px 0 0; }
+.role-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 
 .institution-search {
   width: 100%;
@@ -2500,11 +2532,32 @@ html[data-theme="dark"] .brand-mark {
 .logo-marquee:hover .logo-track { animation-play-state: paused; }
 .logo-track li { flex: none; width: 120px; height: 80px; display: grid; place-items: center; border-radius: 14px; background: #fff; border: 1px solid var(--line); padding: 10px; }
 .logo-track img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.logo-track li.parktown-badge-logo {
+  display: grid;
+  place-items: center;
+  padding: 2px;
+}
+.logo-track li.parktown-badge-logo img {
+  width: 76px;
+  height: 76px;
+  margin: auto;
+  object-fit: contain;
+  object-position: center;
+}
 @keyframes logo-scroll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .logo-track { animation: none; } .logo-marquee { overflow-x: auto; } }
 
 .trust-section, .faq-section { background: rgba(77, 174, 252, 0.12); }
-html[data-theme="dark"] .trust-section, html[data-theme="dark"] .faq-section { background: rgba(22, 139, 250, 0.08); }
+html[data-theme="dark"] .trust-section,
+html[data-theme="dark"] .faq-section,
+html[data-theme="dark"] .institutions-strip,
+html[data-theme="dark"] .roles-section,
+html[data-theme="dark"] .app-main,
+html[data-theme="dark"] .dash-section,
+html[data-theme="dark"] .auth-section,
+html[data-theme="dark"] .split-section {
+  background: #000000;
+}
 .institutions-strip { background: transparent; }
 
 .institutions-strip .container { text-align: center; }

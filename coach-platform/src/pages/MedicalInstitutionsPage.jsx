@@ -52,8 +52,8 @@ export function MedicalInstitutionsPage() {
       <section className="dash-section">
         <div className="container dash-container">
           <div className="dash-heading">
-            <p className="section-kicker">Medical</p>
-            <h1>Medical institutions</h1>
+            <p className="section-kicker">Healthcare</p>
+            <h1>Healthcare providers</h1>
             <p className="empty-note">Practices and clinics whose verified practitioners are listed on EVO.</p>
           </div>
 
@@ -61,7 +61,7 @@ export function MedicalInstitutionsPage() {
             className="institution-search"
             type="search"
             placeholder="Search by name or city"
-            aria-label="Search medical institutions"
+            aria-label="Search healthcare providers"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -116,7 +116,7 @@ export function MedicalInstitutionsPage() {
               ))}
             </div>
           ) : (
-            <p className="empty-note">No medical institutions listed yet.</p>
+            <p className="empty-note">No healthcare providers listed yet.</p>
           )}
 
           <p className="empty-note">

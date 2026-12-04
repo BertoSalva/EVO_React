@@ -11,6 +11,7 @@ export const ROUTES = Object.freeze({
   medical: '/medical',
   medicalDirectory: '/medicals',
   medicalInstitutions: '/medical-institutions',
+  institutions: '/institutions',
   admin: '/admin',
   coachesSection: '/#coaches',
 })

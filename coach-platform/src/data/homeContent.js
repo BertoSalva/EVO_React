@@ -12,8 +12,8 @@ export const features = [
     icon: ShieldCheck,
   },
   {
-    title: 'Medical support',
-    text: 'Find physiotherapists, biokineticists, doctors and chiropractors, with their qualifications on file, at medical institutions near you.',
+    title: 'Healthcare support',
+    text: 'Find physiotherapists, biokineticists, doctors and chiropractors, with their qualifications on file, at healthcare providers near you.',
     icon: Stethoscope,
   },
   {
@@ -32,19 +32,19 @@ export const roadmap = [
   {
     step: '02',
     title: 'Register',
-    copy: 'Coaches, medical practitioners and institutions create a free account.',
+    copy: 'Coaches, healthcare practitioners and institutions create a free account.',
   },
   {
     step: '03',
     title: 'Connect',
-    copy: 'Match with the right coach, medical professional or opportunity and get started.',
+    copy: 'Match with the right coach, healthcare professional or opportunity and get started.',
   },
 ]
 
 export const faqs = [
   {
     q: 'Who is EVO for?',
-    a: 'Schools, universities, clubs and sports organisations looking for quality coaches and medical support, as well as coaches and medical practitioners who want visibility and structured opportunities.',
+    a: 'Schools, universities, clubs and sports organisations looking for quality coaches and healthcare support, as well as coaches and healthcare practitioners who want visibility and structured opportunities.',
   },
   {
     q: 'How do I get started?',
@@ -93,15 +93,15 @@ export const roles = [
   },
   {
     id: 'medical',
-    label: 'Medical',
+    label: 'Healthcare',
     icon: Stethoscope,
     title: 'Put your practice in front of sport.',
     points: [
-      'Register your medical institution and link your practitioners',
+      'Register your healthcare provider and link your practitioners',
       'Upload proof of qualification so you appear in the public directory',
       'Be found by schools, clubs, coaches and athletes',
     ],
-    cta: 'Register your medical team',
+    cta: 'Register your healthcare team',
     role: 'medical',
   },
   {
