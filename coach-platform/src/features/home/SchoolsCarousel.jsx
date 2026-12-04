@@ -1,5 +1,5 @@
 import React from 'react'
-import parktownSchoolLogo from '@/assets/parktown-boys-logo.png'
+import parktownSchoolLogo from '@/assets/parktown-boys-logo-light-blue.png'
 import parktownSchoolLogoDark from '@/assets/parktown-boys-logo-dark.png'
 
 const logos = [
