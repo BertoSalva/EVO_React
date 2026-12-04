@@ -24,12 +24,14 @@ All configuration is read in one place: [src/config/env.js](src/config/env.js).
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
-| `VITE_API_URL` | Base URL of the EVO API, no trailing slash | `https://localhost:7080` |
+| `VITE_API_URL` | API base URL, or `/api/v1` to use the local Vite proxy | `https://localhost:7080` |
+| `VITE_API_PROXY_TARGET` | Upstream API URL for the local Vite proxy | unset |
 
 Vite loads, in order of precedence: shell/CI variables, `.env.[mode].local`, `.env.local`, `.env.[mode]`, `.env`.
 
 - `.env.development` is committed (local defaults, no secrets).
 - `.env.local` is for personal overrides and is git-ignored. See `.env.example`.
+- Local development proxies `/api/v1` requests to `VITE_API_PROXY_TARGET`, avoiding browser CORS restrictions.
 - Only `VITE_*` values reach the browser, so never put secrets in these files.
 
 ### Netlify

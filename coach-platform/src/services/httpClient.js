@@ -36,7 +36,7 @@ function messageFrom(body, status) {
 }
 
 function buildUrl(path, query) {
-  const url = new URL(`${env.apiBase}${path}`)
+  const url = new URL(`${env.apiBase}${path}`, window.location.origin)
   if (query) {
     Object.entries(query).forEach(([key, value]) => {
       if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, value)

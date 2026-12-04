@@ -336,11 +336,23 @@ img {
 }
 
 .hero-logo-card {
-  background: transparent;
+  container-type: inline-size;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  aspect-ratio: 1600 / 502;
+  gap: clamp(6px, 1.1cqw, 14px);
+  background: #000000;
   border-radius: 30px;
   padding: 0;
   border: none;
   box-shadow: none;
+  overflow: hidden;
+}
+
+.hero-logo-mark {
+  width: 86%;
+  aspect-ratio: 1600 / 277;
   overflow: hidden;
 }
 
@@ -350,6 +362,35 @@ img {
   height: auto;
   border-radius: 0;
   background: #000000;
+}
+
+.hero-logo-mark img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center 53%;
+}
+
+.hero-logo-tagline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.72em;
+  margin: 0 0 8%;
+  color: #ffffff;
+  font-size: clamp(0.62rem, 2.8cqw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-logo-separator {
+  width: 0.34em;
+  height: 0.34em;
+  flex: none;
+  border-radius: 50%;
+  background: #24479f;
 }
 
 .hero-mascot-card {
@@ -856,7 +897,7 @@ img {
   gap: 14px;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1150px) {
   .coach-filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1596,6 +1637,7 @@ body {
     border-radius: 24px;
     padding: 14px;
   }
+  .hero-logo-tagline { margin-bottom: 5%; }
 
   .coach-save {
     width: 44px;
@@ -2527,25 +2569,548 @@ html[data-theme="dark"] .brand-mark {
 
 .institutions-strip { padding: 40px 0; }
 .institutions-strip h2 { margin: 4px 0 20px; }
+.athlete-protection-section { padding: 20px 0 28px; }
+.athlete-protection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.snugfit-card {
+  position: relative;
+  isolation: isolate;
+  padding: 20px 26px;
+  overflow: hidden;
+  border: 1px solid rgba(51, 82, 161, 0.14);
+  border-radius: 28px;
+  background: linear-gradient(160deg, #ffffff 0%, #e6f2ff 100%);
+  color: var(--graphite);
+  box-shadow: 0 14px 34px rgba(22, 83, 150, 0.1);
+}
+.snugfit-card::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.9) 58%, rgba(255, 255, 255, 0.36) 100%);
+  content: "";
+  pointer-events: none;
+}
+.snugfit-copy {
+  position: relative;
+  z-index: 2;
+  max-width: min(820px, calc(100% - 185px));
+  min-width: 0;
+}
+.snugfit-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.snugfit-brand img {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+}
+.fitpro-card {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(38.5rem, calc(724px - 8.5vw), 39.5rem);
+}
+.fitpro-card .snugfit-copy { max-width: min(820px, calc(100% - 210px)); }
+.fitpro-brand .fitpro-logo-light,
+.fitpro-brand .fitpro-logo-dark {
+  width: 132px;
+  height: auto;
+  max-height: 56px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+}
+.fitpro-brand .fitpro-logo-dark { display: none; }
+.performance-brands-card .snugfit-copy {
+  width: 100%;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(170px, 220px);
+  align-items: center;
+  gap: 16px 20px;
+}
+.performance-brands-watermark {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  width: min(42%, 260px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  opacity: 0.16;
+  mask-image: radial-gradient(ellipse at 85% 15%, #000 10%, transparent 84%);
+  -webkit-mask-image: radial-gradient(ellipse at 85% 15%, #000 10%, transparent 84%);
+  pointer-events: none;
+}
+.performance-brands-watermark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.performance-brands-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.performance-brands-brand { justify-content: flex-start; }
+.performance-brands-intro .snugfit-description,
+.performance-brands-intro .snugfit-booking-copy { max-width: 100%; }
+.performance-brands-intro .snugfit-actions { justify-content: flex-start; }
+.performance-brands-intro .snugfit-note {
+  justify-content: flex-start;
+  max-width: 100%;
+}
+.performance-brands-brand img {
+  width: 128px;
+  height: auto;
+  max-width: 42%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+}
+.performance-brands-brand .performance-brands-logo-dark { display: none; }
+html[data-theme="dark"] .performance-brands-brand .performance-brands-logo-light { display: none; }
+html[data-theme="dark"] .performance-brands-brand .performance-brands-logo-dark { display: block; }
+.performance-brands-editorial {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  max-width: 220px;
+  align-self: end;
+  justify-self: end;
+  margin: 28px 0 0;
+  padding: 16px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(51, 82, 161, 0.12);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(51, 82, 161, 0.08), rgba(51, 82, 161, 0.025));
+  text-align: left;
+  animation: performance-brands-fade-in 700ms ease-out both;
+}
+.performance-brands-innovation-mark {
+  color: var(--electric);
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+.performance-brands-editorial h3 {
+  margin: 10px 0 4px;
+  color: var(--graphite);
+  font-size: 1rem;
+  line-height: 1.05;
+}
+.performance-brands-editorial-intro {
+  margin: 0;
+  color: #65738b;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.performance-brands-signals {
+  display: grid;
+  gap: 5px;
+  margin-top: 13px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(51, 82, 161, 0.16);
+}
+.performance-brands-signals span {
+  color: #46566d;
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.045em;
+}
+html[data-theme="dark"] .performance-brands-editorial {
+  border-color: rgba(169, 189, 255, 0.16);
+  background: linear-gradient(145deg, rgba(51, 82, 161, 0.28), rgba(51, 82, 161, 0.1));
+}
+html[data-theme="dark"] .performance-brands-innovation-mark { color: #a9bdff; }
+html[data-theme="dark"] .performance-brands-editorial h3 { color: var(--graphite); }
+html[data-theme="dark"] .performance-brands-editorial-intro { color: var(--muted); }
+html[data-theme="dark"] .performance-brands-signals {
+  border-top-color: rgba(169, 189, 255, 0.2);
+}
+html[data-theme="dark"] .performance-brands-signals span { color: var(--muted); }
+.performance-brands-marquee {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 14px;
+  overflow: hidden;
+  background: transparent;
+}
+.performance-brands-track {
+  display: flex;
+  width: max-content;
+  animation: performance-brands-scroll 48s linear infinite;
+}
+.performance-brands-marquee:hover .performance-brands-track { animation-play-state: paused; }
+.performance-brands-set {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 24px;
+  margin: 0;
+  padding: 10px 24px;
+  list-style: none;
+}
+.performance-brands-set li {
+  flex: none;
+  width: 96px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+.performance-brands-set img {
+  display: block;
+  max-width: 88px;
+  max-height: 32px;
+  object-fit: contain;
+}
+.performance-brands-card .performance-brands-set img { filter: brightness(0); }
+html[data-theme="dark"] .performance-brands-set img {
+  filter: brightness(0) invert(1) drop-shadow(0 0 1px rgba(255, 255, 255, 0.65));
+}
+.snugfit-brand div { display: grid; gap: 3px; }
+.snugfit-brand strong { font-size: 0.9rem; }
+.snugfit-brand span { color: #65738b; font-size: 0.76rem; }
+.snugfit-eyebrow {
+  margin: 12px 0 5px;
+  color: var(--electric);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.snugfit-card h2 {
+  max-width: 680px;
+  margin: 0 0 9px;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.snugfit-card h2 span { color: var(--electric); }
+.snugfit-description,
+.snugfit-booking-copy {
+  max-width: 600px;
+  color: #46566d;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.snugfit-description { margin: 0; }
+.snugfit-booking-copy { margin: 5px 0 10px; }
+.snugfit-guards {
+  width: min(100%, 220px);
+  height: auto;
+  border-radius: 13px;
+}
+.snugfit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.snugfit-booking-button,
+.snugfit-about-button {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 13px;
+  border-radius: 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.snugfit-booking-button {
+  background: var(--electric);
+  color: #ffffff;
+}
+.snugfit-about-button {
+  border: 1px solid rgba(51, 82, 161, 0.24);
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--graphite);
+}
+.snugfit-booking-button:hover,
+.snugfit-about-button:hover { transform: translateY(-1px); }
+.snugfit-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  max-width: 400px;
+  margin: 8px 0 0;
+  color: #65738b;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+.snugfit-note svg { flex: none; color: var(--electric); }
+.snugfit-athlete {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: min(40%, 300px);
+  overflow: hidden;
+  opacity: 0.48;
+  pointer-events: none;
+}
+.snugfit-athlete img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom right;
+}
+.fitpro-course-visual {
+  position: absolute;
+  z-index: 1;
+  top: 52%;
+  right: 10px;
+  width: min(38%, 220px);
+  aspect-ratio: 454 / 347;
+  overflow: hidden;
+  border: 1px solid rgba(51, 82, 161, 0.16);
+  border-radius: 20px;
+  box-shadow: 0 12px 28px rgba(22, 83, 150, 0.16);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.fitpro-course-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fitpro-kettlebell-watermark {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: clamp(150px, 40%, 250px);
+  overflow: hidden;
+  opacity: 0.14;
+  mask-image: linear-gradient(to bottom, transparent, #000 45%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%);
+  pointer-events: none;
+}
+.fitpro-kettlebell-watermark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+.fitpro-study-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.fitpro-study-options span {
+  padding: 5px 9px;
+  border: 1px solid rgba(51, 82, 161, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  color: #46566d;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.fitpro-partners-marquee {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+}
+.fitpro-partners-set { gap: 12px; padding: 8px 12px; }
+.fitpro-partners-set li {
+  width: 104px;
+  height: 48px;
+}
+.fitpro-partners-set img {
+  max-width: 100%;
+  max-height: 100%;
+}
+html[data-theme="dark"] .fitpro-partners-set img {
+  filter: none;
+}
+html[data-theme="dark"] .fitpro-partners-set li {
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+}
+html[data-theme="dark"] .fitpro-partners-set li.fitpro-partner-fit-sa,
+html[data-theme="dark"] .fitpro-partners-set li.fitpro-partner-pga {
+  width: 76px;
+  height: 68px;
+  padding: 4px;
+}
+html[data-theme="dark"] .fitpro-partners-set li.fitpro-partner-fit-sa img,
+html[data-theme="dark"] .fitpro-partners-set li.fitpro-partner-pga img {
+  max-width: 56px;
+  max-height: 56px;
+}
+html[data-theme="dark"] .fitpro-partners-set li.fitpro-partner-exercise-medicine {
+  width: 148px;
+  height: 64px;
+  padding: 6px 10px;
+}
+html[data-theme="dark"] .fitpro-partners-set li.fitpro-partner-exercise-medicine img {
+  max-width: 126px;
+  max-height: 50px;
+}
+html[data-theme="dark"] .fitpro-partners-set li.fitpro-partner-inside-active {
+  width: 120px;
+  height: 64px;
+  padding: 5px 8px;
+}
+html[data-theme="dark"] .fitpro-partners-set li.fitpro-partner-inside-active img {
+  max-width: 100px;
+  max-height: 52px;
+}
+html[data-theme="dark"] .snugfit-card {
+  border-color: var(--surface-border);
+  background: var(--surface);
+}
+html[data-theme="dark"] .snugfit-card::before {
+  background: linear-gradient(90deg, rgba(27, 33, 36, 0.96) 0%, rgba(27, 33, 36, 0.9) 58%, rgba(27, 33, 36, 0.36) 100%);
+}
+html[data-theme="dark"] .snugfit-brand span,
+html[data-theme="dark"] .snugfit-description,
+html[data-theme="dark"] .snugfit-booking-copy,
+html[data-theme="dark"] .snugfit-note { color: var(--muted); }
+html[data-theme="dark"] .fitpro-card .snugfit-brand span,
+html[data-theme="dark"] .fitpro-card .snugfit-description,
+html[data-theme="dark"] .fitpro-study-options span { color: #d5e0e4; }
+html[data-theme="dark"] .fitpro-card .snugfit-description {
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+html[data-theme="dark"] .fitpro-card .snugfit-eyebrow { color: #a9bdff; }
+html[data-theme="dark"] .snugfit-card h2 span { color: #a9bdff; }
+html[data-theme="dark"] .fitpro-brand .fitpro-logo-light { display: none; }
+html[data-theme="dark"] .fitpro-brand .fitpro-logo-dark { display: block; }
+html[data-theme="dark"] .fitpro-study-options span {
+  border-color: var(--surface-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+}
+html[data-theme="dark"] .snugfit-about-button {
+  border-color: var(--surface-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--graphite);
+}
+@media (max-width: 1150px) {
+  .athlete-protection-grid { grid-template-columns: 1fr; }
+  .performance-brands-card,
+  .fitpro-card { grid-column: auto; grid-row: auto; }
+  .fitpro-card { min-height: 27rem; }
+  .snugfit-card { padding: 18px 22px; }
+  .snugfit-athlete { width: min(36%, 260px); opacity: 0.38; }
+}
+@media (min-width: 1151px) {
+  .performance-brands-card { grid-column: 2; grid-row: 1; }
+  .fitpro-card { grid-column: 1; grid-row: 2; }
+}
+@media (max-width: 720px) {
+  .athlete-protection-section { padding: 16px 0 24px; }
+  .snugfit-copy { max-width: 100%; }
+  .snugfit-card { padding: 17px 18px; border-radius: 24px; }
+  .fitpro-card { min-height: clamp(27rem, calc(652px - 34.2vw), 38.5rem); }
+  .snugfit-card h2 { max-width: 450px; font-size: clamp(1.9rem, 8vw, 2.25rem); }
+  .performance-brands-card .snugfit-copy { grid-template-columns: 1fr; }
+  .fitpro-card .snugfit-copy { max-width: 100%; }
+  .performance-brands-editorial { grid-column: 1; grid-row: auto; }
+  .performance-brands-marquee { grid-column: 1; }
+  .snugfit-description,
+  .snugfit-booking-copy { max-width: 500px; font-size: 0.82rem; }
+  .snugfit-guards { width: min(100%, 190px); }
+  .snugfit-athlete { width: 34%; opacity: 0.24; }
+  .fitpro-course-visual { right: 14px; width: 34%; opacity: 0.2; }
+}
 .logo-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .logo-track { display: flex; gap: 20px; width: max-content; margin: 0; padding: 0; list-style: none; animation: logo-scroll 120s linear infinite; }
 .logo-marquee:hover .logo-track { animation-play-state: paused; }
-.logo-track li { flex: none; width: 120px; height: 80px; display: grid; place-items: center; border-radius: 14px; background: #fff; border: 1px solid var(--line); padding: 10px; }
-.logo-track img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.logo-track li { flex: none; width: 120px; height: 80px; display: grid; place-items: center; padding: 0; background: transparent; border: 0; }
+.logo-track img { max-width: 100%; max-height: 100%; object-fit: contain; background: transparent; }
 .logo-track li.parktown-badge-logo {
-  display: grid;
-  place-items: center;
-  padding: 2px;
+  width: 200px;
+  height: 100px;
 }
 .logo-track li.parktown-badge-logo img {
-  width: 76px;
-  height: 76px;
+  width: 100%;
+  height: auto;
+  max-height: 96px;
   margin: auto;
   object-fit: contain;
   object-position: center;
 }
+.logo-track li.parktown-badge-logo .parktown-logo-dark,
+.logo-track li.performance-brands-logo .parktown-logo-dark { display: none; }
+html[data-theme="dark"] .logo-track li.parktown-badge-logo .parktown-logo-light,
+html[data-theme="dark"] .logo-track li.performance-brands-logo .parktown-logo-light { display: none; }
+html[data-theme="dark"] .logo-track li.parktown-badge-logo .parktown-logo-dark,
+html[data-theme="dark"] .logo-track li.performance-brands-logo .parktown-logo-dark { display: block; }
+.logo-track li.snugfit-brand-logo { padding: 2px; }
+.logo-track li.snugfit-brand-logo img {
+  width: 100%;
+  height: 100%;
+  max-height: 76px;
+  object-fit: contain;
+}
+.logo-track li.performance-brands-logo {
+  width: 160px;
+  height: 80px;
+}
+.logo-track li.performance-brands-logo img {
+  width: 100%;
+  height: auto;
+  max-height: 72px;
+  object-fit: contain;
+}
+.logo-track li.fitpro-brand-logo {
+  width: 200px;
+  height: 88px;
+}
+.logo-track li.fitpro-brand-logo img {
+  width: 100%;
+  max-height: 80px;
+  object-fit: contain;
+}
+.logo-track li.fitpro-brand-logo .parktown-logo-dark { display: none; }
+html[data-theme="dark"] .logo-track li.fitpro-brand-logo .parktown-logo-light { display: none; }
+html[data-theme="dark"] .logo-track li.fitpro-brand-logo .parktown-logo-dark { display: block; }
 @keyframes logo-scroll { to { transform: translateX(-50%); } }
+@keyframes performance-brands-scroll { to { transform: translateX(-50%); } }
+@keyframes performance-brands-fade-in {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
 @media (prefers-reduced-motion: reduce) { .logo-track { animation: none; } .logo-marquee { overflow-x: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .performance-brands-track { animation: none; }
+  .performance-brands-marquee { overflow-x: auto; }
+  .performance-brands-editorial { animation: none; }
+}
 
 .trust-section, .faq-section { background: rgba(77, 174, 252, 0.12); }
 html[data-theme="dark"] .trust-section,
