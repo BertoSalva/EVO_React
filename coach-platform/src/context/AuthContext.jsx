@@ -37,6 +37,7 @@ export function AuthProvider({ children }) {
     () => ({
       user,
       loading,
+      refresh: loadMe,
       login: (email, password) => withProfile(() => authService.login(email, password)),
       registerCoach: (data) => withProfile(() => authService.registerCoach(data)),
       registerClient: (data) => withProfile(() => authService.registerClient(data)),

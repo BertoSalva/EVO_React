@@ -2,6 +2,7 @@ import React from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { ROUTES } from '@/config/routes'
 import { AuthProvider } from '@/context/AuthContext'
+import { SourceSurveyModal } from '@/components/auth/SourceSurveyModal'
 import { RequireRole } from '@/routes/RequireRole'
 import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage'
 import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage'
@@ -22,6 +23,7 @@ export function App() {
   return (
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <AuthProvider>
+        <SourceSurveyModal />
         <Routes>
           <Route path={ROUTES.home} element={<HomePage />} />
           <Route path={ROUTES.login} element={<LoginPage />} />

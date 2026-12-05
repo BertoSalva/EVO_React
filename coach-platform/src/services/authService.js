@@ -13,6 +13,7 @@ export const authService = {
   registerClient: (data) => authenticate('/auth/register/client', data),
   registerMedical: (data) => authenticate('/auth/register/medical', data),
   me: () => http.get('/auth/me'),
+  heardAboutUs: (source, other) => http.post('/auth/heard-about-us', { source, other: other || null }),
   forgotPassword: (email) => http.post('/auth/forgot-password', { email }),
   resetPassword: ({ email, token, newPassword }) => http.post('/auth/reset-password', { email, token, newPassword }),
   signOut: () => tokenStorage.clear(),
