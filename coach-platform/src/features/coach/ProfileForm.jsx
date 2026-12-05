@@ -10,7 +10,7 @@ export function ProfileForm({ coach, onSaved }) {
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
   const [busy, setBusy] = useState(false)
-  const locked = coach.status === 'Suspended'
+  const locked = false
 
   function toForm(c) {
     return {
