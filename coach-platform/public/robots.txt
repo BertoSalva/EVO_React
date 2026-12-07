@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /coach
+Disallow: /account
+Disallow: /medical
+Disallow: /reset-password
+Disallow: /reference
+
+Sitemap: https://evo-coach.netlify.app/sitemap.xml

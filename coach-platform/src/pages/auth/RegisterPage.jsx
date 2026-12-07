@@ -96,7 +96,7 @@ export function RegisterPage() {
       : type === 'medical'
         ? 'Create an account for your healthcare team. You can then link your physios, biokineticists, doctors and chiropractors, with their proof of qualification.'
         : type === 'institution'
-        ? 'Create an account for your school, club or university to find and shortlist screened coaches.'
+        ? 'Create an account for your school, club or university to find and shortlist coaches. EVO facilitates recruitment and screens coaches, but your institution remains responsible for its own screening.'
         : 'Create an account to find screened coaches for yourself or your child.'
 
   return (
@@ -175,6 +175,16 @@ export function RegisterPage() {
           <Field label="Please specify">
             <input value={referralOther} onChange={(e) => setReferralOther(e.target.value)} maxLength={100} />
           </Field>
+        ) : null}
+        {type === 'institution' ? (
+          <div className="responsibility-box" role="note">
+            <strong>Your screening responsibility</strong>
+            <p>
+              EVO mainly facilitates recruitment. We check coaches' documents and references, but this does not replace your
+              own screening. Your institution remains responsible for its own due diligence, background checks, interviews and
+              safeguarding of learners and athletes before appointing any coach.
+            </p>
+          </div>
         ) : null}
         <div className="consent-box">
           <p>
