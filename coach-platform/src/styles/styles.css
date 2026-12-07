@@ -2197,7 +2197,7 @@ html[data-theme="dark"] .trust-card,
 html[data-theme="dark"] .role-panel,
 html[data-theme="dark"] .coach-empty,
 html[data-theme="dark"] .modal-card,
-html[data-theme="dark"] .nav-links {
+html[data-theme="dark"] .nav-links.open {
   background: var(--surface);
   border-color: var(--surface-border);
   box-shadow: var(--shadow-soft);
