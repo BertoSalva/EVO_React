@@ -7,6 +7,7 @@ import { PageShell } from '@/components/layout/PageShell'
 import { useAuth } from '@/context/AuthContext'
 import { clientService, institutionLogoUrl } from '@/services/clientService'
 import { LogoPanel } from '@/components/common/LogoPanel'
+import { CoachingManager } from '@/features/coaching/CoachingManager'
 
 export function ClientAccountPage() {
   const { user } = useAuth()
@@ -84,6 +85,18 @@ export function ClientAccountPage() {
                 for its own screening, background checks, interviews and safeguarding before appointing a coach.
               </p>
             </div>
+          ) : null}
+
+          {institution ? (
+            <section className="panel">
+              <header className="panel-head">
+                <div>
+                  <h2>Your coaches and sessions</h2>
+                  <p>Add verified coaches, set their rates per session type, and track their check-ins and claims.</p>
+                </div>
+              </header>
+              <CoachingManager />
+            </section>
           ) : null}
 
           <section className="panel">

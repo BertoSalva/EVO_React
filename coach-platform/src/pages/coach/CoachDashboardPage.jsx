@@ -6,6 +6,7 @@ import { useAuth } from '@/context/AuthContext'
 import { BankPanel } from '@/features/coach/BankPanel'
 import { DocumentsPanel } from '@/features/coach/DocumentsPanel'
 import { Panel } from '@/features/coach/Panel'
+import { CheckInPanel } from '@/features/coaching/CheckInPanel'
 import { PayoutsPanel } from '@/features/coach/PayoutsPanel'
 import { PhotoPanel } from '@/features/coach/PhotoPanel'
 import { ProfileForm } from '@/features/coach/ProfileForm'
@@ -91,6 +92,9 @@ export function CoachDashboardPage() {
                 </Panel>
                 <Panel step="4" title="Payout details" intro="Where we pay you after sessions are completed. Not shown to anyone else.">
                   <BankPanel />
+                </Panel>
+                <Panel title="Coaching sessions" intro="Check in when a session starts and out when it ends. Your location is recorded, and sessions become claims at the rates your institution agreed.">
+                  <CheckInPanel verified={coach.status === 'Verified'} />
                 </Panel>
                 <Panel title="Payouts" intro="EVO deducts a commission from each paid session.">
                   <PayoutsPanel />
