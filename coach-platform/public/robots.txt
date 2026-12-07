@@ -7,4 +7,4 @@ Disallow: /medical
 Disallow: /reset-password
 Disallow: /reference
 
-Sitemap: https://evo-coach.netlify.app/sitemap.xml
+Sitemap: https://evosportsgroup.co.za/sitemap.xml

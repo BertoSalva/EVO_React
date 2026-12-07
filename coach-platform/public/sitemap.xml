@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://evo-coach.netlify.app/</loc><priority>1.0</priority></url>
-  <url><loc>https://evo-coach.netlify.app/register</loc><priority>0.8</priority></url>
-  <url><loc>https://evo-coach.netlify.app/institutions</loc><priority>0.6</priority></url>
-  <url><loc>https://evo-coach.netlify.app/medicals</loc><priority>0.6</priority></url>
-  <url><loc>https://evo-coach.netlify.app/medical-institutions</loc><priority>0.5</priority></url>
+  <url><loc>https://evosportsgroup.co.za/</loc><priority>1.0</priority></url>
+  <url><loc>https://evosportsgroup.co.za/register</loc><priority>0.8</priority></url>
+  <url><loc>https://evosportsgroup.co.za/institutions</loc><priority>0.6</priority></url>
+  <url><loc>https://evosportsgroup.co.za/medicals</loc><priority>0.6</priority></url>
+  <url><loc>https://evosportsgroup.co.za/medical-institutions</loc><priority>0.5</priority></url>
 </urlset>
