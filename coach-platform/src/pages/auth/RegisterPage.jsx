@@ -15,6 +15,8 @@ const REGISTER_TYPES = [
   { id: 'individual', label: 'Parent / athlete' },
 ]
 
+const REFERRAL_SOURCES = ['Social media', 'Word of mouth', 'Recruiter / marketer', 'Other']
+
 export function RegisterPage() {
   const { user, registerCoach, registerClient, registerMedical } = useAuth()
   const navigate = useNavigate()
@@ -30,6 +32,8 @@ export function RegisterPage() {
   const [city, setCity] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
+  const [referralSource, setReferralSource] = useState('')
+  const [referralOther, setReferralOther] = useState('')
   const [accepted, setAccepted] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -45,11 +49,19 @@ export function RegisterPage() {
     const problem = passwordProblem(password)
     if (problem) return setError(problem)
     if (password !== confirmPassword) return setError('The two passwords do not match.')
+    if (!referralSource) return setError('Please tell us where you found us.')
+    if (referralSource === 'Other' && !referralOther.trim()) return setError('Please tell us where you found us.')
     if (!accepted) return setError('Please confirm you agree to be contacted about your account.')
 
     setBusy(true)
     try {
-      const base = { email: email.trim(), password, fullName: fullName.trim(), phone: phone.trim() || null }
+      const base = {
+        email: email.trim(),
+        password,
+        fullName: fullName.trim(),
+        phone: phone.trim() || null,
+        referralSource: referralSource === 'Other' ? `Other: ${referralOther.trim()}` : referralSource,
+      }
       const me =
         type === 'coach'
           ? await registerCoach(base)
@@ -146,6 +158,19 @@ export function RegisterPage() {
         <Field label="Confirm password">
           <input type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
         </Field>
+        <Field label="Where did you find us?">
+          <select value={referralSource} onChange={(e) => setReferralSource(e.target.value)}>
+            <option value="">Select</option>
+            {REFERRAL_SOURCES.map((option) => (
+              <option key={option} value={option}>{option}</option>
+            ))}
+          </select>
+        </Field>
+        {referralSource === 'Other' ? (
+          <Field label="Please specify">
+            <input value={referralOther} onChange={(e) => setReferralOther(e.target.value)} maxLength={100} />
+          </Field>
+        ) : null}
         <label className="check-row">
           <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
           <span>I agree that EVO may contact me about my account and, for coaches, about screening and references.</span>

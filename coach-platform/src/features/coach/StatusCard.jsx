@@ -25,7 +25,7 @@ export function StatusCard({ coach }) {
   } else if (coach.status === 'Suspended') {
     icon = <AlertTriangle size={22} />
     heading = 'Suspended'
-    text = 'Your profile is hidden while it is under review. Please contact EVO support.'
+    text = 'Your profile is hidden while it is under review. You can still update your profile, photo and documents. Please contact EVO support to be reinstated.'
   }
 
   return (

@@ -1,4 +1,4 @@
-﻿/* Account, dashboard and admin pages */
+/* Account, dashboard and admin pages */
 
 .app-main {
   min-height: 60vh;
@@ -794,3 +794,7 @@ html[data-theme="dark"] .auth-footer a {
 .photo-lightbox { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.8); padding: 24px; cursor: zoom-out; }
 .photo-lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 12px; object-fit: contain; cursor: default; }
 .photo-lightbox-close { position: absolute; top: 16px; right: 20px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: #000; font-size: 26px; line-height: 1; cursor: pointer; }
+
+.survey-card { cursor: default; background: #fff; color: #17202b; border-radius: 16px; padding: 28px; width: min(420px, 92vw); max-height: 90vh; overflow: auto; display: grid; gap: 12px; }
+.survey-card h2 { margin: 0; }
+.survey-card p { margin: 0; }
