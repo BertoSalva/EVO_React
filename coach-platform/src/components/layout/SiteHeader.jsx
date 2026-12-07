@@ -1,9 +1,8 @@
 import React, { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Heart, Menu, Moon, Sun, X } from 'lucide-react'
+import { Heart, Menu, X } from 'lucide-react'
 import { homeFor, registerRoute, ROUTES } from '@/config/routes'
 import { useAuth } from '@/context/AuthContext'
-import { useTheme } from '@/hooks/useTheme'
 import { BrandMark } from './BrandMark'
 
 const SECTION_LINKS = [
@@ -18,7 +17,6 @@ const DASHBOARD_LABELS = { Admin: 'Admin', Coach: 'My profile', Client: 'My acco
 
 export function SiteHeader({ shortlistCount = 0, onShortlist }) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const { theme, toggle } = useTheme()
   const { user, logout } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
@@ -58,14 +56,6 @@ export function SiteHeader({ shortlistCount = 0, onShortlist }) {
         </nav>
 
         <div className="header-actions">
-          <button
-            className="icon-button theme-toggle"
-            onClick={toggle}
-            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
-          >
-            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
           {onShortlist ? (
             <button className="icon-button shortlist-button" onClick={onShortlist} aria-label={`Shortlist, ${shortlistCount} saved`}>
               <Heart size={20} />

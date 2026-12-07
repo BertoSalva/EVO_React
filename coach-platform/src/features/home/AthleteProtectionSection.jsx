@@ -2,12 +2,11 @@ import React from 'react'
 import { ArrowRight, Compass, QrCode } from 'lucide-react'
 import athleteImage from '@/assets/snugfit-athlete.png'
 import guardsImage from '@/assets/snugfit-guards.png'
-import snugfitMark from '@/assets/snugfit-mark.png'
+import snugfitLogo from '@/assets/snugfit-logo.png'
 import africanNatureLogo from '@/assets/performance-brand-african-nature.png'
 import capeStormLogo from '@/assets/performance-brand-capestorm.png'
 import firstAscentLogo from '@/assets/performance-brand-first-ascent.png'
-import fitproLogo from '@/assets/fitpro-network-logo.png'
-import fitproLogoDark from '@/assets/fitpro-network-logo-dark.png'
+import fitproLogo from '@/assets/fitpro-logo-2026.png'
 import fitproCoursesVisual from '@/assets/fitpro-courses-visual.png'
 import fitproKettlebellsWatermark from '@/assets/fitpro-kettlebells-watermark.png'
 import fitproPartnerBalderstone from '@/assets/fitpro-partner-balderstone.png'
@@ -80,7 +79,7 @@ export function AthleteProtectionSection() {
         <article className="snugfit-card">
           <div className="snugfit-copy">
             <div className="snugfit-brand">
-              <img src={snugfitMark} alt="Snugfit Mouth Guards logo" />
+              <img src={snugfitLogo} alt="Snugfit Mouth Guards logo" />
               <div>
                 <strong>EVO Network</strong>
                 <span>Snugfit Mouth Guards</span>
@@ -134,8 +133,7 @@ export function AthleteProtectionSection() {
         <article className="snugfit-card fitpro-card" aria-labelledby="fitpro-card-title">
           <div className="snugfit-copy">
             <div className="snugfit-brand fitpro-brand">
-              <img className="fitpro-logo-light" src={fitproLogo} alt="FITPRO" />
-              <img className="fitpro-logo-dark" src={fitproLogoDark} alt="" aria-hidden="true" />
+              <img className="fitpro-logo" src={fitproLogo} alt="FITPRO" />
               <div>
                 <strong>EVO Network</strong>
                 <span>Institute of Fitness Professionals</span>

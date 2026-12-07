@@ -2607,13 +2607,10 @@ html[data-theme="dark"] .brand-mark {
   gap: 10px;
 }
 .snugfit-brand img {
-  width: 40px;
-  height: 40px;
+  width: 64px;
+  height: 64px;
   flex: none;
-  border: 2px solid rgba(255, 255, 255, 0.75);
-  border-radius: 50%;
-  background: #fff;
-  object-fit: cover;
+  object-fit: contain;
 }
 .fitpro-card {
   display: flex;
@@ -2621,8 +2618,7 @@ html[data-theme="dark"] .brand-mark {
   min-height: clamp(38.5rem, calc(724px - 8.5vw), 39.5rem);
 }
 .fitpro-card .snugfit-copy { max-width: min(820px, calc(100% - 210px)); }
-.fitpro-brand .fitpro-logo-light,
-.fitpro-brand .fitpro-logo-dark {
+.fitpro-brand .fitpro-logo {
   width: 132px;
   height: auto;
   max-height: 56px;
@@ -2631,7 +2627,6 @@ html[data-theme="dark"] .brand-mark {
   background: transparent;
   object-fit: contain;
 }
-.fitpro-brand .fitpro-logo-dark { display: none; }
 .performance-brands-card .snugfit-copy {
   width: 100%;
   max-width: 100%;
@@ -3007,8 +3002,6 @@ html[data-theme="dark"] .fitpro-card .snugfit-description {
 }
 html[data-theme="dark"] .fitpro-card .snugfit-eyebrow { color: #a9bdff; }
 html[data-theme="dark"] .snugfit-card h2 span { color: #a9bdff; }
-html[data-theme="dark"] .fitpro-brand .fitpro-logo-light { display: none; }
-html[data-theme="dark"] .fitpro-brand .fitpro-logo-dark { display: block; }
 html[data-theme="dark"] .fitpro-study-options span {
   border-color: var(--surface-border);
   background: rgba(255, 255, 255, 0.06);
@@ -3088,17 +3081,14 @@ html[data-theme="dark"] .logo-track li.performance-brands-logo .parktown-logo-da
   object-fit: contain;
 }
 .logo-track li.fitpro-brand-logo {
-  width: 200px;
-  height: 88px;
+  width: 160px;
+  height: 80px;
 }
 .logo-track li.fitpro-brand-logo img {
   width: 100%;
-  max-height: 80px;
+  max-height: 72px;
   object-fit: contain;
 }
-.logo-track li.fitpro-brand-logo .parktown-logo-dark { display: none; }
-html[data-theme="dark"] .logo-track li.fitpro-brand-logo .parktown-logo-light { display: none; }
-html[data-theme="dark"] .logo-track li.fitpro-brand-logo .parktown-logo-dark { display: block; }
 @keyframes logo-scroll { to { transform: translateX(-50%); } }
 @keyframes performance-brands-scroll { to { transform: translateX(-50%); } }
 @keyframes performance-brands-fade-in {

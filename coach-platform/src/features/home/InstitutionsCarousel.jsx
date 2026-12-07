@@ -2,13 +2,12 @@ import React from 'react'
 import snugfitNetworkLogo from '@/assets/snugfit-network-logo.png'
 import performanceBrandsLogo from '@/assets/performance-brands-logo.png'
 import performanceBrandsLogoDark from '@/assets/performance-brands-logo-dark.png'
-import fitproNetworkLogo from '@/assets/fitpro-network-logo.png'
-import fitproNetworkLogoDark from '@/assets/fitpro-network-logo-dark.png'
+import fitproNetworkLogo from '@/assets/fitpro-logo-2026.png'
 
 const logos = [
   { name: 'Snugfit Mouth Guards', src: snugfitNetworkLogo },
   { name: 'Performance Brands', src: performanceBrandsLogo, darkSrc: performanceBrandsLogoDark },
-  { name: 'FitPro Fitness Education', src: fitproNetworkLogo, darkSrc: fitproNetworkLogoDark },
+  { name: 'FitPro Fitness Education', src: fitproNetworkLogo },
 ]
 
 export function InstitutionsCarousel() {
