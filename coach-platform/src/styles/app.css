@@ -798,3 +798,38 @@ html[data-theme="dark"] .auth-footer a {
 .survey-card { cursor: default; background: #fff; color: #17202b; border-radius: 16px; padding: 28px; width: min(420px, 92vw); max-height: 90vh; overflow: auto; display: grid; gap: 12px; }
 .survey-card h2 { margin: 0; }
 .survey-card p { margin: 0; }
+
+.consent-box { border: 1px solid #c9d6ea; background: #eaf3fa; border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; }
+.consent-box p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+
+.consent-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.notice-modal { cursor: default; background: #fff; color: #17202b; border-radius: 16px; padding: 24px; width: min(640px, 94vw); max-height: 90vh; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; gap: 10px; }
+.notice-modal h2 { margin: 0; font-size: 1.25rem; }
+.notice-body { overflow-y: auto; border: 1px solid #e3e8ee; border-radius: 10px; padding: 12px 16px; max-height: 50vh; }
+.notice-body h3 { margin: 14px 0 6px; font-size: 1rem; }
+.notice-body p { margin: 0 0 8px; font-size: 0.92rem; line-height: 1.5; }
+.notice-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+
+.responsibility-box { border-left: 4px solid #3352a1; background: #eaf3fa; border-radius: 10px; padding: 12px 16px; display: grid; gap: 6px; margin: 12px 0; }
+.responsibility-box p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+
+/* ---------- Coaching sessions ---------- */
+.checkin-controls { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: end; }
+.checkin-actions { display: flex; align-items: center; min-height: 44px; }
+.checkin-done { display: inline-flex; gap: 6px; align-items: center; color: #17202b; font-weight: 600; }
+.checkin-note { margin: 10px 0; color: #4b5b6b; font-size: 0.92rem; }
+.checkin-map { margin: 12px 0; }
+.checkin-map small { display: block; margin-top: 6px; color: #4b5b6b; }
+.session-map { width: 100%; height: 240px; border: 1px solid #d6e2ee; border-radius: 12px; }
+.claims-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 14px 0; padding: 12px 14px; background: #eaf3fa; border-radius: 12px; }
+.claims-bar strong { display: block; font-size: 1.2rem; color: #3352a1; }
+.claims-bar span { color: #4b5b6b; font-size: 0.88rem; }
+.coaching-add { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid #e3ebf3; }
+.coaching-add h3 { margin: 0 0 10px; font-size: 1rem; }
+.engagement { display: grid; gap: 10px; }
+.engagement-rates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.engagement-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) {
+  .checkin-controls { grid-template-columns: 1fr; }
+  .engagement-rates { grid-template-columns: 1fr; }
+}

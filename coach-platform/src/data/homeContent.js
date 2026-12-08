@@ -59,6 +59,10 @@ export const faqs = [
     a: 'Before a coach is listed, our team checks their ID, coaching qualification, first aid certificate and police clearance, and collects references from people who have worked with them. Only approved coaches appear in search.',
   },
   {
+    q: 'Do institutions still need to screen coaches themselves?',
+    a: 'Yes. EVO mainly facilitates recruitment. We check coaches\' documents and references, but this does not replace your own screening. Your institution remains responsible for its own due diligence, background checks, interviews and safeguarding before appointing a coach.',
+  },
+  {
     q: 'How are young athletes protected?',
     a: 'Safeguarding is built into how EVO works: sessions for under-18s need a parent or guardian\'s approval, and young athletes\' details are kept private by default.',
   },

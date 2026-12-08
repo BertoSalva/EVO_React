@@ -6,11 +6,13 @@ import { PayoutsTab } from '@/features/admin/PayoutsTab'
 import { ReviewsTab } from '@/features/admin/ReviewsTab'
 import { InstitutionsTab } from '@/features/admin/InstitutionsTab'
 import { MedicalTab } from '@/features/admin/MedicalTab'
+import { CoachingManager } from '@/features/coaching/CoachingManager'
 
 const TABS = [
   { id: 'coaches', label: 'Coach screening' },
   { id: 'institutions', label: 'Institutions' },
   { id: 'medical', label: 'Healthcare' },
+  { id: 'coaching', label: 'Coaching' },
   { id: 'reviews', label: 'Reviews' },
   { id: 'payouts', label: 'Payouts' },
 ]
@@ -50,6 +52,7 @@ export function AdminDashboardPage() {
             ) : null}
             {tab === 'institutions' ? <InstitutionsTab /> : null}
             {tab === 'medical' ? <MedicalTab /> : null}
+            {tab === 'coaching' ? <CoachingManager admin /> : null}
             {tab === 'reviews' ? <ReviewsTab /> : null}
             {tab === 'payouts' ? <PayoutsTab /> : null}
           </section>

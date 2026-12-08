@@ -1,7 +1,9 @@
 import React, { useState } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Download } from 'lucide-react'
 import { AuthCard } from '@/components/auth/AuthCard'
+import { PrivacyNoticeModal } from '@/components/auth/PrivacyNoticeModal'
+import { downloadPrivacyNotice } from '@/data/privacyNotice'
 import { Field } from '@/components/common/Field'
 import { Notice } from '@/components/common/Notice'
 import { homeFor } from '@/config/routes'
@@ -35,6 +37,8 @@ export function RegisterPage() {
   const [referralSource, setReferralSource] = useState('')
   const [referralOther, setReferralOther] = useState('')
   const [accepted, setAccepted] = useState(false)
+  const [noticeOpen, setNoticeOpen] = useState(false)
+  const [noticeRead, setNoticeRead] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -51,7 +55,8 @@ export function RegisterPage() {
     if (password !== confirmPassword) return setError('The two passwords do not match.')
     if (!referralSource) return setError('Please tell us where you found us.')
     if (referralSource === 'Other' && !referralOther.trim()) return setError('Please tell us where you found us.')
-    if (!accepted) return setError('Please confirm you agree to be contacted about your account.')
+    if (!noticeRead) return setError('Please read the privacy notice before you consent.')
+    if (!accepted) return setError('Please tick the consent box to confirm you accept how EVO handles your personal information (POPIA).')
 
     setBusy(true)
     try {
@@ -91,7 +96,7 @@ export function RegisterPage() {
       : type === 'medical'
         ? 'Create an account for your healthcare team. You can then link your physios, biokineticists, doctors and chiropractors, with their proof of qualification.'
         : type === 'institution'
-        ? 'Create an account for your school, club or university to find and shortlist screened coaches.'
+        ? 'Create an account for your school, club or university to find and shortlist coaches. EVO facilitates recruitment and screens coaches, but your institution remains responsible for its own screening.'
         : 'Create an account to find screened coaches for yourself or your child.'
 
   return (
@@ -171,15 +176,53 @@ export function RegisterPage() {
             <input value={referralOther} onChange={(e) => setReferralOther(e.target.value)} maxLength={100} />
           </Field>
         ) : null}
-        <label className="check-row">
-          <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
-          <span>I agree that EVO may contact me about my account and, for coaches, about screening and references.</span>
-        </label>
+        {type === 'institution' ? (
+          <div className="responsibility-box" role="note">
+            <strong>Your screening responsibility</strong>
+            <p>
+              EVO mainly facilitates recruitment. We check coaches' documents and references, but this does not replace your
+              own screening. Your institution remains responsible for its own due diligence, background checks, interviews and
+              safeguarding of learners and athletes before appointing any coach.
+            </p>
+          </div>
+        ) : null}
+        <div className="consent-box">
+          <p>
+            <strong>Your privacy matters.</strong> EVO Sports Group complies with the Protection of Personal Information Act
+            (POPIA, Act 4 of 2013). We only collect the personal information needed to run your account and, for coaches,
+            to screen and verify your profile. We keep it secure and do not sell it.
+          </p>
+          <div className="consent-links">
+            <button type="button" className="secondary-button" onClick={() => setNoticeOpen(true)}>
+              {noticeRead ? 'Read the privacy notice again' : 'Read the privacy notice'}
+            </button>
+            <button type="button" className="secondary-button" onClick={downloadPrivacyNotice}>
+              <Download size={16} /> Download
+            </button>
+          </div>
+          <label className="check-row">
+            <input type="checkbox" checked={accepted} disabled={!noticeRead} onChange={(e) => setAccepted(e.target.checked)} />
+            <span>
+              I have read the privacy notice and I consent to EVO collecting, storing and processing my personal information in line with POPIA, and to being
+              contacted about my account and, for coaches, about screening and references. <strong>(Required)</strong>
+            </span>
+          </label>
+          {!noticeRead ? <small>Open and read the privacy notice to enable this checkbox.</small> : null}
+        </div>
         <Notice>{error}</Notice>
         <button className="primary-button full-width" type="submit" disabled={busy}>
           {busy ? 'Creating account…' : <>Create account <ArrowRight size={16} /></>}
         </button>
       </form>
+      {noticeOpen ? (
+        <PrivacyNoticeModal
+          onClose={() => setNoticeOpen(false)}
+          onRead={() => {
+            setNoticeRead(true)
+            setNoticeOpen(false)
+          }}
+        />
+      ) : null}
     </AuthCard>
   )
 }
