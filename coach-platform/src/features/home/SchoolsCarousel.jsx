@@ -1,9 +1,10 @@
 import React from 'react'
-import parktownSchoolLogo from '@/assets/parktown-boys-logo-light-blue.png'
-import parktownSchoolLogoDark from '@/assets/parktown-boys-logo-dark.png'
+import parktownSchoolLogo from '@/assets/parktown-boys-crest-only.png'
+import kingEdwardSchoolLogo from '@/assets/king-edward-vii-preparatory-school-logo-hd.png'
 
 const logos = [
-  { name: "Parktown Boys' High School", src: parktownSchoolLogo, darkSrc: parktownSchoolLogoDark },
+  { name: "Parktown Boys' High School", src: parktownSchoolLogo },
+  { name: 'King Edward VII Preparatory School', src: kingEdwardSchoolLogo },
 ]
 
 export function SchoolsCarousel() {
@@ -21,7 +22,13 @@ export function SchoolsCarousel() {
             <li
               key={`${logo.name}-${i}`}
               aria-hidden={i >= row.length}
-              className={/parktown/i.test(logo.name) ? 'parktown-badge-logo' : undefined}
+              className={
+                /parktown/i.test(logo.name)
+                  ? 'parktown-badge-logo'
+                  : /king edward/i.test(logo.name)
+                    ? 'school-badge-logo'
+                    : undefined
+              }
             >
               {logo.darkSrc ? (
                 <>

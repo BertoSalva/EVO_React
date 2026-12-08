@@ -5,6 +5,7 @@ export const ROUTES = Object.freeze({
   forgotPassword: '/forgot-password',
   resetPassword: '/reset-password',
   reference: '/reference',
+  coachesDirectory: '/coaches',
   coachProfile: (id) => `/coaches/${id}`,
   coachDashboard: '/coach',
   clientAccount: '/account',

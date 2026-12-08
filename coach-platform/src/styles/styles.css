@@ -1180,12 +1180,11 @@ img {
   }
 
   .desktop-only {
-    display: none;
+    display: inline-flex;
   }
 
   .mobile-only {
-    display: inline-flex;
-    margin-top: 8px;
+    display: none;
   }
 
   .nav-links {
@@ -1214,6 +1213,35 @@ img {
     width: min(100%, calc(100% - 32px));
   }
 
+  .nav-row {
+    min-height: 70px;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 96px;
+    min-width: 96px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .icon-button,
+  .header-actions .menu-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .header-actions .primary-button,
+  .header-actions .secondary-button,
+  .header-actions .ghost-button {
+    min-height: 40px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+  }
+
   .hero-section {
     padding-top: 40px;
   }
@@ -1222,11 +1250,6 @@ img {
   .form-row,
   .coach-filters {
     grid-template-columns: 1fr;
-  }
-
-  .brand-mark {
-    width: 128px;
-    min-width: 128px;
   }
 
   .hero-copy h1 {
@@ -1682,12 +1705,26 @@ body {
   }
 
   .brand-mark {
-    width: 108px;
-    min-width: 108px;
+    width: 64px;
+    min-width: 64px;
   }
 
   .header-actions {
-    gap: 8px;
+    gap: 4px;
+  }
+
+  .header-actions .icon-button,
+  .header-actions .menu-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header-actions .primary-button,
+  .header-actions .secondary-button,
+  .header-actions .ghost-button {
+    min-height: 36px;
+    padding: 7px 6px;
+    font-size: 0.72rem;
   }
 }
 
@@ -3046,13 +3083,25 @@ html[data-theme="dark"] .snugfit-about-button {
 .logo-track li { flex: none; width: 120px; height: 80px; display: grid; place-items: center; padding: 0; background: transparent; border: 0; }
 .logo-track img { max-width: 100%; max-height: 100%; object-fit: contain; background: transparent; }
 .logo-track li.parktown-badge-logo {
-  width: 200px;
-  height: 100px;
+  width: 140px;
+  height: 76px;
+}
+.logo-track li.school-badge-logo {
+  width: 140px;
+  height: 76px;
 }
 .logo-track li.parktown-badge-logo img {
   width: 100%;
   height: auto;
-  max-height: 96px;
+  max-height: 72px;
+  margin: auto;
+  object-fit: contain;
+  object-position: center;
+}
+.logo-track li.school-badge-logo img {
+  width: 100%;
+  height: auto;
+  max-height: 72px;
   margin: auto;
   object-fit: contain;
   object-position: center;

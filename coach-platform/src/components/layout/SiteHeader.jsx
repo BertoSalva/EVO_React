@@ -7,8 +7,9 @@ import { BrandMark } from './BrandMark'
 
 const SECTION_LINKS = [
   { hash: '#platform', label: 'Platform' },
-  { hash: '#coaches', label: 'Coaches' },
-  { to: 'medical', label: 'Healthcare' },
+  { to: ROUTES.coachesDirectory, label: 'Coaches' },
+  { to: ROUTES.institutions, label: 'Institutions' },
+  { to: ROUTES.medicalDirectory, label: 'Healthcare' },
   { hash: '#trust', label: 'Safety' },
   { hash: '#faq', label: 'FAQ' },
 ]
@@ -39,20 +40,9 @@ export function SiteHeader({ shortlistCount = 0, onShortlist }) {
         <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">
           {SECTION_LINKS.map(({ hash, label, to }) => (
             to
-              ? <Link key={to} to={ROUTES.medicalDirectory} onClick={close}>{label}</Link>
+              ? <Link key={to} to={to} onClick={close}>{label}</Link>
               : <a key={hash} href={`${prefix}${hash}`} onClick={close}>{label}</a>
           ))}
-          {user ? (
-            <>
-              <Link className="secondary-button mobile-only" to={homeFor(user.role)} onClick={close}>{dashboardLabel}</Link>
-              <button className="ghost-button mobile-only" type="button" onClick={signOut}>Sign out</button>
-            </>
-          ) : (
-            <>
-              <Link className="secondary-button mobile-only" to={ROUTES.login} onClick={close}>Sign in</Link>
-              <Link className="primary-button mobile-only" to={registerRoute('coach')} onClick={close}>Join as a coach</Link>
-            </>
-          )}
         </nav>
 
         <div className="header-actions">
