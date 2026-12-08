@@ -14,8 +14,17 @@ import { ReferencesPanel } from '@/features/coach/ReferencesPanel'
 import { StatusCard } from '@/features/coach/StatusCard'
 import { coachService } from '@/services/coachService'
 
+const TABS = [
+  { id: 'profile', label: 'Profile' },
+  { id: 'documents', label: 'Documents' },
+  { id: 'references', label: 'References' },
+  { id: 'sessions', label: 'Coaching' },
+  { id: 'payments', label: 'Payments' },
+]
+
 export function CoachDashboardPage() {
   const { user } = useAuth()
+  const [tab, setTab] = useState('profile')
   const [coach, setCoach] = useState(null)
   const [error, setError] = useState('')
   const [submitError, setSubmitError] = useState('')
@@ -79,26 +88,53 @@ export function CoachDashboardPage() {
               ) : null}
               <Notice>{submitError}</Notice>
 
+              <div className="type-tabs wide" role="tablist" aria-label="Dashboard sections">
+                {TABS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={tab === item.id}
+                    className={tab === item.id ? 'active' : ''}
+                    onClick={() => setTab(item.id)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+
               <div className="panel-stack">
-                <Panel step="1" title="Your profile" intro="This is what schools, clubs and parents see once you are listed.">
-                  <PhotoPanel coach={coach} onChange={setCoach} />
-                  <ProfileForm coach={coach} onSaved={setCoach} />
-                </Panel>
-                <Panel step="2" title="Documents" intro="Upload your ID, coaching qualification, first aid certificate and police clearance. Documents are only visible to EVO's screening team.">
-                  <DocumentsPanel coach={coach} reload={reload} />
-                </Panel>
-                <Panel step="3" title="References" intro="Add people who can speak to your coaching. We email each of them a short form.">
-                  <ReferencesPanel coach={coach} reload={reload} />
-                </Panel>
-                <Panel step="4" title="Payout details" intro="Where we pay you after sessions are completed. Not shown to anyone else.">
-                  <BankPanel />
-                </Panel>
-                <Panel title="Coaching sessions" intro="Check in when a session starts and out when it ends. Your location is recorded, and sessions become claims at the rates your institution agreed.">
-                  <CheckInPanel verified={coach.status === 'Verified'} />
-                </Panel>
-                <Panel title="Payouts" intro="EVO deducts a commission from each paid session.">
-                  <PayoutsPanel />
-                </Panel>
+                {tab === 'profile' ? (
+                  <Panel title="Your profile" intro="This is what schools, clubs and parents see once you are listed.">
+                    <PhotoPanel coach={coach} onChange={setCoach} />
+                    <ProfileForm coach={coach} onSaved={setCoach} />
+                  </Panel>
+                ) : null}
+                {tab === 'documents' ? (
+                  <Panel title="Documents" intro="Upload your ID, coaching qualification, first aid certificate and police clearance. Documents are only visible to EVO's screening team.">
+                    <DocumentsPanel coach={coach} reload={reload} />
+                  </Panel>
+                ) : null}
+                {tab === 'references' ? (
+                  <Panel title="References" intro="Add people who can speak to your coaching. We email each of them a short form.">
+                    <ReferencesPanel coach={coach} reload={reload} />
+                  </Panel>
+                ) : null}
+                {tab === 'sessions' ? (
+                  <Panel title="Coaching sessions" intro="Check in when a session starts and out when it ends. Your location is recorded, and sessions become claims at the rates your institution agreed.">
+                    <CheckInPanel verified={coach.status === 'Verified'} />
+                  </Panel>
+                ) : null}
+                {tab === 'payments' ? (
+                  <>
+                    <Panel title="Payout details" intro="Where we pay you after sessions are completed. Not shown to anyone else.">
+                      <BankPanel />
+                    </Panel>
+                    <Panel title="Payouts" intro="EVO deducts a commission from each paid session.">
+                      <PayoutsPanel />
+                    </Panel>
+                  </>
+                ) : null}
               </div>
             </>
           ) : null}
