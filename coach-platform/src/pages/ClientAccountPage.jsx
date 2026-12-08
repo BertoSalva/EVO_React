@@ -16,6 +16,7 @@ export function ClientAccountPage() {
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [tab, setTab] = useState('coaching')
 
   useEffect(() => {
     clientService.getProfile()
@@ -88,6 +89,16 @@ export function ClientAccountPage() {
           ) : null}
 
           {institution ? (
+            <div className="type-tabs" role="tablist" aria-label="Account sections">
+              {[['coaching', 'Coaches & sessions'], ['details', 'Your details']].map(([id, label]) => (
+                <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          {institution && tab === 'coaching' ? (
             <section className="panel">
               <header className="panel-head">
                 <div>
@@ -99,6 +110,7 @@ export function ClientAccountPage() {
             </section>
           ) : null}
 
+          {!institution || tab === 'details' ? (
           <section className="panel">
             <header className="panel-head">
               <div>
@@ -139,6 +151,7 @@ export function ClientAccountPage() {
               </button>
             </form>
           </section>
+          ) : null}
         </div>
       </section>
     </PageShell>
