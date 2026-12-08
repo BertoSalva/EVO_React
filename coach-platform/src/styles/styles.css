@@ -3083,25 +3083,25 @@ html[data-theme="dark"] .snugfit-about-button {
 .logo-track li { flex: none; width: 120px; height: 80px; display: grid; place-items: center; padding: 0; background: transparent; border: 0; }
 .logo-track img { max-width: 100%; max-height: 100%; object-fit: contain; background: transparent; }
 .logo-track li.parktown-badge-logo {
-  width: 140px;
-  height: 76px;
+  width: 180px;
+  height: 104px;
 }
 .logo-track li.school-badge-logo {
-  width: 140px;
-  height: 76px;
+  width: 150px;
+  height: 88px;
 }
 .logo-track li.parktown-badge-logo img {
   width: 100%;
-  height: auto;
-  max-height: 72px;
+  height: 100%;
+  max-height: 104px;
   margin: auto;
   object-fit: contain;
   object-position: center;
 }
 .logo-track li.school-badge-logo img {
   width: 100%;
-  height: auto;
-  max-height: 72px;
+  height: 100%;
+  max-height: 88px;
   margin: auto;
   object-fit: contain;
   object-position: center;
