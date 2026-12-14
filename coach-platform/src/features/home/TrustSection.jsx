@@ -10,7 +10,7 @@ export function TrustSection() {
         <div className="section-heading">
           <div>
             <p className="section-kicker">Trust and safety</p>
-            <h2>Trust built in from day one.</h2>
+            <h2>Trust built in from <span className="heading-accent">day one</span>.</h2>
           </div>
           <p>Every profile shows how far a coach has been verified, and young athletes always have a guardian in the loop.</p>
         </div>

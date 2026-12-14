@@ -61,7 +61,10 @@ export function CoachDirectory({ coaches, sample, savedIds, onToggleSave }) {
         <div className="section-heading">
           <div>
             <p className="section-kicker">Search EVO</p>
-            <h2>Find coaches, healthcare practitioners and institutions.</h2>
+            <h2>
+              Find <span className="heading-accent">coaches</span>, <span className="heading-accent">healthcare</span>{' '}
+              practitioners and <span className="heading-accent">institutions</span>.
+            </h2>
           </div>
           <p>Search by name or city, or narrow coach results by sport.</p>
         </div>

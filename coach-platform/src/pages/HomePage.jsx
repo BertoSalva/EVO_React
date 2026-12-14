@@ -83,7 +83,10 @@ export function HomePage() {
             <div className="hero-copy">
               <p className="section-kicker">Connecting potential</p>
               <h1>
-                Elevate the way institutions <span>find and launch</span> coaching and healthcare talent.
+                <span className="hero-keyword">Elevate</span> how you
+                <span className="hero-headline-line">Find <span className="hero-keyword">Opportunities</span>,</span>
+                <span className="hero-headline-line"><span className="hero-keyword">Recruit</span> Coaches,</span>
+                <span className="hero-headline-line">Build <span className="hero-keyword">Connections</span></span>
               </h1>
               <p className="hero-description">
                 Connect schools, clubs and universities with qualified sports coaches and healthcare practitioners, and give
@@ -151,7 +154,7 @@ export function HomePage() {
             <div className="section-heading">
               <div>
                 <p className="section-kicker">The platform</p>
-                <h2>Everything you need to find the right fit.</h2>
+                <h2><span className="heading-accent">Everything</span> you need to find the right fit.</h2>
               </div>
               <p>
                 A simple way for institutions to discover trusted coaches, and for coaches to be seen by the people
@@ -231,7 +234,7 @@ export function HomePage() {
             <div className="section-heading">
               <div>
                 <p className="section-kicker">How it works</p>
-                <h2>Getting started is simple.</h2>
+                <h2>Getting started is <span className="heading-accent">simple</span>.</h2>
               </div>
               <p>Three steps from sign-up to your first match.</p>
             </div>
@@ -252,7 +255,7 @@ export function HomePage() {
           <div className="container faq-grid">
             <div>
               <p className="section-kicker">FAQ</p>
-              <h2>Questions you may have.</h2>
+              <h2><span className="heading-accent">Questions</span> you may have.</h2>
               <p className="faq-intro">Answers to common questions about EVO.</p>
             </div>
 
@@ -283,7 +286,7 @@ export function HomePage() {
               </p>
             </div>
             <div className="cta-actions">
-              <Link className="primary-button" to="/register?type=institution">
+              <Link className="secondary-button" to="/register?type=institution">
                 Register your institution <ArrowRight size={16} />
               </Link>
               <Link className="secondary-button" to="/register?type=coach">
