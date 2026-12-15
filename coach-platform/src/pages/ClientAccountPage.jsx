@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BadgeCheck } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Home, Settings, Users } from 'lucide-react'
+import { BottomNav } from '@/components/common/BottomNav'
+import { ProfileHeader } from '@/components/common/ProfileHeader'
 import { Field } from '@/components/common/Field'
 import { Notice } from '@/components/common/Notice'
 import { PageShell } from '@/components/layout/PageShell'
@@ -8,6 +10,7 @@ import { useAuth } from '@/context/AuthContext'
 import { clientService, institutionLogoUrl } from '@/services/clientService'
 import { LogoPanel } from '@/components/common/LogoPanel'
 import { CoachingManager } from '@/features/coaching/CoachingManager'
+import { CoachFeed } from '@/features/feed/CoachFeed'
 
 export function ClientAccountPage() {
   const { user } = useAuth()
@@ -16,7 +19,7 @@ export function ClientAccountPage() {
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
   const [busy, setBusy] = useState(false)
-  const [tab, setTab] = useState('coaching')
+  const [tab, setTab] = useState('feed')
 
   useEffect(() => {
     clientService.getProfile()
@@ -60,16 +63,35 @@ export function ClientAccountPage() {
   }
 
   const institution = profile?.clientType === 'Institution'
+  const missing = profile
+    ? [
+        institution && !profile.organisationName && 'Institution name',
+        !profile.displayName && 'Full name',
+        !profile.phone && 'Phone number',
+        !profile.city && 'City',
+        institution && !profile.logoKey && 'Institution logo',
+      ].filter(Boolean)
+    : []
+  const nav = [
+    { id: 'feed', label: 'Home', icon: Home },
+    ...(institution ? [{ id: 'coaching', label: 'Coaches & sessions', icon: Users }] : []),
+    { id: 'details', label: 'Profile & settings', icon: Settings },
+  ]
 
   return (
     <PageShell>
-      <section className="dash-section">
+      <section className="dash-section has-bottom-nav">
         <div className="container dash-container narrow">
-          <div className="dash-heading">
-            <p className="section-kicker">{institution ? 'Institution account' : 'Your account'}</p>
-            <h1>Welcome{user?.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}.</h1>
-          </div>
+          {profile ? (
+            <ProfileHeader
+              photo={institution && profile.logoKey ? institutionLogoUrl(profile.id, profile.logoKey) : undefined}
+              name={(institution && profile.organisationName) || profile.displayName || user?.fullName || 'Your account'}
+              subtitle={institution ? 'Institution' : 'Client'}
+              detail={[profile.city, user?.email].filter(Boolean).join(' · ')}
+            />
+          ) : null}
 
+          {tab === 'feed' ? (
           <div className="submit-bar">
             <div>
               <strong>{institution ? 'Find a coach' : 'Find a screened coach'}</strong>
@@ -77,8 +99,9 @@ export function ClientAccountPage() {
             </div>
             <Link className="primary-button" to="/#coaches">Browse coaches <ArrowRight size={16} /></Link>
           </div>
+          ) : null}
 
-          {institution ? (
+          {institution && tab === 'feed' ? (
             <div className="responsibility-box" role="note">
               <strong>Your screening responsibility</strong>
               <p>
@@ -88,14 +111,16 @@ export function ClientAccountPage() {
             </div>
           ) : null}
 
-          {institution ? (
-            <div className="type-tabs" role="tablist" aria-label="Account sections">
-              {[['coaching', 'Coaches & sessions'], ['details', 'Your details']].map(([id, label]) => (
-                <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
-                  {label}
-                </button>
-              ))}
-            </div>
+          {tab === 'feed' ? (
+            <section className="panel">
+              <header className="panel-head">
+                <div>
+                  <h2>Verified coaches</h2>
+                  <p>Every coach here has passed EVO's document and reference checks. Open a profile to learn more.</p>
+                </div>
+              </header>
+              <CoachFeed />
+            </section>
           ) : null}
 
           {institution && tab === 'coaching' ? (
@@ -110,7 +135,23 @@ export function ClientAccountPage() {
             </section>
           ) : null}
 
-          {!institution || tab === 'details' ? (
+          {tab === 'details' ? (
+          <>
+          {missing.length ? (
+            <section className="panel missing-panel">
+              <header className="panel-head">
+                <div>
+                  <h2>Still missing</h2>
+                  <p>Add these to complete your profile.</p>
+                </div>
+              </header>
+              <ul className="missing-list">
+                {missing.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </section>
+          ) : profile ? (
+            <Notice kind="ok">Nothing is missing from your profile.</Notice>
+          ) : null}
           <section className="panel">
             <header className="panel-head">
               <div>
@@ -151,9 +192,11 @@ export function ClientAccountPage() {
               </button>
             </form>
           </section>
+          </>
           ) : null}
         </div>
       </section>
+      <BottomNav items={nav} active={tab} onChange={setTab} />
     </PageShell>
   )
 }
