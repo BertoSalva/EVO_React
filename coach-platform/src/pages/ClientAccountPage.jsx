@@ -8,6 +8,7 @@ import { useAuth } from '@/context/AuthContext'
 import { clientService, institutionLogoUrl } from '@/services/clientService'
 import { LogoPanel } from '@/components/common/LogoPanel'
 import { CoachingManager } from '@/features/coaching/CoachingManager'
+import { CoachFeed } from '@/features/feed/CoachFeed'
 
 export function ClientAccountPage() {
   const { user } = useAuth()
@@ -16,7 +17,7 @@ export function ClientAccountPage() {
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
   const [busy, setBusy] = useState(false)
-  const [tab, setTab] = useState('coaching')
+  const [tab, setTab] = useState('feed')
 
   useEffect(() => {
     clientService.getProfile()
@@ -90,12 +91,24 @@ export function ClientAccountPage() {
 
           {institution ? (
             <div className="type-tabs" role="tablist" aria-label="Account sections">
-              {[['coaching', 'Coaches & sessions'], ['details', 'Your details']].map(([id, label]) => (
+              {[['feed', 'Coach feed'], ['coaching', 'Coaches & sessions'], ['details', 'Your details']].map(([id, label]) => (
                 <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
                   {label}
                 </button>
               ))}
             </div>
+          ) : null}
+
+          {institution && tab === 'feed' ? (
+            <section className="panel">
+              <header className="panel-head">
+                <div>
+                  <h2>Verified coaches</h2>
+                  <p>Every coach here has passed EVO's document and reference checks. Open a profile to learn more.</p>
+                </div>
+              </header>
+              <CoachFeed />
+            </section>
           ) : null}
 
           {institution && tab === 'coaching' ? (

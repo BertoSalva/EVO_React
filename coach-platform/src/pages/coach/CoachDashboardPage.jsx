@@ -7,6 +7,7 @@ import { BankPanel } from '@/features/coach/BankPanel'
 import { DocumentsPanel } from '@/features/coach/DocumentsPanel'
 import { Panel } from '@/features/coach/Panel'
 import { CheckInPanel } from '@/features/coaching/CheckInPanel'
+import { InstitutionFeed } from '@/features/feed/InstitutionFeed'
 import { PayoutsPanel } from '@/features/coach/PayoutsPanel'
 import { PhotoPanel } from '@/features/coach/PhotoPanel'
 import { ProfileForm } from '@/features/coach/ProfileForm'
@@ -15,6 +16,7 @@ import { StatusCard } from '@/features/coach/StatusCard'
 import { coachService } from '@/services/coachService'
 
 const TABS = [
+  { id: 'feed', label: 'Institutions' },
   { id: 'profile', label: 'Profile' },
   { id: 'documents', label: 'Documents' },
   { id: 'references', label: 'References' },
@@ -24,7 +26,7 @@ const TABS = [
 
 export function CoachDashboardPage() {
   const { user } = useAuth()
-  const [tab, setTab] = useState('profile')
+  const [tab, setTab] = useState('feed')
   const [coach, setCoach] = useState(null)
   const [error, setError] = useState('')
   const [submitError, setSubmitError] = useState('')
@@ -104,6 +106,11 @@ export function CoachDashboardPage() {
               </div>
 
               <div className="panel-stack">
+                {tab === 'feed' ? (
+                  <Panel title="Institutions on EVO" intro="Schools, clubs and organisations registered on EVO.">
+                    <InstitutionFeed />
+                  </Panel>
+                ) : null}
                 {tab === 'profile' ? (
                   <Panel title="Your profile" intro="This is what schools, clubs and parents see once you are listed.">
                     <PhotoPanel coach={coach} onChange={setCoach} />
