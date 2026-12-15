@@ -131,10 +131,27 @@ export function CoachDashboardPage() {
                   </Panel>
                 ) : null}
                 {tab === 'profile' ? (
+                  <>
+                    {(coach.missingForSubmission || []).length ? (
+                      <section className="panel missing-panel">
+                        <header className="panel-head">
+                          <div>
+                            <h2>Still missing</h2>
+                            <p>Complete these to finish your profile.</p>
+                          </div>
+                        </header>
+                        <ul className="missing-list">
+                          {coach.missingForSubmission.map((item) => <li key={item}>{item}</li>)}
+                        </ul>
+                      </section>
+                    ) : (
+                      <Notice kind="ok">Nothing is missing from your profile.</Notice>
+                    )}
                   <Panel title="Your profile" intro="This is what schools, clubs and parents see once you are listed.">
                     <PhotoPanel coach={coach} onChange={setCoach} />
                     <ProfileForm coach={coach} onSaved={setCoach} />
                   </Panel>
+                  </>
                 ) : null}
                 {tab === 'documents' ? (
                   <>
