@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Building2, MapPin, Stethoscope } from 'lucide-react'
+import abBiokineticistsLogo from '@/assets/ab-biokineticists-logo.png'
 import { Notice } from '@/components/common/Notice'
 import { PageShell } from '@/components/layout/PageShell'
 import { ROUTES } from '@/config/routes'
@@ -15,7 +16,8 @@ function groupByInstitution(practitioners) {
     const key = name.toLowerCase()
     if (!groups.has(key)) groups.set(key, { name, cities: new Set(), disciplines: new Map(), people: [], count: 0, logo: undefined })
     const group = groups.get(key)
-    if (!group.logo && p.logoKey) group.logo = medicalLogoUrl(p.profileId, p.logoKey)
+    if (/ab\s*biokineticists?/i.test(name)) group.logo = abBiokineticistsLogo
+    else if (!group.logo && p.logoKey) group.logo = medicalLogoUrl(p.profileId, p.logoKey)
     if (p.city) group.cities.add(p.city)
     group.disciplines.set(p.discipline, (group.disciplines.get(p.discipline) || 0) + 1)
     group.people.push(p)
@@ -72,7 +74,7 @@ export function MedicalInstitutionsPage() {
           ) : visible.length ? (
             <div className="medical-institution-grid">
               {visible.map((i) => (
-                <article className="medical-institution-card" key={i.name}>
+                <article className={`medical-institution-card${/ab\s*biokineticists?/i.test(i.name) ? ' ab-biokineticists-card' : ''}`} key={i.name}>
                   {i.logo ? (
                     <img className="institution-logo" src={i.logo} alt={`${i.name} logo`} loading="lazy" />
                   ) : (

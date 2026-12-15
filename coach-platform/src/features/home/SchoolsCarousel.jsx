@@ -1,6 +1,6 @@
-﻿import React from 'react'
-import parktownSchoolLogo from '@/assets/parktown-boys-logo.png'
-import kingEdwardSchoolLogo from '@/assets/king-edward-vii-preparatory-school-logo.png'
+import React from 'react'
+import parktownSchoolLogo from '@/assets/parktown-boys-crest-only.png'
+import kingEdwardSchoolLogo from '@/assets/king-edward-vii-preparatory-school-crest.png'
 
 const logos = [
   { name: "Parktown Boys' High School", src: parktownSchoolLogo },

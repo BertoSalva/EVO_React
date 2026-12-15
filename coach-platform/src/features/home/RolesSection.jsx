@@ -14,7 +14,7 @@ export function RolesSection() {
         <div className="section-heading">
           <div>
             <p className="section-kicker">Who it&apos;s for</p>
-            <h2>One platform, every side of coaching.</h2>
+            <h2><span className="heading-accent">One platform</span>, every side of coaching.</h2>
           </div>
           <p>Choose your role to see how EVO works for you.</p>
         </div>
