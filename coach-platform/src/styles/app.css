@@ -845,3 +845,24 @@ a.feed-card:hover { border-color: #3352a1; box-shadow: 0 4px 14px rgba(51, 82, 1
 .feed-card-body { display: grid; gap: 2px; min-width: 0; }
 .feed-card-body strong { color: #17202b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .feed-card-body span, .feed-card-body small { color: #4b5b6b; font-size: 0.85rem; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
+/* ---------- Instagram-style account: profile header + floating bottom nav ---------- */
+.has-bottom-nav { padding-bottom: 110px; }
+.profile-header { display: grid; gap: 12px; margin-bottom: 18px; }
+.profile-header-top { display: flex; align-items: center; gap: 22px; }
+.profile-pic { flex: none; padding: 3px; border-radius: 50%; background: linear-gradient(135deg, #3352a1, #6fa8dc); }
+.profile-pic .coach-avatar { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; background: #eaf3fa; display: block; }
+.profile-stats { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; flex: 1; justify-content: space-around; }
+.profile-stats li { display: grid; text-align: center; }
+.profile-stats strong { font-size: 1.1rem; }
+.profile-stats span { font-size: 0.8rem; color: #4b5b6b; }
+.profile-header-body h1 { margin: 0; font-size: 1.25rem; }
+.profile-header-body p { margin: 2px 0 0; color: #4b5b6b; font-size: 0.92rem; }
+.profile-header-body .profile-subtitle { color: #17202b; font-weight: 600; }
+.profile-header-body .status-badge { margin-top: 8px; display: inline-block; }
+.profile-banner { width: 100%; margin-bottom: 16px; padding: 12px 14px; border-radius: 14px; border: 1px dashed #3352a1; background: #eaf3fa; color: #3352a1; font-weight: 600; cursor: pointer; text-align: left; }
+
+.bottom-nav { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 6px; width: min(420px, calc(100% - 28px)); padding: 8px 14px; border-radius: 999px; background: rgba(23, 32, 43, 0.94); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(10, 20, 35, 0.35); }
+.bottom-nav button { flex: 1; display: grid; place-items: center; height: 44px; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, 0.65); cursor: pointer; transition: color 0.15s, background 0.15s; }
+.bottom-nav button:hover { color: #fff; }
+.bottom-nav button.active { color: #fff; background: rgba(255, 255, 255, 0.16); }

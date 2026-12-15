@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BadgeCheck } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Home, Settings, Users } from 'lucide-react'
+import { BottomNav } from '@/components/common/BottomNav'
+import { ProfileHeader } from '@/components/common/ProfileHeader'
 import { Field } from '@/components/common/Field'
 import { Notice } from '@/components/common/Notice'
 import { PageShell } from '@/components/layout/PageShell'
@@ -61,16 +63,26 @@ export function ClientAccountPage() {
   }
 
   const institution = profile?.clientType === 'Institution'
+  const nav = [
+    { id: 'feed', label: 'Home', icon: Home },
+    ...(institution ? [{ id: 'coaching', label: 'Coaches & sessions', icon: Users }] : []),
+    { id: 'details', label: 'Profile & settings', icon: Settings },
+  ]
 
   return (
     <PageShell>
-      <section className="dash-section">
+      <section className="dash-section has-bottom-nav">
         <div className="container dash-container narrow">
-          <div className="dash-heading">
-            <p className="section-kicker">{institution ? 'Institution account' : 'Your account'}</p>
-            <h1>Welcome{user?.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}.</h1>
-          </div>
+          {profile ? (
+            <ProfileHeader
+              photo={institution && profile.logoKey ? institutionLogoUrl(profile.id, profile.logoKey) : undefined}
+              name={(institution && profile.organisationName) || profile.displayName || user?.fullName || 'Your account'}
+              subtitle={institution ? 'Institution' : 'Client'}
+              detail={[profile.city, user?.email].filter(Boolean).join(' · ')}
+            />
+          ) : null}
 
+          {tab === 'feed' ? (
           <div className="submit-bar">
             <div>
               <strong>{institution ? 'Find a coach' : 'Find a screened coach'}</strong>
@@ -78,8 +90,9 @@ export function ClientAccountPage() {
             </div>
             <Link className="primary-button" to="/#coaches">Browse coaches <ArrowRight size={16} /></Link>
           </div>
+          ) : null}
 
-          {institution ? (
+          {institution && tab === 'feed' ? (
             <div className="responsibility-box" role="note">
               <strong>Your screening responsibility</strong>
               <p>
@@ -89,17 +102,7 @@ export function ClientAccountPage() {
             </div>
           ) : null}
 
-          {institution ? (
-            <div className="type-tabs" role="tablist" aria-label="Account sections">
-              {[['feed', 'Coach feed'], ['coaching', 'Coaches & sessions'], ['details', 'Your details']].map(([id, label]) => (
-                <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
-                  {label}
-                </button>
-              ))}
-            </div>
-          ) : null}
-
-          {institution && tab === 'feed' ? (
+          {tab === 'feed' ? (
             <section className="panel">
               <header className="panel-head">
                 <div>
@@ -123,7 +126,7 @@ export function ClientAccountPage() {
             </section>
           ) : null}
 
-          {!institution || tab === 'details' ? (
+          {tab === 'details' ? (
           <section className="panel">
             <header className="panel-head">
               <div>
@@ -167,6 +170,7 @@ export function ClientAccountPage() {
           ) : null}
         </div>
       </section>
+      <BottomNav items={nav} active={tab} onChange={setTab} />
     </PageShell>
   )
 }
