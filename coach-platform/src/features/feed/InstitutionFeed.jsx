@@ -1,13 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { MapPin, Search } from 'lucide-react'
+import { Building2, MapPin, Search } from 'lucide-react'
 import { Notice } from '@/components/common/Notice'
 import { clientService, institutionLogoUrl } from '@/services/clientService'
+import { institutionBadge, institutionCardClasses } from '@/utils/institutionBadge'
 
-// Feed of registered institutions, shown to coaches when they sign in.
+// Feed of registered institutions, shown to coaches when they sign in. Uses the same cards as the public directory.
 export function InstitutionFeed() {
   const [items, setItems] = useState(null)
   const [error, setError] = useState('')
   const [query, setQuery] = useState('')
+  const [city, setCity] = useState('')
 
   useEffect(() => {
     clientService.listInstitutions().then(setItems).catch((err) => {
@@ -16,42 +18,59 @@ export function InstitutionFeed() {
     })
   }, [])
 
+  const cities = useMemo(
+    () => [...new Set((items || []).map((i) => i.city).filter(Boolean))].sort((a, b) => a.localeCompare(b)),
+    [items],
+  )
+
   const results = useMemo(() => {
     const term = query.trim().toLowerCase()
-    if (!term) return items || []
-    return (items || []).filter((i) => [i.name, i.city].some((v) => (v || '').toLowerCase().includes(term)))
-  }, [items, query])
+    return (items || [])
+      .filter((i) => (!term || `${i.name} ${i.city || ''}`.toLowerCase().includes(term)) && (!city || i.city === city))
+      .sort((a, b) => a.name.localeCompare(b.name))
+  }, [items, query, city])
 
   return (
     <>
       <Notice>{error}</Notice>
-      <label className="coach-search feed-search">
-        <Search size={18} aria-hidden="true" />
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search institutions by name or city" aria-label="Search institutions" />
-      </label>
+      <div className="feed-toolbar">
+        <label className="coach-search feed-search">
+          <Search size={18} aria-hidden="true" />
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name or city" aria-label="Search institutions" />
+        </label>
+        {cities.length > 1 ? (
+          <select value={city} onChange={(e) => setCity(e.target.value)} aria-label="Filter by city">
+            <option value="">All cities</option>
+            {cities.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+        ) : null}
+      </div>
 
       {items === null ? (
         <p className="empty-note">Loading institutions…</p>
       ) : results.length ? (
-        <ul className="feed-grid">
-          {results.map((i) => (
-            <li key={i.id}>
-              <div className="feed-card">
-                {i.logoKey ? (
-                  <img className="coach-avatar feed-logo" src={institutionLogoUrl(i.id, i.logoKey)} alt="" />
-                ) : (
-                  <div className="coach-avatar feed-logo feed-initial" aria-hidden="true">{i.name.charAt(0).toUpperCase()}</div>
-                )}
-                <div className="feed-card-body">
-                  <strong>{i.name}</strong>
-                  <small>{i.city ? <><MapPin size={12} aria-hidden="true" /> {i.city}</> : 'South Africa'}</small>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className="feed-count">Showing <strong>{results.length}</strong> of {items.length}</p>
+          <div className="medical-institution-grid institutions-directory-grid">
+            {results.map((i) => {
+              const logo = institutionBadge(i.name) || institutionLogoUrl(i.id, i.logoKey)
+              return (
+                <article className={institutionCardClasses(i.name, Boolean(logo))} key={i.id}>
+                  {logo ? <img className="institution-watermark" src={logo} alt="" aria-hidden="true" /> : null}
+                  <div className="institution-card-mark">
+                    {logo ? <img className="institution-logo" src={logo} alt={`${i.name} logo`} loading="lazy" /> : <Building2 size={23} aria-hidden="true" />}
+                  </div>
+                  <div className="institution-card-content">
+                    <h2>{i.name}</h2>
+                    {i.city ? <p><MapPin size={14} aria-hidden="true" /> {i.city}</p> : <p className="institution-location-pending">EVO institution</p>}
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        </>
       ) : (
-        <p className="empty-note">{query ? 'No institutions match your search.' : 'No institutions have registered yet.'}</p>
+        <p className="empty-note">{query || city ? 'No institutions match your search.' : 'No institutions have registered yet.'}</p>
       )}
     </>
   )
