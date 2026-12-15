@@ -866,3 +866,16 @@ a.feed-card:hover { border-color: #3352a1; box-shadow: 0 4px 14px rgba(51, 82, 1
 .bottom-nav button { flex: 1; display: grid; place-items: center; height: 44px; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, 0.65); cursor: pointer; transition: color 0.15s, background 0.15s; }
 .bottom-nav button:hover { color: #fff; }
 .bottom-nav button.active { color: #fff; background: rgba(255, 255, 255, 0.16); }
+
+/* Dark theme: notice boxes (text was light on a light background) */
+html[data-theme="dark"] .responsibility-box,
+html[data-theme="dark"] .consent-box,
+html[data-theme="dark"] .profile-banner { background: #1b2a3d; border-color: #3352a1; color: #e8eef6; }
+html[data-theme="dark"] .responsibility-box p,
+html[data-theme="dark"] .consent-box p,
+html[data-theme="dark"] .responsibility-box strong { color: #e8eef6; }
+html[data-theme="dark"] .feed-card { background: #1b2430; border-color: #2c3a4b; }
+html[data-theme="dark"] .feed-card-body strong { color: #f1f5fa; }
+html[data-theme="dark"] .feed-card-body span, html[data-theme="dark"] .feed-card-body small,
+html[data-theme="dark"] .profile-header-body p, html[data-theme="dark"] .profile-stats span { color: #a9b8c8; }
+html[data-theme="dark"] .profile-header-body .profile-subtitle { color: #f1f5fa; }
