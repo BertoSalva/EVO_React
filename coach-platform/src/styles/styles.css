@@ -455,17 +455,49 @@ img {
   font-weight: 600;
   box-shadow: 0 8px 22px rgba(17, 35, 56, 0.14);
   backdrop-filter: blur(12px);
+  pointer-events: none;
 }
 
 .glass-tag::before {
   content: "";
   position: absolute;
+  top: 50%;
   left: 12px;
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  transform: translateY(-50%);
   background: #168bfa;
   box-shadow: 0 0 0 4px rgba(22, 139, 250, 0.12), 0 0 14px rgba(22, 139, 250, 0.5);
+}
+
+.mascot-speech-bubble {
+  position: absolute;
+  z-index: 2;
+  top: 25%;
+  right: 10%;
+  padding: 9px 13px;
+  border: 1px solid rgba(51, 82, 161, 0.18);
+  border-radius: 15px;
+  background: rgba(248, 251, 255, 0.96);
+  color: #24479f;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(17, 35, 56, 0.16);
+  pointer-events: none;
+}
+
+.mascot-speech-bubble::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -9px;
+  transform: translateY(-50%);
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-right: 9px solid rgba(248, 251, 255, 0.96);
 }
 
 .mascot-image {
@@ -479,6 +511,20 @@ img {
   object-fit: cover;
   object-position: center 40%;
   transition: transform 380ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.mascot-image-link {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  color: inherit;
+}
+
+.mascot-image-link:focus-visible,
+.mascot-inline a:focus-visible {
+  outline: 3px solid var(--electric);
+  outline-offset: 3px;
 }
 
 .mascot-chest-badge {
@@ -499,32 +545,6 @@ img {
   height: auto;
 }
 
-.mascot-caption {
-  position: absolute;
-  z-index: 2;
-  right: 16px;
-  bottom: 16px;
-  left: 16px;
-  background: rgba(248, 251, 255, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.86);
-  border-radius: 20px;
-  padding: 16px 18px;
-  box-shadow: 0 14px 34px rgba(17, 35, 56, 0.17), inset 0 1px 0 rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(14px);
-  transition: transform 220ms ease;
-}
-
-.mascot-caption strong {
-  display: block;
-  margin-bottom: 4px;
-}
-
-.mascot-caption span {
-  color: #5d6b7a;
-  line-height: 1.6;
-  font-size: 0.95rem;
-}
-
 .hero-mascot-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 30px 70px rgba(17, 35, 56, 0.22), 0 0 0 6px rgba(255, 255, 255, 0.64);
@@ -532,10 +552,6 @@ img {
 
 .hero-mascot-card:hover .mascot-image {
   transform: scale(1.025);
-}
-
-.hero-mascot-card:hover .mascot-caption {
-  transform: translateY(-2px);
 }
 
 .palette-section,
@@ -990,6 +1006,188 @@ img {
 .coach-search-submit {
   min-height: 52px;
   justify-content: center;
+}
+
+.mascot-inline a {
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.mascot-inline img {
+  transition: transform 240ms ease;
+}
+
+.mascot-inline a:hover img {
+  transform: scale(1.035);
+}
+
+.coach-journey-section {
+  padding: clamp(36px, 6vw, 72px) 0 84px;
+}
+
+.coach-journey-container {
+  display: grid;
+  gap: 30px;
+}
+
+.coach-journey-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  text-decoration: none;
+}
+
+.coach-journey-intro {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.coach-journey-intro h1 {
+  margin: 0;
+  color: var(--graphite);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.coach-journey-intro h1 span {
+  color: var(--electric);
+}
+
+.coach-journey-intro > p:last-child {
+  max-width: 600px;
+  margin: 16px auto 0;
+  color: #546373;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.coach-journey-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coach-journey-step {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-soft);
+}
+
+.coach-journey-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.coach-journey-number {
+  color: var(--electric);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.coach-journey-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 15px;
+  background: #eaf3fa;
+  color: var(--electric);
+}
+
+.coach-journey-step h2 {
+  margin: 0 0 10px;
+  color: var(--graphite);
+  font-size: 1.18rem;
+  letter-spacing: -0.02em;
+}
+
+.coach-journey-step p {
+  margin: 0;
+  color: #546373;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.coach-journey-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 22px 24px;
+  border: 1px solid rgba(51, 82, 161, 0.18);
+  border-radius: 20px;
+  background: linear-gradient(110deg, #edf4ff, #f8fbff);
+}
+
+.coach-journey-cta > div {
+  display: grid;
+  gap: 4px;
+}
+
+.coach-journey-cta strong {
+  color: var(--graphite);
+  font-size: 1.05rem;
+}
+
+.coach-journey-cta span {
+  color: #546373;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 800px) {
+  .coach-journey-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .coach-journey-step {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 560px) {
+  .coach-journey-container {
+    gap: 24px;
+  }
+
+  .coach-journey-cta .primary-button {
+    width: 100%;
+  }
+}
+
+html[data-theme="dark"] .coach-journey-step {
+  border-color: var(--surface-border);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="dark"] .coach-journey-intro > p:last-child,
+html[data-theme="dark"] .coach-journey-step p,
+html[data-theme="dark"] .coach-journey-cta span {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .coach-journey-icon {
+  background: #1b2a3d;
+  color: #8dbdff;
+}
+
+html[data-theme="dark"] .coach-journey-cta {
+  border-color: var(--surface-border);
+  background: var(--surface);
 }
 
 @media (max-width: 640px) {
@@ -1779,13 +1977,6 @@ body {
     left: 12px;
   }
 
-  .mascot-caption {
-    right: 12px;
-    bottom: 12px;
-    left: 12px;
-    padding: 13px 15px;
-  }
-
   .hero-logo-tagline { margin-bottom: 5%; }
 
   .coach-save {
@@ -2407,12 +2598,6 @@ html[data-theme="dark"] .hero-logo-card {
   padding: 0;
 }
 
-html[data-theme="dark"] .mascot-caption {
-  background: rgba(13, 16, 17, 0.84);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
-}
-
 html[data-theme="dark"] .glass-tag {
   background: rgba(13, 16, 17, 0.82);
   border-color: rgba(255, 255, 255, 0.18);
@@ -2515,7 +2700,6 @@ html[data-theme="dark"] .site-footer p,
 html[data-theme="dark"] .modal-card p,
 html[data-theme="dark"] .trust-card p,
 html[data-theme="dark"] .hero-stats span,
-html[data-theme="dark"] .mascot-caption span,
 html[data-theme="dark"] .split-card li,
 html[data-theme="dark"] .coach-meta,
 html[data-theme="dark"] .coach-quals li,

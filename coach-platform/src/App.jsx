@@ -11,6 +11,7 @@ import { RegisterPage } from '@/pages/auth/RegisterPage'
 import { ResetPasswordPage } from '@/pages/auth/ResetPasswordPage'
 import { ClientAccountPage } from '@/pages/ClientAccountPage'
 import { CoachDashboardPage } from '@/pages/coach/CoachDashboardPage'
+import { CoachGettingStartedPage } from '@/pages/CoachGettingStartedPage'
 import { CoachProfilePage } from '@/pages/CoachProfilePage'
 import { HomePage } from '@/pages/HomePage'
 import { InstitutionsDirectoryPage } from '@/pages/InstitutionsDirectoryPage'
@@ -26,6 +27,7 @@ export function App() {
         <SourceSurveyModal />
         <Routes>
           <Route path={ROUTES.home} element={<HomePage />} />
+          <Route path={ROUTES.coachGettingStarted} element={<CoachGettingStartedPage />} />
           <Route path={ROUTES.login} element={<LoginPage />} />
           <Route path={ROUTES.register} element={<RegisterPage />} />
           <Route path={ROUTES.forgotPassword} element={<ForgotPasswordPage />} />

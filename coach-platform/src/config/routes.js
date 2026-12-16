@@ -1,5 +1,6 @@
 export const ROUTES = Object.freeze({
   home: '/',
+  coachGettingStarted: '/coach-getting-started',
   login: '/login',
   register: '/register',
   forgotPassword: '/forgot-password',

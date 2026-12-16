@@ -10,10 +10,11 @@ import {
   School,
   ShieldCheck,
 } from 'lucide-react'
-import mascot from '@/assets/Coaches.png'
+import mascot from '@/assets/CoachesEvoBranded.png'
 import logoImage from '@/assets/EvoLogo.jpeg'
 import { ScrollUI } from '@/components/common/ScrollUI'
 import { Slider } from '@/components/common/Slider'
+import { ROUTES } from '@/config/routes'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { faqs, features, roadmap } from '@/data/homeContent'
@@ -132,14 +133,17 @@ export function HomePage() {
               </div>
 
               <div className="hero-mascot-card">
-                <div className="glass-tag">
+                <div className="glass-tag" aria-hidden="true">
                   Meet EVO
                 </div>
-                <img src={mascot} alt="EVO coach" className="mascot-image" />
-                <div className="mascot-caption">
-                  <strong>Elevate. Vitality. Optimize.</strong>
-                  <span>Connecting institutions with trusted sports coaches.</span>
-                </div>
+                <Link
+                  className="mascot-image-link"
+                  to={ROUTES.coachGettingStarted}
+                  aria-label="Learn how to join EVO as a coach"
+                >
+                  <img src={mascot} alt="EVO coach" className="mascot-image" />
+                </Link>
+                <div className="mascot-speech-bubble" aria-hidden="true">Click on me!</div>
               </div>
             </div>
           </div>
@@ -208,7 +212,12 @@ export function HomePage() {
 
             <article className="split-card light-card">
               <div className="mascot-inline">
-                <img src={mascot} alt="EVO coach" />
+                <Link
+                  to={ROUTES.coachGettingStarted}
+                  aria-label="Learn how to join EVO as a coach"
+                >
+                  <img src={mascot} alt="EVO coach" />
+                </Link>
               </div>
               <div className="section-kicker">For coaches</div>
               <h3>Get discovered by the right institutions.</h3>
